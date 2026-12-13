@@ -33,12 +33,12 @@ module bs_agu #(
   // dispatcher
   output logic           req,
   input  logic           gnt,
-  input  logic [11:0]    g_first,
+  input  logic [12:0]    g_first,
   input  logic [15:0]    g_tau,
   input  logic [31:0]    g_noff, g_scoff,
   // Plan RAM read port (through the arbiter)
   output logic           pr_req,
-  output logic [11:0]    pr_addr,
+  output logic [12:0]    pr_addr,
   input  logic           pr_gnt,
   input  logic           pr_rvalid,
   input  logic [31:0]    pr_data,
@@ -57,7 +57,7 @@ module bs_agu #(
 );
   typedef enum logic [3:0] {IDLE, FETCH, WAIT, LOAD, PREP, ISSUE, SISSUE, FIN} st_t;
   st_t st;
-  logic [11:0] cur;                       // Plan RAM address of the current entry
+  logic [12:0] cur;                       // Plan RAM address of the current entry
   logic [15:0] tau;
   logic [31:0] n0t, n1t, sct;             // tile bases of the current unit
   logic [31:0] a;                         // byte offset of the next read
@@ -138,7 +138,7 @@ module bs_agu #(
                    a <= a + {23'd0, len_r, 4'd0}; ro <= ro + {13'd0, len_r, 4'd0}; rem <= rem - {8'd0, len_r};
                    if (last_r) begin
                      if (gend) st <= IDLE;
-                     else begin cur <= cur + 12'd1; st <= FETCH; end
+                     else begin cur <= cur + 13'd1; st <= FETCH; end
                    end else st <= PREP;
                  end
           SISSUE: if (arvalid && arready) begin

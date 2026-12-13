@@ -22,6 +22,8 @@
 //                            9 = partial y never "fresh" (adds onto the tile-2 leftovers).
 `timescale 1ns/1ps
 module bs_lanes #(
+  parameter bit REUSE_X = 1,
+  parameter int X4 = 0,
   parameter int FAULT = 0
 ) (
   input  logic          clk,
@@ -31,7 +33,7 @@ module bs_lanes #(
   // x / tier write port (front-end)
   input  logic          x_we,
   input  logic [11:0]   x_wa,
-  input  logic [9:0]    x_wd,          // {tier[1:0], x[7:0]}
+  input  logic [(X4 ? 40 : 10)-1:0] x_wd,          // {tier[1:0], x[7:0]}
   // labelled beats from the router
   input  logic          i_valid,
   output logic          i_ready,
@@ -60,12 +62,37 @@ module bs_lanes #(
   localparam int L = 64, AW = 24, YW = 36;   // v4: one 24-b accumulator a = 16*acc0 + acc1 per row
 
   // ---------------- x / tier RAM (registered read)
-  logic [9:0] xram [0:4095];
   logic [9:0] xr;
-  always_ff @(posedge clk) begin
-    if (x_we) xram[x_wa] <= x_wd;
-    xr <= xram[i_col];
-  end
+  // Enable the activation memory only for accepted operand beats.
+  wire operand_rd = i_valid && i_ready && (i_kind == 2'd1);
+  generate if (X4) begin : packed_x
+    logic [39:0] ram [0:1023];
+    logic [39:0] line;
+    logic [1:0] bank;
+    // Consecutive chunks often share an activation word. Keep the last
+    // synchronous read and only move the byte selector on a hit. Group
+    // dispatch follows the last write, so the line is immutable within a job.
+    logic line_valid;
+    logic [9:0] tag;
+    wire refill = operand_rd && (!REUSE_X || !line_valid || tag!=i_col[11:2]);
+    always_ff @(posedge clk or negedge rst_n) begin
+      if (!rst_n) begin line_valid<=0; tag<=0; end
+      else if (start) line_valid<=0;
+      else if (refill) begin line_valid<=1; tag<=i_col[11:2]; end
+    end
+    always_ff @(posedge clk) begin
+      if (x_we) ram[x_wa[11:2]] <= x_wd;
+      if (refill) line <= ram[i_col[11:2]];
+      if (operand_rd) bank <= i_col[1:0];
+    end
+    assign xr = line[bank*10 +: 10];
+  end else begin : scalar_x
+    logic [9:0] ram [0:4095];
+    always_ff @(posedge clk) begin
+      if (x_we) ram[x_wa] <= x_wd;
+      if (operand_rd) xr <= ram[i_col];
+    end
+  end endgenerate
 
   // ---------------- accept stage
   logic draining, dpend;                 // drain running / about to start

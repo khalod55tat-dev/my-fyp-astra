@@ -38,6 +38,8 @@ module bs_frontend #(
   input  logic                 t_ready,
   output logic [2*CPC-1:0]     t_data,          // column k of the word in bits [2k+1:2k]
   output logic                 t_last,
+  output logic [8*CPC-1:0]     t_x,            // same FIFO transaction as the tiers
+  output logic [AW-1:0]        t_addr,         // word index, not byte address
   // scan result and histogram (monitor / test)
   output logic                 scan_valid,      // high from the end of the scan until the next start
   output logic [3:0]           bh, ba,          // b_full_hi, b_full_any
@@ -87,7 +89,9 @@ module bs_frontend #(
   logic [CW-1:0] ah, aa;             // admit down-counters
 
   // output FIFO (depth 4) for pass 2
-  logic [2*CPC:0] fifo [4];
+  logic [10*CPC+AW:0] fifo [4];
+  logic [AW-1:0] read_addr, bin_addr;
+  logic [8*CPC-1:0] bin_x;
   logic [1:0]     wp, rp;
   logic [2:0]     cnt;
   logic [1:0]     inflight;          // pass-2 words issued but not yet pushed (read + bin stage)
@@ -96,8 +100,7 @@ module bs_frontend #(
 
   assign busy    = (st != S_IDLE);
   assign t_valid = (cnt != 0);
-  assign t_data  = fifo[rp][2*CPC-1:0];
-  assign t_last  = fifo[rp][2*CPC];
+  assign {t_addr,t_x,t_last,t_data} = fifo[rp];
 
   genvar gb, gk;
   generate for (gb = 0; gb < NB; gb++) begin : g_h
@@ -150,6 +153,8 @@ module bs_frontend #(
     end else begin
       done <= 1'b0;
       // read pipeline (1-cycle scratchpad)
+      if (issue) read_addr <= ra_ptr;
+      if (rv) begin bin_addr <= read_addr; bin_x <= x_rdata; end
       rv       <= issue;
       rv_last  <= issue && (ra_ptr == nw);
       bv       <= rv;
@@ -198,7 +203,7 @@ module bs_frontend #(
         end
         S_P2: begin
           if (bv) begin
-            fifo[wp] <= {bl, tw}; wp <= wp + 1'b1; ah <= ah_n; aa <= aa_n;
+            fifo[wp] <= {bin_addr, bin_x, bl, tw}; wp <= wp + 1'b1; ah <= ah_n; aa <= aa_n;
           end
           if (!bv && rd_all && cnt == 0 && inflight == 0) begin st <= S_DONE; end
         end

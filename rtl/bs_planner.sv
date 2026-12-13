@@ -43,6 +43,7 @@ module bs_planner #(
   output logic                p_valid,
   input  logic                p_ready,
   output logic [31:0]         p_word,
+  output logic                empty,           // pulse with done when no entry exists
   output logic                busy,
   output logic                done            // one-cycle pulse after the last entry has been accepted
 );
@@ -55,7 +56,8 @@ module bs_planner #(
   logic [11:0]   cgrp;
   logic          cfull, clast, active;
   logic [1:0]    md; logic [2:0] th;
-  assign t_ready = active && !cfull;
+  logic finishing;
+  assign t_ready = active && !cfull && !finishing;
   assign busy    = active;
 
   // ---------------- search stage ----------------
@@ -117,10 +119,16 @@ module bs_planner #(
       es <= E_IDLE; s0 <= 0; e0 <= 0; s1 <= 0; e1 <= 0; egrp <= 0; elast <= 0;
       bv <= 0; bt <= 0; breg <= 0; bs <= 0; be <= 0; bgrp <= 0;
       pv <= 0; preg <= 0; pst <= 0; pend <= 0; pgrp <= 0; pge <= 0; ghad <= 0;
-      p_valid <= 0; p_word <= 0; done <= 0;
+      p_valid <= 0; p_word <= 0; done <= 0; empty <= 0; finishing <= 0;
     end else begin
       done <= 1'b0;
-      if (p_valid && p_ready) p_valid <= 1'b0;
+      empty <= 1'b0;
+      if (p_valid && p_ready) begin
+        p_valid <= 1'b0;
+        if (finishing) begin
+          active <= 1'b0; finishing <= 1'b0; done <= 1'b1;
+        end
+      end
       if (start) begin
         active <= 1'b1; md <= mode; th <= theta; cbeat <= 0; cgrp <= 0; cfull <= 0; clast <= 0;
         es <= E_IDLE; bv <= 0; pv <= 0; ghad <= 0;
@@ -156,7 +164,9 @@ module bs_planner #(
           V_GEND: begin if (ghad) pge <= 1'b1; ghad <= 1'b0; end    // the pending entry is the group's last
           V_MEND: begin
             if (pv) begin p_word <= pack(preg, p_sc, p_nc, pge, (FAULT == 2) ? 1'b0 : 1'b1); p_valid <= 1'b1; end
-            pv <= 1'b0; active <= 1'b0; done <= 1'b1;
+            pv <= 1'b0;
+            if (pv) finishing <= 1'b1;
+            else begin active <= 1'b0; done <= 1'b1; empty <= 1'b1; end
           end
         endcase
       end
