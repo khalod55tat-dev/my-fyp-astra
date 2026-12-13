@@ -1,0 +1,4 @@
+N3.0 12 snapshots 2 improved 8428544 7412224 bytes 12.058 % saved 4281 4682 entries
+N3.5 12 snapshots 3 improved 9804800 8529920 bytes 13.003 % saved 4285 4847 entries
+S2.5 12 snapshots 1 improved 7052288 6275584 bytes 11.014 % saved 4207 4460 entries
+D4 12 snapshots 0 improved 11182080 11182080 bytes 0.0 % saved 336 336 entries

@@ -1,0 +1,2 @@
+PASS sim/2026-12-06_run8_golden_vectors/vectors/real_L0_qkv_N30 seed=7 out=4 py=100 inject=0 rows=2048 reads=3136 bytes=802816 scales=16384 useful=786432 blocked=0 cycles=28744 xreads=568 operands=49152
+PASS work/astra/D4 seed=7 out=4 py=100 inject=0 rows=2048 reads=4160 bytes=1064960 scales=16384 useful=1048576 blocked=0 cycles=37344 xreads=512 operands=65536

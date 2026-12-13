@@ -1,0 +1,2 @@
+PASS work/astra/negative seed=1 out=16 py=100 inject=0 rows=1024 reads=260 bytes=66560 scales=1024 useful=65536 blocked=0 cycles=5298 xreads=64 operands=4096
+PASS work/astra/maxplan seed=1 out=16 py=100 inject=0 rows=2048 reads=16640 bytes=4259840 scales=65536 useful=4194304 blocked=0 cycles=72372 xreads=4096 operands=262144

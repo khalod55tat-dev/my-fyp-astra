@@ -1,0 +1,5 @@
+PASS sim/2026-12-12_run20_rtl_replay/vectors/shift/syn_m1_d256 seed=4 out=16 py=35 inject=0 rows=1024 reads=416 bytes=100352 scales=2048 useful=98304 blocked=469 cycles=6200 xreads=72 operands=6144
+PASS sim/2026-12-06_run8_golden_vectors/vectors/real_L0_qkv_N30 seed=4 out=16 py=35 inject=0 rows=2048 reads=3136 bytes=802816 scales=16384 useful=786432 blocked=953 cycles=21289 xreads=568 operands=49152
+PASS sim/2026-12-06_run8_golden_vectors/vectors/real_L27_down_S25 seed=4 out=16 py=35 inject=0 rows=1024 reads=3936 bytes=1007616 scales=24576 useful=983040 blocked=476 cycles=27785 xreads=521 operands=61440
+PASS sim/2026-12-06_run8_golden_vectors/vectors/syn_m1_d256 seed=1 out=16 py=100 inject=1 rows=1024 reads=392 bytes=100352 scales=2048 useful=98304 blocked=0 cycles=4144 xreads=72 operands=6144
+PASS sim/2026-12-06_run8_golden_vectors/vectors/real_L0_qkv_N30 seed=1 out=16 py=100 inject=0 rows=2048 reads=3136 bytes=802816 scales=16384 useful=786432 blocked=0 cycles=14458 xreads=49152 operands=49152

@@ -1,0 +1,12 @@
+real_L0_qkv_N30 reference all-refined changed 52
+Astra 802816 bytes 240 entries relative L2 0.1142404
+threshold 802816 bytes 246 entries relative L2 0.1091146
+real_L13_o_N35 reference all-refined changed 62
+Astra 933888 bytes 449 entries relative L2 0.1184683
+threshold 933888 bytes 455 entries relative L2 0.1150484
+real_L27_down_S25 reference base-only changed 0
+Astra 1007616 bytes 98 entries relative L2 0.0000000
+threshold 1007616 bytes 98 entries relative L2 0.0000000
+stride 1034 storage 157101824 transfer 134208 bursts 643
+stride 1040 storage 158013440 transfer 133120 bursts 640
+stride 1280 storage 194478080 transfer 163840 bursts 640
