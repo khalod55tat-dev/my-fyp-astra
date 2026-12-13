@@ -33,6 +33,7 @@ module tb_replay;
   logic [7:0]  d_okind, d_opt; logic [47:0] d_ocol, d_otau; logic [15:0] d_obeat; logic [39:0] d_orow;
   logic        v_valid, v_ready = 0, d_done, d_err; logic [511:0] v_data; logic [31:0] pr_wait;
   bs_replay #(.FAULT(FAULT), .OUT(OUTP)) dut (
+    .plan_empty(1'b0),
     .clk, .rst_n, .start, .mode, .d_in, .n_tiles, .n0_base(n0b), .n1_base(n1b), .sc_base(scb), .st_start, .st_nreads,
     .p_valid, .p_ready, .p_word, .tiles_done,
     .arvalid(d_arvalid), .arready(d_arready), .araddr(d_araddr), .arlen(d_arlen),
