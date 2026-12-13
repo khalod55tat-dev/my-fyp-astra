@@ -27,6 +27,7 @@ module bs_reduce #(
   input  logic [S*144-1:0]  rr_data,
   output logic              rr_clr,
   // y_tile stream (to the scratchpad / top-K tracker)
+  input  logic              y_ready,
   output logic              y_valid,
   output logic [15:0]       y_tau,
   output logic [9:0]        y_row,         // row of k = 0; the beat holds rows y_row + 16k
@@ -36,7 +37,13 @@ module bs_reduce #(
 );
   logic [6:0]  cnt [0:1];
   logic [15:0] rt;                          // tile being / next to be reduced
-  logic        act, a1, a2; logic [7:0] ra1, ra2; logic [15:0] rt1, rt2;
+  logic        act, a1; logic [7:0] ra1; logic [15:0] rt1;
+  // Reserve a slot at read issue. BRAM data arrives one cycle later,
+  // including the last sample before the slice clears its parity.
+  logic [169:0] queue [0:3];
+  logic [1:0] wp, rp;
+  logic [2:0] used;
+  wire pop = y_valid && y_ready;
   logic [2:0]  nev [0:1];                  // drain events this cycle per parity
   always_comb begin
     nev[0] = '0; nev[1] = '0;
@@ -56,18 +63,18 @@ module bs_reduce #(
       cnt[0] <= cnt[0] + {4'd0, nev[0]} - ((go && !rt[0]) ? need : 7'd0);
       cnt[1] <= cnt[1] + {4'd0, nev[1]} - ((go &&  rt[0]) ? need : 7'd0);
       if (go) begin act <= 1'b1; rr_addr <= '0; rr_par <= rt[0]; end
-      else if (act) begin
+      else if (rr_en) begin
         rr_addr <= rr_addr + 8'd1;
         if (rr_addr == 8'd255) begin act <= 1'b0; rr_clr <= 1'b1; rt <= rt + 16'd1; tiles_done <= tiles_done + 16'd1; end
       end
     end
   end
-  assign rr_en = act;
+  assign rr_en = act && ((used + {2'd0,a1}) < 3'd4);
   // the last read (address 255) is issued in the same cycle as rr_clr is registered; its data is captured at the
   // next edge (rr_data is masked with the slice's yval flag, cleared by rr_clr one cycle later -> still valid).
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin a1 <= 0; a2 <= 0; ra1 <= 0; ra2 <= 0; rt1 <= 0; rt2 <= 0; end
-    else begin a1 <= act && !start; ra1 <= rr_addr; rt1 <= rt; a2 <= a1; ra2 <= ra1; rt2 <= rt1; end
+    if (!rst_n) begin a1 <= 0; ra1 <= 0; rt1 <= 0; end
+    else begin a1 <= rr_en && !start; ra1 <= rr_addr; rt1 <= rt; end
   end
   // R2: S-way sum of 4 rows
   logic [4*36-1:0] sum;
@@ -79,10 +86,17 @@ module bs_reduce #(
     assign sum[36*gk +: 36] = (v0 + v1) + (v2 + v3);
   end endgenerate
   always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin y_valid <= 1'b0; y_tau <= '0; y_row <= '0; y_data <= '0; end
+    if (!rst_n) begin used <= 0; wp <= 0; rp <= 0; end
+    else if (start) begin used <= 0; wp <= 0; rp <= 0; end
     else begin
-      y_valid <= a1; y_tau <= rt1; y_row <= {ra1[7:4], 2'b00, ra1[3:0]}; y_data <= sum;
+      used <= used + {2'b0,a1} - {2'b0,pop};
+      if (a1) wp <= wp + 1'b1;
+      if (pop) rp <= rp + 1'b1;
     end
   end
+  always_ff @(posedge clk) if (a1)
+    queue[wp] <= {rt1,ra1[7:4],2'b00,ra1[3:0],sum};
+  assign y_valid = used != 0;
+  assign {y_tau,y_row,y_data} = queue[rp];
   assign done = (tiles_done == n_tiles) && !act && !a1 && !y_valid;
 endmodule

@@ -1,0 +1,5 @@
+read_verilog -sv rtl/*.sv
+chparam -set ZERO_ELIDE 1 bs_matrix
+synth_xilinx -family xcup -top bs_matrix -noiopad -noclkbuf
+check -assert
+tee -o sim/astra/results/xcup_zero.txt stat -tech xilinx

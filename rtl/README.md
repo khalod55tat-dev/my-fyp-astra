@@ -1,3 +1,5 @@
+> **Astra update**  See [matrix RTL and revised interfaces](../docs/astra/ENGINE.md). This historical roadmap predates the connected engine.
+
 # RTL (started 12 Dec 2026, Run 19)
 
 SystemVerilog, parameterised, vendor primitives wrapped (FPGA ↔ ASIC). Build order and interfaces follow [`docs/A3_BitSieve_Architecture_Spec.md`](../docs/A3_BitSieve_Architecture_Spec.md) and the solid figures S1–S9.

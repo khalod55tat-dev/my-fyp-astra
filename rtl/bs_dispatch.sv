@@ -23,6 +23,7 @@ module bs_dispatch #(
   input  logic [15:0]       d_in,
   input  logic [15:0]       n_tiles,
   // Plan RAM write snoop (the planner's write handshake)
+  input  logic              plan_empty,
   input  logic              pw_fire,
   input  logic [31:0]       pw_word,
   // reduce progress
@@ -30,7 +31,7 @@ module bs_dispatch #(
   // slice requests and grants
   input  logic [S-1:0]      req,
   output logic [S-1:0]      gnt,         // one-hot, one cycle; the g_* fields are valid in the same cycle
-  output logic [11:0]       g_first,     // Plan RAM address of the unit's first entry
+  output logic [12:0]       g_first,     // Plan RAM address of the unit's first entry
   output logic [15:0]       g_tau,
   output logic [31:0]       g_noff,
   output logic [31:0]       g_scoff,
@@ -40,8 +41,8 @@ module bs_dispatch #(
   output logic              plan_done
 );
   localparam int UW = $clog2(MAXU) + 1;
-  logic [11:0]   ut [0:MAXU-1];
-  logic [11:0]   wcnt;
+  logic [12:0]   ut [0:MAXU-1];
+  logic [12:0]   wcnt;
   logic          uopen, pdone, active;
   logic [UW-1:0] nu;                     // complete units written so far
   logic [UW-1:0] cu;                     // next unit to grant
@@ -79,8 +80,11 @@ module bs_dispatch #(
         noff <= '0; scoff <= '0; dn <= d_in; nt <= n_tiles;
       end else if (active) begin
         // ---- unit table from the Plan RAM write stream
+        if (plan_empty) begin
+          pdone <= 1'b1; active <= 1'b0; done <= 1'b1;
+        end
         if (pw_fire) begin
-          wcnt <= wcnt + 12'd1;
+          wcnt <= wcnt + 13'd1;
           if (!uopen) begin ut[nu] <= wcnt; uopen <= 1'b1; end
           if (pw_word[7]) begin nu <= nu + 1'b1; uopen <= 1'b0; end
           if (pw_word[6]) pdone <= 1'b1;

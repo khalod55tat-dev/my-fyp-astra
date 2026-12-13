@@ -7,7 +7,9 @@
 // four copies hold the same data (4 x BRAM18).
 `timescale 1ns/1ps
 module bs_engine #(
+  parameter bit REUSE_X = 1,
   parameter int S     = 4,
+  parameter int X4    = 0,
   parameter int OUT   = 16,
   parameter int AW    = 40,
   parameter int FAULT = 0          // 1-6 replay side (Run 20), 7-9 lanes / drain, 10 reduce
@@ -23,7 +25,8 @@ module bs_engine #(
   input  logic [31:0]       st_start, st_nreads,
   input  logic              x_we,
   input  logic [11:0]       x_wa,
-  input  logic [9:0]        x_wd,
+  input  logic [(X4 ? 40 : 10)-1:0] x_wd,
+  input  logic              plan_empty, y_ready,
   input  logic              p_valid,
   output logic              p_ready,
   input  logic [31:0]       p_word,
@@ -63,14 +66,14 @@ module bs_engine #(
 
   bs_replay #(.S(S), .OUT(OUT), .AW(AW), .FAULT(FAULT)) u_rep (
     .clk, .rst_n, .start, .mode, .d_in, .n_tiles, .n0_base, .n1_base, .sc_base, .st_start, .st_nreads,
-    .p_valid, .p_ready, .p_word, .tiles_done,
+    .p_valid, .p_ready, .p_word, .plan_empty, .tiles_done,
     .arvalid, .arready, .araddr, .arlen, .rvalid, .rready, .rdata, .rlast,
     .o_valid, .o_ready, .o_kind, .o_data, .o_pt, .o_col, .o_beat, .o_row, .o_tau, .o_gend,
     .v_valid, .v_ready, .v_data, .done(r_done), .err, .pr_wait, .n_units, .units_ok);
 
   genvar gs;
   generate for (gs = 0; gs < S; gs++) begin : g_l
-    bs_lanes #(.FAULT(FAULT)) u_l (
+    bs_lanes #(.REUSE_X(REUSE_X),.X4(X4), .FAULT(FAULT)) u_l (
       .clk, .rst_n, .start, .promo_en, .x_we, .x_wa, .x_wd,
       .i_valid(o_valid[gs]), .i_ready(o_ready[gs]), .i_kind(o_kind[2*gs +: 2]), .i_data(o_data[128*gs +: 128]),
       .i_pt(o_pt[2*gs +: 2]), .i_col(o_col[12*gs +: 12]), .i_beat(o_beat[4*gs +: 4]), .i_row(o_row[10*gs +: 10]),
@@ -83,7 +86,7 @@ module bs_engine #(
   logic red_done;
   bs_reduce #(.S(S), .FAULT(FAULT)) u_red (
     .clk, .rst_n, .start(start && mode != 2'd2), .n_tiles, .n_units, .units_ok, .dd_valid, .dd_tau,
-    .rr_en, .rr_par, .rr_addr, .rr_data, .rr_clr, .y_valid, .y_tau, .y_row, .y_data, .tiles_done, .done(red_done));
+    .rr_en, .rr_par, .rr_addr, .rr_data, .rr_clr, .y_ready, .y_valid, .y_tau, .y_row, .y_data, .tiles_done, .done(red_done));
 
   assign done = r_done && ((mode == 2'd2) || (red_done && (l_busy == '0)));
 endmodule

@@ -27,6 +27,7 @@ module tb_engine;
   logic        v_valid, v_ready = 0, d_done, d_err, y_valid; logic [511:0] v_data; logic [31:0] pr_wait;
   logic [15:0] y_tau; logic [9:0] y_row; logic [143:0] y_data; logic [127:0] stall_c, beat_c;
   bs_engine #(.FAULT(FAULT), .OUT(OUTP)) dut (
+    .plan_empty(1'b0), .y_ready(1'b1),
     .clk, .rst_n, .start, .mode, .promo_en(promo), .d_in, .n_tiles, .n0_base(n0b), .n1_base(n1b), .sc_base(scb),
     .st_start, .st_nreads, .x_we, .x_wa, .x_wd, .p_valid, .p_ready, .p_word,
     .arvalid(d_arvalid), .arready(d_arready), .araddr(d_araddr), .arlen(d_arlen),
@@ -130,7 +131,7 @@ module tb_engine;
           int r; longint v, e; r = y_tau * 1024 + y_row + 16 * k;
           v = $signed(y_data[36*k +: 36]); e = $signed(ey[r]);
           ywr[r]++;
-          if (v != e) begin err++; if (err < 8) $display("y[%0d] (tile %0d row %0d) = %0d exp %0d", r, y_tau, y_row + 16 * k, v, e); end
+          if ($isunknown(y_data) || $isunknown(ey[r]) || v != e) begin err++; if (err < 8) $display("y[%0d] (tile %0d row %0d) = %0d exp %0d", r, y_tau, y_row + 16 * k, v, e); end
         end
       end
       if (v_valid && v_ready) begin

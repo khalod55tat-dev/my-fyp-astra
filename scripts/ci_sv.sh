@@ -2,9 +2,10 @@
 # Short SystemVerilog regression for CI (Run 14; BACKLOG "testbench left-overs", CGRA4ML-style CI).
 # Runs a quick profile of the Run-8, Run-12, Run-14, Run-15, Run-16 testbenches the Run-19 RTL front-end + planner the Run-20 RTL replay side and the Run-21 RTL lanes / drain / reduce in Icarus Verilog 12 and exits non-zero if any positive
 # case does not PASS or any planted fault does not FAIL.  usage (repo root): bash scripts/ci_sv.sh   (~2 min)
-set -u
+set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); B=$(mktemp -d); OUT=$ROOT/ci_sv_results.txt; : > $OUT
 R8=$ROOT/sim/2026-12-06_run8_golden_vectors; R12=$ROOT/sim/2026-12-08_run12_verif_kit; R14=$ROOT/sim/2026-12-09_run14_gumbel_blkagu
+trap 'rm -rf "$B"' EXIT
 pos() { "$@" 2>/dev/null | grep -E '^tb_[a-z0-9_]+[: ]' | grep -v '^tb_vu_step' | grep -v 'finish called' | sed 's/^/POS /' | tee -a $OUT; }
 neg() { "$@" 2>/dev/null | grep -E '^tb_[a-z0-9_]+[: ]' | grep -v '^tb_vu_step' | grep -v 'finish called' | tail -n1 | sed 's/^/NEG /' | tee -a $OUT; }
 cd $R8/sv && iverilog -g2012 -o $B/tb_lane bs_ref_pkg.sv tb_lane.sv && iverilog -g2012 -o $B/tb_frontend bs_ref_pkg.sv tb_frontend.sv \
@@ -47,13 +48,14 @@ for fc in "1 ../vectors/shift/syn_m1_d256" "2 ../vectors/shift/syn_m1_d256" "3 .
   set -- $fc; iverilog -g2012 -I $R12/sv -Ptb_replay.FAULT=$1 -o $B/tbr_f$1 $R20SRC 2>/dev/null; neg vvp -n $B/tbr_f$1 +CASE=$2 +SEED=3; done
 iverilog -g2012 -I $R12/sv -Ptb_replay.FAULT=6 -o $B/tbr_f6 $R20SRC 2>/dev/null; neg vvp -n $B/tbr_f6 +STREAM=$R12/vectors/stream_syn +SEED=3
 R21=$ROOT/sim/2026-12-13_run21_rtl_lanes                     # Run 21: RTL blocks 3-6 (rtl/bs_engine.sv: replay + lanes + drain + reduce)
-cd $R21/sv && bash build.sh $B/tbe || true
+cd $R21/sv && bash build.sh $B/tbe
 for c in syn_m1_d256 syn_m0_th2_promo syn_worst_d512; do pos vvp -n $B/tbe +CASE=$R20/vectors/shift/$c +SEED=3 +PW=50; done
 pos vvp -n $B/tbe +STREAM=$R12/vectors/stream_syn +SEED=3
 for fc in "7 syn_worst_d512" "8 syn_m1_d256" "9 syn_worst_d512" "10 syn_worst_d512"; do   # syn_worst has equal s8 bytes, so fault 8 needs another case
   set -- $fc; bash build.sh $B/tbe_f$1 "-Ptb_engine.FAULT=$1" >/dev/null 2>&1; neg vvp -n $B/tbe_f$1 +CASE=$R20/vectors/shift/$2 +SEED=3 +PW=50; done
 rm -rf $B
-bad=$(( $(grep '^POS' $OUT | grep -vc 'PASS$') + $(grep '^NEG' $OUT | grep -vc 'FAIL$') ))
-[ "$(grep -c '^POS' $OUT)" -ge 30 ] || bad=$((bad + 1))          # every positive check must have printed its line
+bad=$(awk '/^POS / && $NF!="PASS" {n++} /^NEG / && $NF!="FAIL" {n++} END {print n+0}' "$OUT")
+[ "$(grep -c '^POS' $OUT)" -eq 30 ] || bad=$((bad + 1))          # every positive check must have printed its line
+[ "$(grep -c '^NEG' $OUT)" -eq 29 ] || bad=$((bad + 1))
 echo "CI: $(grep -c '^POS' $OUT) positive, $(grep -c '^NEG' $OUT) negative checks, $bad unexpected"
 [ "$bad" = "0" ]

@@ -96,57 +96,58 @@ def stats_of(rl, ent, lay):
     return dict(reads=len(rl), beats=int(sum(nb)), short_reads=int(sum(b < 16 for b in nb)), entries=len(ent),
                 units=len(A.units(ent)), n_tiles=lay["n_tiles"], d_in=lay["d_in"])
 
-sets = sys.argv[1:] or ["run8", "shift", "real"]
-summary = {}
-if "run8" in sets:
-    out = {}
-    for cn in sorted(os.listdir(R8)):
-        if not os.path.exists(f"{R8}/{cn}/desc.hex"): continue
-        dw, mode, th, pe, lay, x, tiers, ent, y, img = run8_case(cn)
-        check_golden(img, lay, mode, tiers, x, ent, th, pe, y)
-        d = f"{HERE}/vectors/run8/{cn}"; os.makedirs(d, exist_ok=True)
-        rl = reads_list(ent, lay)
-        wr(f"{d}/reads.hex", rl, 96, "golden reads: [95:80] tile [79:64] unit [57:56] region [55:48] ARLEN [40] unit_end [39:0] addr")
-        out[cn] = stats_of(rl, ent, lay); print("run8", cn, out[cn])
-    summary["run8"] = out
-if "shift" in sets or "real" in sets:
-    out, outr = {}, {}
-    for cn in sorted(os.listdir(R8)):
-        if not os.path.exists(f"{R8}/{cn}/desc.hex"): continue
-        real = cn.startswith("real")
-        if real and "real" not in sets: continue
-        if not real and "shift" not in sets: continue
-        dw, mode, th, pe, lay, x, tiers, ent, y, img = run8_case(cn)
-        dw2, lay2, img2 = shifted(dw, mode, lay, img)
-        check_golden(img2, lay2, mode, tiers, x, ent, th, pe, y)
-        d = f"{ROOT}/work/run20/real_shift/{cn}" if real else f"{HERE}/vectors/shift/{cn}"
-        rl = write_case(d, dw2, x, img2, lay2, tiers, ent, y, f"Run-8 {cn} with regions moved by {[hex(s) for s in SHIFT]}")
-        (outr if real else out)[cn] = stats_of(rl, ent, lay2); print("shift", cn, stats_of(rl, ent, lay2))
-    if out: summary["shift"] = out
-    if outr: summary["real_shift"] = outr
-if "real" in sets:
-    sys.path.insert(0, f"{ROOT}/sim/2026-12-06_run8_golden_vectors"); import wload
-    meta = json.load(open(f"{R19}/cases.json")); C = rd(f"{R19}/cases.hex"); X = rd(f"{R19}/x.hex")
-    out, cache = {}, {}
-    for i, m in enumerate(meta):
-        w = C[i]; xoff, mode, th, d_in = w >> 64 & 0xFFFFFFFF, w >> 52 & 3, w >> 48 & 7, w >> 32 & 0xFFFF
-        Nh, Na = w >> 16 & 0xFFFF, w & 0xFFFF
-        xs = []
-        for a in range(d_in // 4):
-            v = X[xoff + a]; xs += [(v >> (8 * k)) & 0xFF for k in range(4)]
-        x = np.array([v - 256 if v > 127 else v for v in xs], np.int64)
-        _, l, g, _, pt = m["name"].split(".", 4)
-        key = (int(l), g)
-        if key not in cache:
-            cache.clear(); W = wload.matrix(int(l), g); s8, Sf, shw = A.hw_scales(W); t, r = A.quantise(W, shw); cache[key] = (t, r, s8)
-        t, r, s8 = cache[key]
-        img, lay = A.pack_image(t, r, s8, mode)
-        fe = A.front_end(x, Nh, Na, mode); tiers = fe["tiers"]; ent = A.plan(tiers, mode, th)
-        y = A.reference_int(t, r, s8, x, tiers)
-        st = check_golden(img, lay, mode, tiers, x, ent, th, 0, y)
-        desc = A.descriptor(mode, d_in, lay["n_tiles"], lay, Nh, Na, th, 0)
-        rl = write_case(f"{ROOT}/work/run20/real/{m['name']}", desc, x, img, lay, tiers, ent, y, f"real Qwen3-0.6B {m['name']}")
-        out[m["name"]] = dict(stats_of(rl, ent, lay), golden_beats=st["beats"]); print("real", m["name"], out[m["name"]], flush=True)
-    summary["real"] = out
-old = json.load(open(f"{HERE}/vectors_summary.json")) if os.path.exists(f"{HERE}/vectors_summary.json") else {}
-old.update(summary); json.dump(old, open(f"{HERE}/vectors_summary.json", "w"), indent=1)
+if __name__ == "__main__":
+    sets = sys.argv[1:] or ["run8", "shift", "real"]
+    summary = {}
+    if "run8" in sets:
+        out = {}
+        for cn in sorted(os.listdir(R8)):
+            if not os.path.exists(f"{R8}/{cn}/desc.hex"): continue
+            dw, mode, th, pe, lay, x, tiers, ent, y, img = run8_case(cn)
+            check_golden(img, lay, mode, tiers, x, ent, th, pe, y)
+            d = f"{HERE}/vectors/run8/{cn}"; os.makedirs(d, exist_ok=True)
+            rl = reads_list(ent, lay)
+            wr(f"{d}/reads.hex", rl, 96, "golden reads: [95:80] tile [79:64] unit [57:56] region [55:48] ARLEN [40] unit_end [39:0] addr")
+            out[cn] = stats_of(rl, ent, lay); print("run8", cn, out[cn])
+        summary["run8"] = out
+    if "shift" in sets or "real" in sets:
+        out, outr = {}, {}
+        for cn in sorted(os.listdir(R8)):
+            if not os.path.exists(f"{R8}/{cn}/desc.hex"): continue
+            real = cn.startswith("real")
+            if real and "real" not in sets: continue
+            if not real and "shift" not in sets: continue
+            dw, mode, th, pe, lay, x, tiers, ent, y, img = run8_case(cn)
+            dw2, lay2, img2 = shifted(dw, mode, lay, img)
+            check_golden(img2, lay2, mode, tiers, x, ent, th, pe, y)
+            d = f"{ROOT}/work/run20/real_shift/{cn}" if real else f"{HERE}/vectors/shift/{cn}"
+            rl = write_case(d, dw2, x, img2, lay2, tiers, ent, y, f"Run-8 {cn} with regions moved by {[hex(s) for s in SHIFT]}")
+            (outr if real else out)[cn] = stats_of(rl, ent, lay2); print("shift", cn, stats_of(rl, ent, lay2))
+        if out: summary["shift"] = out
+        if outr: summary["real_shift"] = outr
+    if "real" in sets:
+        sys.path.insert(0, f"{ROOT}/sim/2026-12-06_run8_golden_vectors"); import wload
+        meta = json.load(open(f"{R19}/cases.json")); C = rd(f"{R19}/cases.hex"); X = rd(f"{R19}/x.hex")
+        out, cache = {}, {}
+        for i, m in enumerate(meta):
+            w = C[i]; xoff, mode, th, d_in = w >> 64 & 0xFFFFFFFF, w >> 52 & 3, w >> 48 & 7, w >> 32 & 0xFFFF
+            Nh, Na = w >> 16 & 0xFFFF, w & 0xFFFF
+            xs = []
+            for a in range(d_in // 4):
+                v = X[xoff + a]; xs += [(v >> (8 * k)) & 0xFF for k in range(4)]
+            x = np.array([v - 256 if v > 127 else v for v in xs], np.int64)
+            _, l, g, _, pt = m["name"].split(".", 4)
+            key = (int(l), g)
+            if key not in cache:
+                cache.clear(); W = wload.matrix(int(l), g); s8, Sf, shw = A.hw_scales(W); t, r = A.quantise(W, shw); cache[key] = (t, r, s8)
+            t, r, s8 = cache[key]
+            img, lay = A.pack_image(t, r, s8, mode)
+            fe = A.front_end(x, Nh, Na, mode); tiers = fe["tiers"]; ent = A.plan(tiers, mode, th)
+            y = A.reference_int(t, r, s8, x, tiers)
+            st = check_golden(img, lay, mode, tiers, x, ent, th, 0, y)
+            desc = A.descriptor(mode, d_in, lay["n_tiles"], lay, Nh, Na, th, 0)
+            rl = write_case(f"{ROOT}/work/run20/real/{m['name']}", desc, x, img, lay, tiers, ent, y, f"real Qwen3-0.6B {m['name']}")
+            out[m["name"]] = dict(stats_of(rl, ent, lay), golden_beats=st["beats"]); print("real", m["name"], out[m["name"]], flush=True)
+        summary["real"] = out
+    old = json.load(open(f"{HERE}/vectors_summary.json")) if os.path.exists(f"{HERE}/vectors_summary.json") else {}
+    old.update(summary); json.dump(old, open(f"{HERE}/vectors_summary.json", "w"), indent=1)
