@@ -13,8 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Icarus Verilog
         run: sudo apt-get update && sudo apt-get install -y iverilog
-      - name: Short regression (Run 8 / 12 / 14 testbenches)
+      - name: Baseline regression and fault injection
         run: bash scripts/ci_sv.sh
+      - name: Astra integration and boundary checks
+        run: bash sim/astra/test.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
