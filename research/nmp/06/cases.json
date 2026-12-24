@@ -1,0 +1,514 @@
+{
+  "L13_qkv": {
+    "layer": 13,
+    "index": 19,
+    "op": "qkv",
+    "policy": "N30",
+    "input": 1024,
+    "rows": 4096,
+    "entries": 227,
+    "groups": 32,
+    "bursts": 6272,
+    "per_tile_slice": [
+      [
+        308,
+        500,
+        362,
+        398
+      ],
+      [
+        308,
+        500,
+        362,
+        398
+      ],
+      [
+        308,
+        500,
+        362,
+        398
+      ],
+      [
+        308,
+        500,
+        362,
+        398
+      ]
+    ],
+    "hash_trace": "d30f2f1e198807010bf1a9030bd27765c916647626fa4eb7f7a11642a55aeccb"
+  },
+  "L13_o": {
+    "layer": 13,
+    "index": 19,
+    "op": "o",
+    "policy": "N30",
+    "input": 2048,
+    "rows": 1024,
+    "entries": 453,
+    "groups": 16,
+    "bursts": 3136,
+    "per_tile_slice": [
+      [
+        764,
+        762,
+        870,
+        740
+      ]
+    ],
+    "hash_trace": "07c0056372d5f23f4439104d60819e701a4143f083ce305496287696e6c71e72"
+  },
+  "L13_gu": {
+    "layer": 13,
+    "index": 19,
+    "op": "gu",
+    "policy": "N30",
+    "input": 1024,
+    "rows": 6144,
+    "entries": 248,
+    "groups": 48,
+    "bursts": 9408,
+    "per_tile_slice": [
+      [
+        468,
+        354,
+        372,
+        374
+      ],
+      [
+        468,
+        354,
+        372,
+        374
+      ],
+      [
+        468,
+        354,
+        372,
+        374
+      ],
+      [
+        468,
+        354,
+        372,
+        374
+      ],
+      [
+        468,
+        354,
+        372,
+        374
+      ],
+      [
+        468,
+        354,
+        372,
+        374
+      ]
+    ],
+    "hash_trace": "5b4a14c407056a0c574c52c7b9bf6314f19b8045b50649101f8112d82d0d031c"
+  },
+  "L13_down": {
+    "layer": 13,
+    "index": 19,
+    "op": "down",
+    "policy": "N30",
+    "input": 3072,
+    "rows": 1024,
+    "entries": 757,
+    "groups": 24,
+    "bursts": 4704,
+    "per_tile_slice": [
+      [
+        1194,
+        1174,
+        1180,
+        1156
+      ]
+    ],
+    "hash_trace": "f63e00937dd6be52a9bdc62512bba2166156ab64f02d1f0f219854478e4ece4f"
+  },
+  "L21_qkv": {
+    "layer": 21,
+    "index": 31,
+    "op": "qkv",
+    "policy": "N30",
+    "input": 1024,
+    "rows": 4096,
+    "entries": 232,
+    "groups": 32,
+    "bursts": 6272,
+    "per_tile_slice": [
+      [
+        460,
+        406,
+        352,
+        350
+      ],
+      [
+        460,
+        406,
+        352,
+        350
+      ],
+      [
+        460,
+        406,
+        352,
+        350
+      ],
+      [
+        460,
+        406,
+        352,
+        350
+      ]
+    ],
+    "hash_trace": "91e96ff80b7b0652ff7d861c43cbc9fc936938d0001d9ad8b0833a23523109f0"
+  },
+  "L21_o": {
+    "layer": 21,
+    "index": 31,
+    "op": "o",
+    "policy": "N30",
+    "input": 2048,
+    "rows": 1024,
+    "entries": 359,
+    "groups": 16,
+    "bursts": 3136,
+    "per_tile_slice": [
+      [
+        696,
+        854,
+        884,
+        702
+      ]
+    ],
+    "hash_trace": "7a2920d26af9766659b0db38bb0a07442d88d1f3fd1502da865971085d09c385"
+  },
+  "L21_gu": {
+    "layer": 21,
+    "index": 31,
+    "op": "gu",
+    "policy": "N30",
+    "input": 1024,
+    "rows": 6144,
+    "entries": 250,
+    "groups": 48,
+    "bursts": 9408,
+    "per_tile_slice": [
+      [
+        452,
+        362,
+        368,
+        386
+      ],
+      [
+        452,
+        362,
+        368,
+        386
+      ],
+      [
+        452,
+        362,
+        368,
+        386
+      ],
+      [
+        452,
+        362,
+        368,
+        386
+      ],
+      [
+        452,
+        362,
+        368,
+        386
+      ],
+      [
+        452,
+        362,
+        368,
+        386
+      ]
+    ],
+    "hash_trace": "f72c76ea84bcac0efbfa7a8cf73ea62997d7f6da42aa4e01296e9570076eb202"
+  },
+  "L21_down": {
+    "layer": 21,
+    "index": 31,
+    "op": "down",
+    "policy": "N30",
+    "input": 3072,
+    "rows": 1024,
+    "entries": 679,
+    "groups": 24,
+    "bursts": 4704,
+    "per_tile_slice": [
+      [
+        1182,
+        1176,
+        1176,
+        1170
+      ]
+    ],
+    "hash_trace": "c1c70852a4aa33d230da43bc8dcf93f2bb7cc90130f798fbba43655cf378dbf4"
+  },
+  "L27_qkv": {
+    "layer": 27,
+    "index": 43,
+    "op": "qkv",
+    "policy": "N30",
+    "input": 1024,
+    "rows": 4096,
+    "entries": 251,
+    "groups": 32,
+    "bursts": 6272,
+    "per_tile_slice": [
+      [
+        440,
+        382,
+        382,
+        364
+      ],
+      [
+        440,
+        382,
+        382,
+        364
+      ],
+      [
+        440,
+        382,
+        382,
+        364
+      ],
+      [
+        440,
+        382,
+        382,
+        364
+      ]
+    ],
+    "hash_trace": "628ae3aab8138a06247d35fb696d91a72ba56b5d7a915e2bef952d6504fbaa07"
+  },
+  "L27_o": {
+    "layer": 27,
+    "index": 43,
+    "op": "o",
+    "policy": "N30",
+    "input": 2048,
+    "rows": 1024,
+    "entries": 446,
+    "groups": 16,
+    "bursts": 3136,
+    "per_tile_slice": [
+      [
+        800,
+        774,
+        646,
+        916
+      ]
+    ],
+    "hash_trace": "c0aff09dbd042e6c87d5d3f131cf850b0f0977e964d619ee62bd03b692c96247"
+  },
+  "L27_gu": {
+    "layer": 27,
+    "index": 43,
+    "op": "gu",
+    "policy": "N30",
+    "input": 1024,
+    "rows": 6144,
+    "entries": 249,
+    "groups": 48,
+    "bursts": 9408,
+    "per_tile_slice": [
+      [
+        454,
+        358,
+        374,
+        382
+      ],
+      [
+        454,
+        358,
+        374,
+        382
+      ],
+      [
+        454,
+        358,
+        374,
+        382
+      ],
+      [
+        454,
+        358,
+        374,
+        382
+      ],
+      [
+        454,
+        358,
+        374,
+        382
+      ],
+      [
+        454,
+        358,
+        374,
+        382
+      ]
+    ],
+    "hash_trace": "e74adf8ad2dc33dcae3c7136330ba43cb3f8876cf8367dee4f6eb9a8c42924de"
+  },
+  "L27_down": {
+    "layer": 27,
+    "index": 43,
+    "op": "down",
+    "policy": "N30",
+    "input": 3072,
+    "rows": 1024,
+    "entries": 152,
+    "groups": 24,
+    "bursts": 4704,
+    "per_tile_slice": [
+      [
+        1148,
+        1132,
+        1308,
+        1116
+      ]
+    ],
+    "hash_trace": "716e14584d0b08ebc461d461da808d3b25bc85640fbc19410ef7608e77802b8c"
+  },
+  "D4_qkv": {
+    "layer": 13,
+    "index": -1,
+    "op": "qkv",
+    "policy": "D4",
+    "input": 1024,
+    "rows": 4096,
+    "entries": 16,
+    "groups": 32,
+    "bursts": 8320,
+    "per_tile_slice": [
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ]
+    ],
+    "hash_trace": "92c9902ae5697ac8d44a26d1f797272dd5381f99c925b99c67e23658033f3c5f"
+  },
+  "D4_o": {
+    "layer": 13,
+    "index": -1,
+    "op": "o",
+    "policy": "D4",
+    "input": 2048,
+    "rows": 1024,
+    "entries": 32,
+    "groups": 16,
+    "bursts": 4160,
+    "per_tile_slice": [
+      [
+        1040,
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "hash_trace": "258fd7e60bcc435bda5a4ae91016373f1aea51eec9111a8529dc49e42990b80d"
+  },
+  "D4_gu": {
+    "layer": 13,
+    "index": -1,
+    "op": "gu",
+    "policy": "D4",
+    "input": 1024,
+    "rows": 6144,
+    "entries": 16,
+    "groups": 48,
+    "bursts": 12480,
+    "per_tile_slice": [
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ]
+    ],
+    "hash_trace": "5f79db441b7aab027361a62b6b115833e8101b4154242fd7fb292ed1d7723d65"
+  },
+  "D4_down": {
+    "layer": 13,
+    "index": -1,
+    "op": "down",
+    "policy": "D4",
+    "input": 3072,
+    "rows": 1024,
+    "entries": 48,
+    "groups": 24,
+    "bursts": 6240,
+    "per_tile_slice": [
+      [
+        1560,
+        1560,
+        1560,
+        1560
+      ]
+    ],
+    "hash_trace": "0a5ffad649f273002cd56763cac83f246827d393fc4a546a7eafb556eb75943a"
+  }
+}

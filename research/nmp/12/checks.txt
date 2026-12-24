@@ -1,0 +1,38 @@
+D4 0 peak 59360 e137bdc5ae142f097ecc2ff22bcbd2091148d3a75b7561b6a1b3245aa8fbe54a
+D4 1 peak 75040 38c664979deb70956e78f21be50baeb16689d7dba9cad5ef6e0cae4cb2cbe9e9
+D4 2 peak 48944 d32c21f77a4acc5edc138711221e72d9ca6b2f05470714c7ca5f8a074d2c348d
+D4 3 peak 81552 d7a972b8b35655c09cc69dc03578f1ac22cbed2240a1ca3a6821e010f187bb44
+D4 4 peak 68816 a3188134e9f6f9d763f783e15d95fb290546f2fa16d6f896c74d9b0acb959284
+D4 5 peak 46464 1ae06dbbdc601365e3f60656722cb67a6fc9d07c8395d85ca0555b282a2bc8ce
+N30 0 peak 37536 d45ce55e72ae29c96c6bf0a09b7aa4480eb8fb80ed421142e63d3c0fb59938ec
+N30 1 peak 69152 88743412411d85b66c9de023c18a2c01ba82e195da5c2ef9600a5c53b9491b13
+N30 2 peak 38345 471eb2132631a69d67e173943f2eb05b037b721179f553e5e92574f9bc391fee
+N30 3 peak 71580 5a62c7ada088ab610f8f1f0fe3e6b12467af640543639bb53c81d6494ac03784
+N30 4 peak 69056 da65ebe4ac7b785aa8e3d09264e0c56afff9f2217dedf3d7607c58580b86b06a
+N30 5 peak 48503 de0168da2cc756fc06a5e546264b4266e1d1e04cae7e99ca9fce84601c13382a
+N40 0 peak 36135 6298a44129b88376d608e806e96af2e1a2abe95b1477e4c4c1e5591bd55c2c3e
+tier counts [ 267 1514  267] matrix 368060416 scales 370157568 1633748992
+first pair logical 368060416 368060672 physical 1633617920 1633618176 x index, x, row0 coefficient, contribution 0 -43 -80 3440
+group, slice, pairs, row0 dot, scale, partial 0 0 163 -4709 237 -1116033
+group, slice, pairs, row0 dot, scale, partial 1 1 134 2940 219 643860
+group, slice, pairs, row0 dot, scale, partial 2 2 122 357 198 70686
+group, slice, pairs, row0 dot, scale, partial 3 3 140 7415 155 1149325
+group, slice, pairs, row0 dot, scale, partial 4 2 130 -2843 156 -372822
+group, slice, pairs, row0 dot, scale, partial 5 1 135 -2178 175 262710
+group, slice, pairs, row0 dot, scale, partial 6 3 174 8449 142 2349083
+group, slice, pairs, row0 dot, scale, partial 7 0 151 -21908 200 -5497633
+group, slice, pairs, row0 dot, scale, partial 8 2 100 -5907 179 -1430175
+group, slice, pairs, row0 dot, scale, partial 9 1 52 -2902 215 -361220
+group, slice, pairs, row0 dot, scale, partial 10 0 138 -255 170 -5540983
+group, slice, pairs, row0 dot, scale, partial 11 3 126 1275 255 2674208
+group, slice, pairs, row0 dot, scale, partial 12 1 147 -18381 199 -4019039
+group, slice, pairs, row0 dot, scale, partial 13 2 146 10179 245 1063680
+group, slice, pairs, row0 dot, scale, partial 14 3 89 2454 182 3120836
+group, slice, pairs, row0 dot, scale, partial 15 0 101 -3392 174 -6131191
+row0 reduction [-6131191 -4019039  1063680  3120836] -5965714
+N40 1 peak 55757 16f1c622d6464078380c7122e52238d2063c36a156738bbeae2857bf30b28a2f
+N40 2 peak 32595 315037e15082c928b6eef02fb6cd4b03b9eaf11c83e7d08cd6c400031bfddae0
+N40 3 peak 78004 725e958b5659433b5027e3158c6374641e427eb12f04508c799dd8d3a8b8d6d6
+N40 4 peak 79278 ec1a02fda3159c01e960f8ef26a29a13a0336af131e4c5a75d7adc2c1bcb2524
+N40 5 peak 48622 53f08211a8ad43846e79c82f4ac61a2a92b904a8ae30d2490b49c66c9b41a330
+8192 signed activation x code cases OK

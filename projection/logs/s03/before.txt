@@ -1,0 +1,13 @@
+Case 1
+FAIL false OKAY during fatal commit
+Case 2
+FAIL false OKAY during fatal commit
+Case 3
+FAIL result exposed on fault
+Case 4
+FAIL result exposed on fault
+Case 5
+PASS quarantine race 5
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+Case 6
+FAIL false OKAY during fatal commit

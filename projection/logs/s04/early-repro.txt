@@ -1,0 +1,1 @@
+PASS reproduced all three lost-completion cases on the previous controller

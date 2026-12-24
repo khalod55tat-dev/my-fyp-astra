@@ -1,0 +1,9 @@
+read_verilog -defer -sv core/rtl/*.sv rtl/*.sv
+hierarchy -check -top bs_kv260
+proc
+opt
+check -assert
+memory -nomap
+opt_clean
+check -assert
+stat

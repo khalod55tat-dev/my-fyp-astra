@@ -1,0 +1,62 @@
+--- a/rtl/bs_projection.sv
++++ b/rtl/bs_projection.sv
+@@ -39,6 +39,10 @@
+     // Capture AW and W independently. Commit once, and serialize the synchronous
+     // RAM read with that commit. A pending read cannot be overtaken by START.
+     logic have_aw,have_w,read_ram;
++    // No queued acknowledgements. Each half of an ACK must transfer
++    // while this completion is already visible. Commit can lag either
++    // acceptance by many cycles. Check the live phase for quarantine too.
++    logic aw_saw_done,w_saw_done;
+     logic [16:0] aw;
+     logic [31:0] wd;
+     logic [3:0] strb;
+@@ -50,7 +54,8 @@
+     wire [31:0] mask={{8{strb[3]}},{8{strb[2]}},{8{strb[1]}},{8{strb[0]}}};
+     wire [31:0] payload=wd & mask;
+     wire start=commit && !stray_r && aw==0 && payload==1 && phase==IDLE;
+-    wire ack=commit && !stray_r && aw==0 && payload==2 && phase==HELD;
++    wire ack=commit && !stray_r && aw==0 && payload==2 && phase==HELD &&
++             aw_saw_done && w_saw_done;
+     wire wr_desc=aw>=17'h10000 && aw<17'h10020;
+     wire wr_x=aw>=17'h11000 && aw<17'h12000;
+     wire wr_cfg=aw==8 || aw==16 || aw==20 || aw==24;
+@@ -65,12 +70,17 @@
+     wire [3:0] ci=(offset[6:3]-4'd4);
+     always_ff @(posedge clk or negedge rst_n) begin
+         if(!rst_n) begin
++            aw_saw_done<=0; w_saw_done<=0;
+             have_aw<=0; have_w<=0; read_ram<=0; s_bvalid<=0; s_rvalid<=0;
+             s_bresp<=0; s_rresp<=0; s_rdata<=0; aw<=0; wd<=0; strb<=0;
+             seq<=0; base<=0; span<=0; timeout_cycles<=0; descriptor<=0;
+         end else begin
+-            if(s_awready && s_awvalid) begin have_aw<=1; aw<=s_awaddr; end
+-            if(s_wready && s_wvalid) begin have_w<=1; wd<=s_wdata; strb<=s_wstrb; end
++            if(s_awready && s_awvalid) begin
++                have_aw<=1; aw<=s_awaddr; aw_saw_done<=phase==HELD;
++            end
++            if(s_wready && s_wvalid) begin
++                have_w<=1; wd<=s_wdata; strb<=s_wstrb; w_saw_done<=phase==HELD;
++            end
+             if(s_bready && s_bvalid) s_bvalid<=0;
+             if(commit) begin
+                 have_aw<=0; have_w<=0; s_bvalid<=1; s_bresp<=write_ok ? 0 : 2;
+@@ -258,6 +268,18 @@
+ `ifdef BS_ASSERT
+     default clocking cb @(posedge clk); endclocking
+     default disable iff (!rst_n);
++    assert property (s_awready && s_awvalid |=> have_aw &&
++                     aw==$past(s_awaddr) && aw_saw_done==$past(phase==HELD));
++    assert property (s_wready && s_wvalid |=> have_w &&
++                     {strb,wd}==$past({s_wstrb,s_wdata}) && w_saw_done==$past(phase==HELD));
++    assert property (have_aw && !commit |=> have_aw && $stable({aw,aw_saw_done}));
++    assert property (have_w && !commit |=> have_w && $stable({wd,strb,w_saw_done}));
++    assert property (commit |=> s_bvalid && !have_aw && !have_w);
++    assert property (commit && aw==0 && payload==2 && !(aw_saw_done && w_saw_done)
++                     |=> s_bvalid && s_bresp==2);
++    assert property (read_ram |-> !commit && !executing);
++    assert property (rd_mem |-> !executing && !publish_store);
++    assert property (commit && editable && wr_x |-> !publish_store && !rd_mem && phase==IDLE);
+     assert property (s_bvalid && !s_bready |=> s_bvalid && $stable(s_bresp));
+     assert property (s_rvalid && !s_rready |=> s_rvalid && $stable({s_rdata,s_rresp}));
+     assert property (sb_we && !sb_ready && executing |=> !executing || core_err ||

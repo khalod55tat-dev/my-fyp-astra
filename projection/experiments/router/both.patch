@@ -1,0 +1,52 @@
+--- a/rtl/bs_router.sv
++++ b/rtl/bs_router.sv
+@@ -44,13 +44,31 @@
+   output logic          err
+ );
+   localparam int QW = $clog2(OUT);
++  // Opt in only for the validated 1..6 tile, aligned, 16-beat projection shell.
++`ifdef BS_PROJECTION_TAGS
++  logic [19:0] q [0:OUT-1];
++  wire [19:0] push_data = {tq_tag[28:25],tq_tag[19:4]};
++`ifdef BS_ASSERT
++  always @(posedge clk) if (rst_n && tq_push) begin
++    assert (tq_tag[37:26] < 12'd6);
++    assert (tq_tag[24:20] == 5'd16 && tq_tag[3:0] == 4'd0);
++    assert (tq_tag[19:18] != 2'd3);
++  end
++`endif
++`else
+   logic [TW-1:0] q [0:OUT-1];
++  wire [TW-1:0] push_data = tq_tag;
++`endif
+   logic [QW-1:0] wp, rp;
+   logic [QW:0]   cnt;
+   logic [4:0]    bi;
+   assign tq_full = (cnt == $bits(cnt)'(OUT));
+ 
++`ifdef BS_PROJECTION_TAGS
++  wire [TW-1:0] h = {9'd0,q[rp][19:16],5'd16,q[rp][15:0],4'd0};
++`else
+   wire [TW-1:0] h     = q[rp];
++`endif
+   wire [17:0]   h_ro  = h[17:0];
+   wire [1:0]    h_reg = h[19:18];
+   wire [4:0]    h_len = h[24:20];
+@@ -63,13 +81,16 @@
+   wire   rfire  = rvalid && rready;
+   assign r_done = rfire && rlast;
+ 
++  // Queue contents are valid only via cnt. Keep the RAM write synchronous.
++  always_ff @(posedge clk) if (rst_n && tq_push) q[wp] <= push_data;
++
+   always_ff @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+       wp <= '0; rp <= '0; cnt <= '0; bi <= '0; o_valid <= 1'b0; err <= 1'b0;
+       o_kind <= '0; o_data <= '0; o_pt <= '0; o_col <= '0; o_beat <= '0; o_row <= '0; o_tau <= '0; o_gend <= 1'b0;
+     end else begin
+       if (start) err <= 1'b0;
+-      if (tq_push) begin q[wp] <= tq_tag; wp <= wp + 1'b1; end
++      if (tq_push) wp <= wp + 1'b1;
+       cnt <= cnt + $bits(cnt)'(tq_push) - $bits(cnt)'(rfire && rlast);
+       if (o_valid && o_ready) o_valid <= 1'b0;
+       if (rvalid && cnt == 0) err <= 1'b1;

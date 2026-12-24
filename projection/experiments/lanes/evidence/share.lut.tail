@@ -1,0 +1,10 @@
+2.47.15.2. Executing ABC9_OPS pass (helper functions for ABC9).
+
+2.47.15.3. Executing XAIGER2 backend.
+<suppressed ~1681 debug messages>
+Extracted 46814 AND gates and 0 wires from module `bs_lanes' to a netlist network with 9813 inputs and 21888 outputs.
+
+2.47.15.4. Executing ABC9_EXE pass (technology mapping using ABC9).
+
+2.47.15.5. Executing ABC9.
+Running ABC command: "/yosys-abc" -s -f <abc-temp-dir>/abc.script 2>&1

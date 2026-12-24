@@ -1,0 +1,21 @@
+stripes screen16 {'k': 128, 'bits': 36, 'rows': 151936, 'top': 7407, 'filtered_B': 27264, 'sent': 2687, 'dense_tiles': 1}
+stripes real {'k': 128, 'bits': 36, 'rows': 151936, 'top': 315, 'filtered_B': 25536, 'sent': 2630, 'dense_tiles': 1}
+stripes ties {'k': 16, 'bits': 36, 'rows': 4096, 'top': 2, 'filtered_B': 4672, 'sent': 1024, 'dense_tiles': 1}
+stripes real_rowS {'k': 128, 'bits': 32, 'rows': 151936, 'top': 315, 'filtered_B': 25344, 'sent': 2632, 'dense_tiles': 1}
+stripes ties_rowS {'k': 16, 'bits': 32, 'rows': 4096, 'top': 2, 'filtered_B': 4736, 'sent': 1075, 'dense_tiles': 1}
+stripes ascending {'k': 128, 'bits': 32, 'rows': 151936, 'top': 151935, 'filtered_B': 617280, 'sent': 151936, 'dense_tiles': 149}
+stripes descending {'k': 128, 'bits': 32, 'rows': 151936, 'top': 0, 'filtered_B': 4160, 'sent': 1024, 'dense_tiles': 1}
+stripes ties_all {'k': 128, 'bits': 32, 'rows': 151936, 'top': 0, 'filtered_B': 4160, 'sent': 1024, 'dense_tiles': 1}
+stripes random99 {'k': 128, 'bits': 32, 'rows': 151936, 'top': 128124, 'filtered_B': 44032, 'sent': 4344, 'dense_tiles': 1}
+stripes weak_stripe {'k': 128, 'bits': 32, 'rows': 151936, 'top': 1, 'filtered_B': 617280, 'sent': 151936, 'dense_tiles': 149}
+screen16 {'rows': 151936, 'k': 128, 'top': 7407, 'updates': 556, 'passes': 1221, 'dense_tiles': 1, 'filtered_B': 9856}
+real {'rows': 151936, 'k': 128, 'top': 315, 'updates': 594, 'passes': 1258, 'dense_tiles': 1, 'filtered_B': 10112}
+ties {'rows': 4096, 'k': 16, 'top': 2, 'updates': 42, 'passes': 1024, 'dense_tiles': 1, 'filtered_B': 4672}
+real_rowS {'rows': 151936, 'k': 128, 'top': 315, 'updates': 596, 'passes': 1255, 'dense_tiles': 1, 'filtered_B': 9600}
+ties_rowS {'rows': 4096, 'k': 16, 'top': 2, 'updates': 57, 'passes': 1024, 'dense_tiles': 1, 'filtered_B': 4160}
+ascending {'rows': 151936, 'k': 128, 'top': 151935, 'updates': 151936, 'passes': 151936, 'dense_tiles': 149, 'filtered_B': 617280}
+descending {'rows': 151936, 'k': 128, 'top': 0, 'updates': 128, 'passes': 1024, 'dense_tiles': 1, 'filtered_B': 4160}
+ties_all {'rows': 151936, 'k': 128, 'top': 0, 'updates': 128, 'passes': 1024, 'dense_tiles': 1, 'filtered_B': 4160}
+random99 {'rows': 151936, 'k': 128, 'top': 128124, 'updates': 1052, 'passes': 1745, 'dense_tiles': 1, 'filtered_B': 22592}
+weak_stripe {'rows': 151936, 'k': 128, 'top': 1, 'updates': 129, 'passes': 1024, 'dense_tiles': 1, 'filtered_B': 4160}
+{'int8_rows': 128, 'token': 7407, 'winner_unscaled': 279, 'sx': 0.326630175113678, 'counterexample': {'y': [64407682, 64407683], 'S': 5.3048133850097656e-05, 'proxy': [3416.707275390625, 3416.70751953125], 'final': [69.74998474121094, 69.74998474121094]}}

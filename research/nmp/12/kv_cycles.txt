@@ -1,0 +1,39 @@
+width 16 service 1676
+520 QK 128 MAC per cycle plus pipeline
+48 int to FP
+48 multiply sK
+48 multiply query factor and track maximum
+8 finish maximum and update running max
+48 subtract maximum
+48 exp2
+88 lane ordered sum and 4 levels
+48 multiply sV and track maximum
+32 reduce peak and reciprocals
+48 multiply and round clamp U8
+520 AV 128 MAC per cycle plus pipeline
+20 4 way partial sum
+24 alpha and running denominator
+32 int to FP
+32 multiply value scale
+32 multiply previous numerator by alpha
+32 sum numerator
+width 8 service 1980
+520 QK 128 MAC per cycle plus pipeline
+80 int to FP
+80 multiply sK
+80 multiply query factor and track maximum
+8 finish maximum and update running max
+80 subtract maximum
+80 exp2
+88 lane ordered sum and 4 levels
+80 multiply sV and track maximum
+32 reduce peak and reciprocals
+80 multiply and round clamp U8
+520 AV 128 MAC per cycle plus pipeline
+36 4 way partial sum
+24 alpha and running denominator
+48 int to FP
+48 multiply value scale
+48 multiply previous numerator by alpha
+48 sum numerator
+extra final normalization cycles, width 16 168

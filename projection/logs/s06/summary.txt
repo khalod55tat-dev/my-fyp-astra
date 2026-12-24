@@ -1,0 +1,13 @@
+S04-direct standard 76 rows=184320 exec=2226581 bytes=94986240 ar_wait=230923 r_wait=3846 stat7=6353
+S04-direct extra 15 rows=76800 exec=461021 bytes=17031168 ar_wait=48930 r_wait=0 stat7=0
+S05-direct standard 76 rows=184320 exec=2226581 bytes=94986240 ar_wait=230923 r_wait=3846 stat7=6353
+S05-direct extra 15 rows=76800 exec=461021 bytes=17031168 ar_wait=48930 r_wait=0 stat7=0
+new-direct standard 76 rows=184320 exec=2226581 bytes=94986240 ar_wait=230923 r_wait=3846 stat7=6353
+new-direct extra 15 rows=76800 exec=461021 bytes=17031168 ar_wait=48930 r_wait=0 stat7=0
+S04-pins standard 76 rows=184320 exec=2213700 bytes=94986240 ar_wait=230923 r_wait=3846 stat7=6353
+S04-pins extra 15 rows=76800 exec=449897 bytes=17031168 ar_wait=48905 r_wait=0 stat7=0
+S05-pins standard 76 rows=184320 exec=2213700 bytes=94986240 ar_wait=230923 r_wait=3846 stat7=6353
+S05-pins extra 15 rows=76800 exec=449897 bytes=17031168 ar_wait=48905 r_wait=0 stat7=0
+new-pins standard 76 rows=184320 exec=2213700 bytes=94986240 ar_wait=230923 r_wait=3846 stat7=6353
+new-pins extra 15 rows=76800 exec=449897 bytes=17031168 ar_wait=48905 r_wait=0 stat7=0
+PASS matched logs, structural checks, directed coverage and negative controls

@@ -1,0 +1,5 @@
+full_m1 min/max -15909519360 16043212800 burst count 16512 rows 1024
+six_n40 min/max -3553680 3683200 burst count 3120 rows 6144
+six_sparse min/max -5762745 5858083 burst count 2352 rows 6144
+six_clip min/max -5762745 5858083 burst count 192 rows 6144
+six_empty min/max 0 0 burst count 0 rows 6144

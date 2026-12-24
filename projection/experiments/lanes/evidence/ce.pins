@@ -1,0 +1,36 @@
+  cell $pub@8146 $pub@3574  # \RAMB18E2  # \xb2.0.0
+    connect $pub@7730 1'1  # \ENARDEN 1'1
+    connect $pub@7731 $priv@1814  # \ENBWREN $auto$simple.cc:230:make_patterns_logic$5904
+  cell $pub@8146 $pub@3571  # \RAMB18E2  # \xb1.0.0
+    connect $pub@7730 1'1  # \ENARDEN 1'1
+    connect $pub@7731 $priv@1808  # \ENBWREN $auto$simple.cc:230:make_patterns_logic$5900
+  cell $pub@8146 $pub@3535  # \RAMB18E2  # \xb0.0.0
+    connect $pub@7730 1'1  # \ENARDEN 1'1
+    connect $pub@7731 $priv@1804  # \ENBWREN $auto$simple.cc:230:make_patterns_logic$5897
+  cell $pub@8146 $pub@3532  # \RAMB18E2  # \g_par[1].g_bank[3].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@21982  # \ENARDEN $procmux$2924_CMP
+  cell $pub@8146 $pub@3530  # \RAMB18E2  # \g_par[1].g_bank[2].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@21982  # \ENARDEN $procmux$2924_CMP
+  cell $pub@8146 $pub@3528  # \RAMB18E2  # \g_par[1].g_bank[1].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@21982  # \ENARDEN $procmux$2924_CMP
+  cell $pub@8146 $pub@3526  # \RAMB18E2  # \g_par[1].g_bank[0].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@21982  # \ENARDEN $procmux$2924_CMP
+  cell $pub@8146 $pub@3524  # \RAMB18E2  # \g_par[0].g_bank[3].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@22030  # \ENARDEN $procmux$2968_CMP
+  cell $pub@8146 $pub@3522  # \RAMB18E2  # \g_par[0].g_bank[2].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@22030  # \ENARDEN $procmux$2968_CMP
+  cell $pub@8146 $pub@3520  # \RAMB18E2  # \g_par[0].g_bank[1].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@22030  # \ENARDEN $procmux$2968_CMP
+  cell $pub@8146 $pub@3491  # \RAMB18E2  # \g_par[0].g_bank[0].ym.0.0
+    connect $pub@7731 1'1  # \ENBWREN 1'1
+    connect $pub@7730 $priv@22030  # \ENARDEN $procmux$2968_CMP
+  cell $pub@8146 $pub@3577  # \RAMB18E2  # \xb3.0.0
+    connect $pub@7730 1'1  # \ENARDEN 1'1
+    connect $pub@7731 $priv@1824  # \ENBWREN $auto$simple.cc:230:make_patterns_logic$5911

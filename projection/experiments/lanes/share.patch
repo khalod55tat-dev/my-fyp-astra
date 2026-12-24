@@ -1,0 +1,15 @@
+--- a/rtl/bs_lanes.sv
++++ b/rtl/bs_lanes.sv
+@@ -128,8 +128,10 @@
+       cs = c ^ {12{neg}};                                   // -c = ~c + 1: the +1 enters as the adder's carry-in
+       o  = wfresh ? $signed(aold[AW*gl +: AW]) : '0;
+       // P planes weigh 16 (a = 16*acc0 + acc1): their contribution enters 4 bits up, the carry-in at bit 4
+-      anew[AW*gl +: AW] = aid ? o + {{(AW-12){cs[11]}}, cs} + {{(AW-1){1'b0}}, neg}
+-                              : o + {{(AW-16){cs[11]}}, cs, 4'b0000} + {{(AW-5){1'b0}}, neg, 4'b0000};
++      // For negative P, low nibble 15 + carry 1 advances bit 4 and preserves o[3:0].
++      anew[AW*gl +: AW] = o + (aid ? {{(AW-12){cs[11]}}, cs}
++                                   : {{(AW-16){cs[11]}}, cs, {4{neg}}})
++                            + {{(AW-1){1'b0}}, neg};
+     end
+   end endgenerate
+   always_ff @(posedge clk) begin

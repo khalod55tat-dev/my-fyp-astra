@@ -1,0 +1,22 @@
+// Isolated simulation only
+wire [39:0] px={xq0,xq1,xq2,xq3};
+wire [287:0] py={yrd[0][0],yrd[0][1],yrd[0][2],yrd[0][3],yrd[1][0],yrd[1][1],yrd[1][2],yrd[1][3]};
+logic [39:0] lx;
+logic [287:0] ly;
+logic [143:0] lr;
+integer n, op, dr, fresh, red, tx, ty, tr;
+always @(posedge clk) begin
+ lx<=px; ly<=py; lr<=rr_data;
+ if(rst_n && bs_projection.executing) begin
+   n<=n+1;
+   if(fire && i_kind!=0) op<=op+1;
+   if(e1_v) dr<=dr+1;
+   if(e1_v && e1_f) fresh<=fresh+1;
+   if(rr_en) red<=red+1;
+   tx<=tx+$countones(lx^px);
+   ty<=ty+$countones(ly^py);
+   tr<=tr+$countones(lr^rr_data);
+   assert(!(e1_v && rr_en && rr_par==e1_p));
+ end
+end
+final $display("PROBE %0d %0d %0d %0d %0d %0d %0d %0d",n,op,dr,fresh,red,tx,ty,tr);

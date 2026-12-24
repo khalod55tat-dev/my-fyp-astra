@@ -1,0 +1,16 @@
+core/rtl/bs_core.sv
+core/rtl/bs_ctrl.sv
+core/rtl/bs_frontend.sv
+core/rtl/bs_planner.sv
+core/rtl/bs_engine.sv
+core/rtl/bs_replay.sv
+core/rtl/bs_dispatch.sv
+core/rtl/bs_agu.sv
+core/rtl/bs_router.sv
+core/rtl/bs_stream_merge.sv
+core/rtl/bs_lanes.sv
+core/rtl/bs_reduce.sv
+rtl/bs_validate.sv
+rtl/bs_scratch.sv
+rtl/bs_projection.sv
+rtl/bs_kv260.sv

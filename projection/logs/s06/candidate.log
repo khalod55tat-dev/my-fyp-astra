@@ -1,0 +1,12 @@
+PASS relocation D4 N30 N40, exact 4 GiB end, overflow, alignment, bounds, alias, in-place and preserved destination
+PASS 15 shared files, 1 KV260 wrapper, complete OOC Tcl syntax structure
+PASS BD configuration and 7 invalid configurations (offline only)
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 1.178 MB sources in 21 modules, into 3.810 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 0.758 s (elab=0.065, cvt=0.598, bld=0.000); cpu 0.758 s on 1 threads; allocated 50.191 MB
+PASS legal bursts=272 simultaneous=256 stalled_last=1774 full_cycles=17 injected=3 reset_full=1
+PASS shared SV smoke 16 tags, 256 beats, 48 stalled cycles
+- sim/tag_smoke.sv:46: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 3us; walltime 0.000 s; speed 9.980 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 2 MB

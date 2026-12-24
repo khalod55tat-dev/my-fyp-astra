@@ -1,0 +1,4066 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `
+read_verilog -sv base.sv
+proc; memory; opt_clean; async2sync; opt_clean
+rename bs_router gold
+read_verilog -sv new.sv
+proc; memory; opt_clean; async2sync; opt_clean
+rename bs_router gate
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple -seq 2
+equiv_induct -seq 2
+equiv_status -assert
+' --
+
+1. Executing Verilog-2005 frontend: base.sv
+Parsing SystemVerilog input from `base.sv' to AST representation.
+Generating RTLIL representation for module `\bs_router'.
+Warning: Replacing memory \q with list of registers. See base.sv:72
+Successfully finished Verilog frontend.
+
+2. Executing PROC pass (convert processes to netlists).
+
+2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $base.sv:53$proc$42 in module bs_router.
+Marked 1 switch rules as full_case in process $base.sv:53$proc$42 in module bs_router.
+Marked 4 switch rules as full_case in process $base.sv:66$proc$16 in module bs_router.
+Removed a total of 1 dead cases.
+
+2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 3 assignments to connections.
+
+2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\bs_router.$base.sv:66$proc$16'.
+
+2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~9 debug messages>
+
+2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\bs_router.$base.sv:53$proc$42'.
+     1/1: $1$mem2reg_rd$\q$base.sv:53$1_DATA[37:0]$44
+Creating decoders for process `\bs_router.$base.sv:66$proc$16'.
+     1/34: $2$mem2reg_wr$\q$base.sv:72$2_ADDR[3:0]$22
+     2/34: $2$mem2reg_wr$\q$base.sv:72$2_DATA[37:0]$23
+     3/34: $0\cnt[4:0]
+     4/34: $1$mem2reg_wr$\q$base.sv:72$2_DATA[37:0]$21
+     5/34: $1$mem2reg_wr$\q$base.sv:72$2_ADDR[3:0]$20
+     6/34: $0\q[15][37:0]
+     7/34: $0\q[14][37:0]
+     8/34: $0\q[13][37:0]
+     9/34: $0\q[12][37:0]
+    10/34: $0\q[11][37:0]
+    11/34: $0\q[10][37:0]
+    12/34: $0\q[9][37:0]
+    13/34: $0\q[8][37:0]
+    14/34: $0\q[7][37:0]
+    15/34: $0\q[6][37:0]
+    16/34: $0\q[5][37:0]
+    17/34: $0\q[4][37:0]
+    18/34: $0\q[3][37:0]
+    19/34: $0\q[2][37:0]
+    20/34: $0\q[1][37:0]
+    21/34: $0\q[0][37:0]
+    22/34: $0\bi[4:0]
+    23/34: $0\rp[3:0]
+    24/34: $0\wp[3:0]
+    25/34: $0\err[0:0]
+    26/34: $0\o_gend[0:0]
+    27/34: $0\o_tau[11:0]
+    28/34: $0\o_row[9:0]
+    29/34: $0\o_beat[3:0]
+    30/34: $0\o_col[11:0]
+    31/34: $0\o_pt[1:0]
+    32/34: $0\o_data[127:0]
+    33/34: $0\o_kind[1:0]
+    34/34: $0\o_valid[0:0]
+
+2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\bs_router.$mem2reg_rd$\q$base.sv:53$1_DATA' from process `\bs_router.$base.sv:53$proc$42'.
+
+2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\bs_router.\o_valid' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$313' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_kind' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$318' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_data' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$323' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_pt' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$328' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_col' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$333' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_beat' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$338' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_row' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$343' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_tau' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$348' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_gend' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$353' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\err' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$358' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\wp' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$363' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\rp' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$368' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\cnt' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$373' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\bi' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$378' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\q[0]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$385' with positive edge clock.
+Creating register for signal `\bs_router.\q[1]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$392' with positive edge clock.
+Creating register for signal `\bs_router.\q[2]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$399' with positive edge clock.
+Creating register for signal `\bs_router.\q[3]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$406' with positive edge clock.
+Creating register for signal `\bs_router.\q[4]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$413' with positive edge clock.
+Creating register for signal `\bs_router.\q[5]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$420' with positive edge clock.
+Creating register for signal `\bs_router.\q[6]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$427' with positive edge clock.
+Creating register for signal `\bs_router.\q[7]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$434' with positive edge clock.
+Creating register for signal `\bs_router.\q[8]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$441' with positive edge clock.
+Creating register for signal `\bs_router.\q[9]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$448' with positive edge clock.
+Creating register for signal `\bs_router.\q[10]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$455' with positive edge clock.
+Creating register for signal `\bs_router.\q[11]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$462' with positive edge clock.
+Creating register for signal `\bs_router.\q[12]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$469' with positive edge clock.
+Creating register for signal `\bs_router.\q[13]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$476' with positive edge clock.
+Creating register for signal `\bs_router.\q[14]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$483' with positive edge clock.
+Creating register for signal `\bs_router.\q[15]' using process `\bs_router.$base.sv:66$proc$16'.
+  created $dff cell `$procdff$490' with positive edge clock.
+Creating register for signal `\bs_router.$mem2reg_wr$\q$base.sv:72$2_ADDR' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$495' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.$mem2reg_wr$\q$base.sv:72$2_DATA' using process `\bs_router.$base.sv:66$proc$16'.
+  created $adff cell `$procdff$500' with positive edge clock and positive level reset.
+
+2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\bs_router.$base.sv:53$proc$42'.
+Removing empty process `bs_router.$base.sv:53$proc$42'.
+Found and cleaned up 8 empty switches in `\bs_router.$base.sv:66$proc$16'.
+Removing empty process `bs_router.$base.sv:66$proc$16'.
+Cleaned up 9 empty switches.
+
+2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_router.
+<suppressed ~73 debug messages>
+
+3. Executing MEMORY pass.
+
+3.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+3.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+3.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+3.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+3.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+3.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+Removed 38 unused cells and 156 unused wires.
+<suppressed ~39 debug messages>
+
+3.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+3.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+
+3.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+
+5. Executing ASYNC2SYNC pass.
+Replacing bs_router.$procdff$373 ($adff): ARST=\rst_n, D=$0\cnt[4:0], Q=\cnt
+Replacing bs_router.$procdff$368 ($adff): ARST=\rst_n, D=$0\rp[3:0], Q=\rp
+Replacing bs_router.$procdff$363 ($adff): ARST=\rst_n, D=$0\wp[3:0], Q=\wp
+Replacing bs_router.$procdff$358 ($adff): ARST=\rst_n, D=$0\err[0:0], Q=\err
+Replacing bs_router.$procdff$353 ($adff): ARST=\rst_n, D=$0\o_gend[0:0], Q=\o_gend
+Replacing bs_router.$procdff$348 ($adff): ARST=\rst_n, D=$0\o_tau[11:0], Q=\o_tau
+Replacing bs_router.$procdff$343 ($adff): ARST=\rst_n, D=$0\o_row[9:0], Q=\o_row
+Replacing bs_router.$procdff$338 ($adff): ARST=\rst_n, D=$0\o_beat[3:0], Q=\o_beat
+Replacing bs_router.$procdff$333 ($adff): ARST=\rst_n, D=$0\o_col[11:0], Q=\o_col
+Replacing bs_router.$procdff$328 ($adff): ARST=\rst_n, D=$0\o_pt[1:0], Q=\o_pt
+Replacing bs_router.$procdff$323 ($adff): ARST=\rst_n, D=$0\o_data[127:0], Q=\o_data
+Replacing bs_router.$procdff$318 ($adff): ARST=\rst_n, D=$0\o_kind[1:0], Q=\o_kind
+Replacing bs_router.$procdff$313 ($adff): ARST=\rst_n, D=$0\o_valid[0:0], Q=\o_valid
+Replacing bs_router.$procdff$378 ($adff): ARST=\rst_n, D=$0\bi[4:0], Q=\bi
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+Renaming module \bs_router to \gold.
+
+7. Executing Verilog-2005 frontend: new.sv
+Parsing SystemVerilog input from `new.sv' to AST representation.
+Generating RTLIL representation for module `\bs_router'.
+Successfully finished Verilog frontend.
+
+8. Executing PROC pass (convert processes to netlists).
+
+8.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+8.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $new.sv:69$proc$552 in module bs_router.
+Marked 1 switch rules as full_case in process $new.sv:67$proc$544 in module bs_router.
+Removed a total of 0 dead cases.
+
+8.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 3 assignments to connections.
+
+8.4. Executing PROC_INIT pass (extract init attributes).
+
+8.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\bs_router.$new.sv:69$proc$552'.
+
+8.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+8.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\bs_router.$new.sv:69$proc$552'.
+     1/14: $0\cnt[4:0]
+     2/14: $0\bi[4:0]
+     3/14: $0\rp[3:0]
+     4/14: $0\wp[3:0]
+     5/14: $0\err[0:0]
+     6/14: $0\o_gend[0:0]
+     7/14: $0\o_tau[11:0]
+     8/14: $0\o_row[9:0]
+     9/14: $0\o_beat[3:0]
+    10/14: $0\o_col[11:0]
+    11/14: $0\o_pt[1:0]
+    12/14: $0\o_data[127:0]
+    13/14: $0\o_kind[1:0]
+    14/14: $0\o_valid[0:0]
+Creating decoders for process `\bs_router.$new.sv:67$proc$544'.
+     1/3: $1$memwr$\q$new.sv:67$529_EN[37:0]$551
+     2/3: $1$memwr$\q$new.sv:67$529_DATA[37:0]$550
+     3/3: $1$memwr$\q$new.sv:67$529_ADDR[3:0]$549
+
+8.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+8.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\bs_router.\o_valid' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$625' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_kind' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$630' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_data' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$635' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_pt' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$640' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_col' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$645' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_beat' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$650' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_row' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$655' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_tau' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$660' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\o_gend' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$665' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\err' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$670' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\wp' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$675' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\rp' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$680' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\cnt' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$685' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.\bi' using process `\bs_router.$new.sv:69$proc$552'.
+  created $adff cell `$procdff$690' with positive edge clock and positive level reset.
+Creating register for signal `\bs_router.$memwr$\q$new.sv:67$529_ADDR' using process `\bs_router.$new.sv:67$proc$544'.
+  created $dff cell `$procdff$691' with positive edge clock.
+Creating register for signal `\bs_router.$memwr$\q$new.sv:67$529_DATA' using process `\bs_router.$new.sv:67$proc$544'.
+  created $dff cell `$procdff$692' with positive edge clock.
+Creating register for signal `\bs_router.$memwr$\q$new.sv:67$529_EN' using process `\bs_router.$new.sv:67$proc$544'.
+  created $dff cell `$procdff$693' with positive edge clock.
+
+8.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+8.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `\bs_router.$new.sv:69$proc$552'.
+Removing empty process `bs_router.$new.sv:69$proc$552'.
+Found and cleaned up 1 empty switch in `\bs_router.$new.sv:67$proc$544'.
+Removing empty process `bs_router.$new.sv:67$proc$544'.
+Cleaned up 8 empty switches.
+
+8.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_router.
+<suppressed ~35 debug messages>
+Optimizing module gold.
+
+9. Executing MEMORY pass.
+
+9.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing bs_router.q write port 0.
+
+9.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\q'[0] in module `\bs_router':
+    no output FF found.
+Checking read port address `\q'[0] in module `\bs_router':
+    address FF has async set and/or reset, not supported.
+
+9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+Finding unused cells or wires in module \gold..
+Removed 19 unused cells and 84 unused wires.
+<suppressed ~20 debug messages>
+
+9.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+Finding unused cells or wires in module \gold..
+
+9.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \q in module \bs_router:
+  created 16 $dff cells and 0 static cells of width 38.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 608 write mux blocks.
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+Finding unused cells or wires in module \gold..
+Removed 0 unused cells and 32 unused wires.
+<suppressed ~1 debug messages>
+
+11. Executing ASYNC2SYNC pass.
+Replacing bs_router.$procdff$685 ($adff): ARST=\rst_n, D=$0\cnt[4:0], Q=\cnt
+Replacing bs_router.$procdff$635 ($adff): ARST=\rst_n, D=$0\o_data[127:0], Q=\o_data
+Replacing bs_router.$procdff$690 ($adff): ARST=\rst_n, D=$0\bi[4:0], Q=\bi
+Replacing bs_router.$procdff$680 ($adff): ARST=\rst_n, D=$0\rp[3:0], Q=\rp
+Replacing bs_router.$procdff$630 ($adff): ARST=\rst_n, D=$0\o_kind[1:0], Q=\o_kind
+Replacing bs_router.$procdff$645 ($adff): ARST=\rst_n, D=$0\o_col[11:0], Q=\o_col
+Replacing bs_router.$procdff$665 ($adff): ARST=\rst_n, D=$0\o_gend[0:0], Q=\o_gend
+Replacing bs_router.$procdff$625 ($adff): ARST=\rst_n, D=$0\o_valid[0:0], Q=\o_valid
+Replacing bs_router.$procdff$660 ($adff): ARST=\rst_n, D=$0\o_tau[11:0], Q=\o_tau
+Replacing bs_router.$procdff$655 ($adff): ARST=\rst_n, D=$0\o_row[9:0], Q=\o_row
+Replacing bs_router.$procdff$675 ($adff): ARST=\rst_n, D=$0\wp[3:0], Q=\wp
+Replacing bs_router.$procdff$640 ($adff): ARST=\rst_n, D=$0\o_pt[1:0], Q=\o_pt
+Replacing bs_router.$procdff$650 ($adff): ARST=\rst_n, D=$0\o_beat[3:0], Q=\o_beat
+Replacing bs_router.$procdff$670 ($adff): ARST=\rst_n, D=$0\err[0:0], Q=\err
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_router..
+Finding unused cells or wires in module \gold..
+Renaming module \bs_router to \gate.
+
+13. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: clk_gold (\clk_gold), clk_gate (\clk_gate) -> clk
+Presumably equivalent wires: rst_n_gold (\rst_n_gold), rst_n_gate (\rst_n_gate) -> rst_n
+Presumably equivalent wires: start_gold (\start_gold), start_gate (\start_gate) -> start
+Presumably equivalent wires: tq_push_gold (\tq_push_gold), tq_push_gate (\tq_push_gate) -> tq_push
+Presumably equivalent wires: tq_tag_gold (\tq_tag_gold), tq_tag_gate (\tq_tag_gate) -> tq_tag
+Presumably equivalent wires: tq_full_gold (\tq_full_gold), tq_full_gate (\tq_full_gate) -> tq_full
+Presumably equivalent wires: rvalid_gold (\rvalid_gold), rvalid_gate (\rvalid_gate) -> rvalid
+Presumably equivalent wires: rready_gold (\rready_gold), rready_gate (\rready_gate) -> rready
+Presumably equivalent wires: rdata_gold (\rdata_gold), rdata_gate (\rdata_gate) -> rdata
+Presumably equivalent wires: rlast_gold (\rlast_gold), rlast_gate (\rlast_gate) -> rlast
+Presumably equivalent wires: r_done_gold (\r_done_gold), r_done_gate (\r_done_gate) -> r_done
+Presumably equivalent wires: o_valid_gold (\o_valid_gold), o_valid_gate (\o_valid_gate) -> o_valid
+Presumably equivalent wires: o_ready_gold (\o_ready_gold), o_ready_gate (\o_ready_gate) -> o_ready
+Presumably equivalent wires: o_kind_gold (\o_kind_gold), o_kind_gate (\o_kind_gate) -> o_kind
+Presumably equivalent wires: o_data_gold (\o_data_gold), o_data_gate (\o_data_gate) -> o_data
+Presumably equivalent wires: o_pt_gold (\o_pt_gold), o_pt_gate (\o_pt_gate) -> o_pt
+Presumably equivalent wires: o_col_gold (\o_col_gold), o_col_gate (\o_col_gate) -> o_col
+Presumably equivalent wires: o_beat_gold (\o_beat_gold), o_beat_gate (\o_beat_gate) -> o_beat
+Presumably equivalent wires: o_row_gold (\o_row_gold), o_row_gate (\o_row_gate) -> o_row
+Presumably equivalent wires: o_tau_gold (\o_tau_gold), o_tau_gate (\o_tau_gate) -> o_tau
+Presumably equivalent wires: o_gend_gold (\o_gend_gold), o_gend_gate (\o_gend_gate) -> o_gend
+Presumably equivalent wires: err_gold (\err_gold), err_gate (\err_gate) -> err
+Presumably equivalent wires: wp_gold (\wp_gold), wp_gate (\wp_gate) -> wp
+Presumably equivalent wires: rp_gold (\rp_gold), rp_gate (\rp_gate) -> rp
+Presumably equivalent wires: cnt_gold (\cnt_gold), cnt_gate (\cnt_gate) -> cnt
+Presumably equivalent wires: bi_gold (\bi_gold), bi_gate (\bi_gate) -> bi
+Presumably equivalent wires: h_gold (\h_gold), h_gate (\h_gate) -> h
+Presumably equivalent wires: h_ro_gold (\h_gold [17:0]), h_ro_gate (\h_gate [17:0]) -> h_ro
+Presumably equivalent wires: h_reg_gold (\h_gold [19:18]), h_reg_gate (\h_gate [19:18]) -> h_reg
+Presumably equivalent wires: h_len_gold (\h_gold [24:20]), h_len_gate (\h_gate [24:20]) -> h_len
+Presumably equivalent wires: h_ue_gold (\h_gold [25]), h_ue_gate (\h_gate [25]) -> h_ue
+Presumably equivalent wires: h_tau_gold (\h_gold [37:26]), h_tau_gate (\h_gate [37:26]) -> h_tau
+Presumably equivalent wires: off_gold (\off_gold), off_gate (\off_gate) -> off
+Presumably equivalent wires: lastb_gold (\lastb_gold), lastb_gate (\lastb_gate) -> lastb
+Presumably equivalent wires: rfire_gold (\rfire_gold), rfire_gate (\rfire_gate) -> rfire
+Presumably equivalent wires: q[0]_gold (\q[0]_gold), q[0]_gate (\q[0]_gate) -> q[0]
+Presumably equivalent wires: q[1]_gold (\q[1]_gold), q[1]_gate (\q[1]_gate) -> q[1]
+Presumably equivalent wires: q[2]_gold (\q[2]_gold), q[2]_gate (\q[2]_gate) -> q[2]
+Presumably equivalent wires: q[3]_gold (\q[3]_gold), q[3]_gate (\q[3]_gate) -> q[3]
+Presumably equivalent wires: q[4]_gold (\q[4]_gold), q[4]_gate (\q[4]_gate) -> q[4]
+Presumably equivalent wires: q[5]_gold (\q[5]_gold), q[5]_gate (\q[5]_gate) -> q[5]
+Presumably equivalent wires: q[6]_gold (\q[6]_gold), q[6]_gate (\q[6]_gate) -> q[6]
+Presumably equivalent wires: q[7]_gold (\q[7]_gold), q[7]_gate (\q[7]_gate) -> q[7]
+Presumably equivalent wires: q[8]_gold (\q[8]_gold), q[8]_gate (\q[8]_gate) -> q[8]
+Presumably equivalent wires: q[9]_gold (\q[9]_gold), q[9]_gate (\q[9]_gate) -> q[9]
+Presumably equivalent wires: q[10]_gold (\q[10]_gold), q[10]_gate (\q[10]_gate) -> q[10]
+Presumably equivalent wires: q[11]_gold (\q[11]_gold), q[11]_gate (\q[11]_gate) -> q[11]
+Presumably equivalent wires: q[12]_gold (\q[12]_gold), q[12]_gate (\q[12]_gate) -> q[12]
+Presumably equivalent wires: q[13]_gold (\q[13]_gold), q[13]_gate (\q[13]_gate) -> q[13]
+Presumably equivalent wires: q[14]_gold (\q[14]_gold), q[14]_gate (\q[14]_gate) -> q[14]
+Presumably equivalent wires: q[15]_gold (\q[15]_gold), q[15]_gate (\q[15]_gate) -> q[15]
+Changing input A of cell $new.sv:51$eq$530_gate ($eq): \cnt_gate -> \cnt
+Changing input A of cell $memory\q$wrmux[15][0][36]$3264_gate ($mux): \q[15]_gate [36] -> \q[15] [36]
+Changing input A of cell $memory\q$wrmux[15][0][35]$3260_gate ($mux): \q[15]_gate [35] -> \q[15] [35]
+Changing input A of cell $memory\q$wrmux[15][0][34]$3256_gate ($mux): \q[15]_gate [34] -> \q[15] [34]
+Changing input A of cell $memory\q$wrmux[15][0][33]$3252_gate ($mux): \q[15]_gate [33] -> \q[15] [33]
+Changing input A of cell $memory\q$wrmux[15][0][32]$3248_gate ($mux): \q[15]_gate [32] -> \q[15] [32]
+Changing input A of cell $memory\q$wrmux[15][0][31]$3244_gate ($mux): \q[15]_gate [31] -> \q[15] [31]
+Changing input A of cell $memory\q$wrmux[15][0][30]$3240_gate ($mux): \q[15]_gate [30] -> \q[15] [30]
+Changing input A of cell $memory\q$wrmux[15][0][29]$3236_gate ($mux): \q[15]_gate [29] -> \q[15] [29]
+Changing input A of cell $memory\q$wrmux[15][0][28]$3232_gate ($mux): \q[15]_gate [28] -> \q[15] [28]
+Changing input A of cell $memory\q$wrmux[15][0][27]$3228_gate ($mux): \q[15]_gate [27] -> \q[15] [27]
+Changing input A of cell $memory\q$wrmux[15][0][26]$3224_gate ($mux): \q[15]_gate [26] -> \q[15] [26]
+Changing input A of cell $memory\q$wrmux[15][0][25]$3220_gate ($mux): \q[15]_gate [25] -> \q[15] [25]
+Changing input A of cell $memory\q$wrmux[15][0][24]$3216_gate ($mux): \q[15]_gate [24] -> \q[15] [24]
+Changing input A of cell $memory\q$wrmux[15][0][23]$3212_gate ($mux): \q[15]_gate [23] -> \q[15] [23]
+Changing input A of cell $memory\q$wrmux[15][0][22]$3208_gate ($mux): \q[15]_gate [22] -> \q[15] [22]
+Changing input A of cell $memory\q$wrmux[15][0][21]$3204_gate ($mux): \q[15]_gate [21] -> \q[15] [21]
+Changing input A of cell $memory\q$wrmux[15][0][20]$3200_gate ($mux): \q[15]_gate [20] -> \q[15] [20]
+Changing input A of cell $memory\q$wrmux[15][0][19]$3196_gate ($mux): \q[15]_gate [19] -> \q[15] [19]
+Changing input A of cell $memory\q$wrmux[15][0][18]$3192_gate ($mux): \q[15]_gate [18] -> \q[15] [18]
+Changing input A of cell $memory\q$wrmux[15][0][17]$3188_gate ($mux): \q[15]_gate [17] -> \q[15] [17]
+Changing input A of cell $memory\q$wrmux[15][0][16]$3184_gate ($mux): \q[15]_gate [16] -> \q[15] [16]
+Changing input A of cell $memory\q$wrmux[15][0][15]$3180_gate ($mux): \q[15]_gate [15] -> \q[15] [15]
+Changing input A of cell $memory\q$wrmux[15][0][14]$3176_gate ($mux): \q[15]_gate [14] -> \q[15] [14]
+Changing input A of cell $memory\q$wrmux[15][0][13]$3172_gate ($mux): \q[15]_gate [13] -> \q[15] [13]
+Changing input A of cell $memory\q$wrmux[15][0][12]$3168_gate ($mux): \q[15]_gate [12] -> \q[15] [12]
+Changing input A of cell $memory\q$wrmux[15][0][11]$3164_gate ($mux): \q[15]_gate [11] -> \q[15] [11]
+Changing input A of cell $memory\q$wrmux[15][0][10]$3160_gate ($mux): \q[15]_gate [10] -> \q[15] [10]
+Changing input A of cell $memory\q$wrmux[15][0][9]$3156_gate ($mux): \q[15]_gate [9] -> \q[15] [9]
+Changing input A of cell $memory\q$wrmux[15][0][8]$3152_gate ($mux): \q[15]_gate [8] -> \q[15] [8]
+Changing input A of cell $memory\q$wrmux[15][0][7]$3148_gate ($mux): \q[15]_gate [7] -> \q[15] [7]
+Changing input A of cell $memory\q$wrmux[15][0][6]$3144_gate ($mux): \q[15]_gate [6] -> \q[15] [6]
+Changing input A of cell $memory\q$wrmux[15][0][5]$3140_gate ($mux): \q[15]_gate [5] -> \q[15] [5]
+Changing input A of cell $memory\q$wrmux[15][0][4]$3136_gate ($mux): \q[15]_gate [4] -> \q[15] [4]
+Changing input A of cell $memory\q$wrmux[15][0][3]$3132_gate ($mux): \q[15]_gate [3] -> \q[15] [3]
+Changing input A of cell $memory\q$wrmux[15][0][2]$3128_gate ($mux): \q[15]_gate [2] -> \q[15] [2]
+Changing input A of cell $memory\q$wrmux[15][0][1]$3124_gate ($mux): \q[15]_gate [1] -> \q[15] [1]
+Changing input A of cell $memory\q$wrmux[15][0][0]$3120_gate ($mux): \q[15]_gate [0] -> \q[15] [0]
+Changing input A of cell $memory\q$wrmux[14][0][37]$3114_gate ($mux): \q[14]_gate [37] -> \q[14] [37]
+Changing input A of cell $memory\q$wrmux[14][0][36]$3110_gate ($mux): \q[14]_gate [36] -> \q[14] [36]
+Changing input A of cell $memory\q$wrmux[14][0][35]$3106_gate ($mux): \q[14]_gate [35] -> \q[14] [35]
+Changing input A of cell $memory\q$wrmux[14][0][34]$3102_gate ($mux): \q[14]_gate [34] -> \q[14] [34]
+Changing input A of cell $memory\q$wrmux[14][0][33]$3098_gate ($mux): \q[14]_gate [33] -> \q[14] [33]
+Changing input A of cell $memory\q$wrmux[14][0][32]$3094_gate ($mux): \q[14]_gate [32] -> \q[14] [32]
+Changing input A of cell $memory\q$wrmux[14][0][31]$3090_gate ($mux): \q[14]_gate [31] -> \q[14] [31]
+Changing input A of cell $memory\q$wrmux[14][0][30]$3086_gate ($mux): \q[14]_gate [30] -> \q[14] [30]
+Changing input A of cell $memory\q$wrmux[14][0][29]$3082_gate ($mux): \q[14]_gate [29] -> \q[14] [29]
+Changing input A of cell $memory\q$wrmux[14][0][28]$3078_gate ($mux): \q[14]_gate [28] -> \q[14] [28]
+Changing input A of cell $memory\q$wrmux[14][0][27]$3074_gate ($mux): \q[14]_gate [27] -> \q[14] [27]
+Changing input A of cell $memory\q$wrmux[14][0][26]$3070_gate ($mux): \q[14]_gate [26] -> \q[14] [26]
+Changing input A of cell $memory\q$wrmux[14][0][25]$3066_gate ($mux): \q[14]_gate [25] -> \q[14] [25]
+Changing input A of cell $memory\q$wrmux[14][0][24]$3062_gate ($mux): \q[14]_gate [24] -> \q[14] [24]
+Changing input A of cell $memory\q$wrmux[14][0][23]$3058_gate ($mux): \q[14]_gate [23] -> \q[14] [23]
+Changing input A of cell $memory\q$wrmux[14][0][22]$3054_gate ($mux): \q[14]_gate [22] -> \q[14] [22]
+Changing input A of cell $memory\q$wrmux[14][0][21]$3050_gate ($mux): \q[14]_gate [21] -> \q[14] [21]
+Changing input A of cell $memory\q$wrmux[14][0][20]$3046_gate ($mux): \q[14]_gate [20] -> \q[14] [20]
+Changing input A of cell $memory\q$wrmux[14][0][19]$3042_gate ($mux): \q[14]_gate [19] -> \q[14] [19]
+Changing input A of cell $memory\q$wrmux[14][0][18]$3038_gate ($mux): \q[14]_gate [18] -> \q[14] [18]
+Changing input A of cell $memory\q$wrmux[14][0][17]$3034_gate ($mux): \q[14]_gate [17] -> \q[14] [17]
+Changing input A of cell $memory\q$wrmux[14][0][16]$3030_gate ($mux): \q[14]_gate [16] -> \q[14] [16]
+Changing input A of cell $memory\q$wrmux[14][0][15]$3026_gate ($mux): \q[14]_gate [15] -> \q[14] [15]
+Changing input A of cell $memory\q$wrmux[14][0][14]$3022_gate ($mux): \q[14]_gate [14] -> \q[14] [14]
+Changing input A of cell $memory\q$wrmux[14][0][13]$3018_gate ($mux): \q[14]_gate [13] -> \q[14] [13]
+Changing input A of cell $memory\q$wrmux[14][0][12]$3014_gate ($mux): \q[14]_gate [12] -> \q[14] [12]
+Changing input A of cell $memory\q$wrmux[14][0][11]$3010_gate ($mux): \q[14]_gate [11] -> \q[14] [11]
+Changing input A of cell $memory\q$wrmux[14][0][10]$3006_gate ($mux): \q[14]_gate [10] -> \q[14] [10]
+Changing input A of cell $memory\q$wrmux[14][0][9]$3002_gate ($mux): \q[14]_gate [9] -> \q[14] [9]
+Changing input A of cell $memory\q$wrmux[14][0][8]$2998_gate ($mux): \q[14]_gate [8] -> \q[14] [8]
+Changing input A of cell $memory\q$wrmux[14][0][7]$2994_gate ($mux): \q[14]_gate [7] -> \q[14] [7]
+Changing input A of cell $memory\q$wrmux[14][0][6]$2990_gate ($mux): \q[14]_gate [6] -> \q[14] [6]
+Changing input A of cell $memory\q$wrmux[14][0][5]$2986_gate ($mux): \q[14]_gate [5] -> \q[14] [5]
+Changing input A of cell $memory\q$wrmux[14][0][4]$2982_gate ($mux): \q[14]_gate [4] -> \q[14] [4]
+Changing input A of cell $memory\q$wrmux[14][0][3]$2978_gate ($mux): \q[14]_gate [3] -> \q[14] [3]
+Changing input A of cell $memory\q$wrmux[14][0][2]$2974_gate ($mux): \q[14]_gate [2] -> \q[14] [2]
+Changing input A of cell $memory\q$wrmux[14][0][1]$2970_gate ($mux): \q[14]_gate [1] -> \q[14] [1]
+Changing input A of cell $memory\q$wrmux[14][0][0]$2966_gate ($mux): \q[14]_gate [0] -> \q[14] [0]
+Changing input A of cell $memory\q$wrmux[13][0][37]$2960_gate ($mux): \q[13]_gate [37] -> \q[13] [37]
+Changing input A of cell $memory\q$wrmux[13][0][36]$2956_gate ($mux): \q[13]_gate [36] -> \q[13] [36]
+Changing input A of cell $memory\q$wrmux[13][0][35]$2952_gate ($mux): \q[13]_gate [35] -> \q[13] [35]
+Changing input A of cell $memory\q$wrmux[13][0][34]$2948_gate ($mux): \q[13]_gate [34] -> \q[13] [34]
+Changing input A of cell $memory\q$wrmux[13][0][33]$2944_gate ($mux): \q[13]_gate [33] -> \q[13] [33]
+Changing input A of cell $memory\q$wrmux[13][0][32]$2940_gate ($mux): \q[13]_gate [32] -> \q[13] [32]
+Changing input A of cell $memory\q$wrmux[13][0][31]$2936_gate ($mux): \q[13]_gate [31] -> \q[13] [31]
+Changing input A of cell $memory\q$wrmux[13][0][30]$2932_gate ($mux): \q[13]_gate [30] -> \q[13] [30]
+Changing input A of cell $memory\q$wrmux[13][0][29]$2928_gate ($mux): \q[13]_gate [29] -> \q[13] [29]
+Changing input A of cell $memory\q$wrmux[13][0][28]$2924_gate ($mux): \q[13]_gate [28] -> \q[13] [28]
+Changing input A of cell $memory\q$wrmux[13][0][27]$2920_gate ($mux): \q[13]_gate [27] -> \q[13] [27]
+Changing input A of cell $memory\q$wrmux[13][0][26]$2916_gate ($mux): \q[13]_gate [26] -> \q[13] [26]
+Changing input A of cell $memory\q$wrmux[13][0][25]$2912_gate ($mux): \q[13]_gate [25] -> \q[13] [25]
+Changing input A of cell $memory\q$wrmux[13][0][24]$2908_gate ($mux): \q[13]_gate [24] -> \q[13] [24]
+Changing input A of cell $memory\q$wrmux[13][0][23]$2904_gate ($mux): \q[13]_gate [23] -> \q[13] [23]
+Changing input A of cell $memory\q$wrmux[13][0][22]$2900_gate ($mux): \q[13]_gate [22] -> \q[13] [22]
+Changing input A of cell $memory\q$wrmux[13][0][21]$2896_gate ($mux): \q[13]_gate [21] -> \q[13] [21]
+Changing input A of cell $memory\q$wrmux[13][0][20]$2892_gate ($mux): \q[13]_gate [20] -> \q[13] [20]
+Changing input A of cell $memory\q$wrmux[13][0][19]$2888_gate ($mux): \q[13]_gate [19] -> \q[13] [19]
+Changing input A of cell $memory\q$wrmux[13][0][18]$2884_gate ($mux): \q[13]_gate [18] -> \q[13] [18]
+Changing input A of cell $memory\q$wrmux[13][0][17]$2880_gate ($mux): \q[13]_gate [17] -> \q[13] [17]
+Changing input A of cell $memory\q$wrmux[13][0][16]$2876_gate ($mux): \q[13]_gate [16] -> \q[13] [16]
+Changing input A of cell $memory\q$wrmux[13][0][15]$2872_gate ($mux): \q[13]_gate [15] -> \q[13] [15]
+Changing input A of cell $memory\q$wrmux[13][0][14]$2868_gate ($mux): \q[13]_gate [14] -> \q[13] [14]
+Changing input A of cell $memory\q$wrmux[13][0][13]$2864_gate ($mux): \q[13]_gate [13] -> \q[13] [13]
+Changing input A of cell $memory\q$wrmux[13][0][12]$2860_gate ($mux): \q[13]_gate [12] -> \q[13] [12]
+Changing input A of cell $memory\q$wrmux[13][0][11]$2856_gate ($mux): \q[13]_gate [11] -> \q[13] [11]
+Changing input A of cell $memory\q$wrmux[13][0][10]$2852_gate ($mux): \q[13]_gate [10] -> \q[13] [10]
+Changing input A of cell $memory\q$wrmux[13][0][9]$2848_gate ($mux): \q[13]_gate [9] -> \q[13] [9]
+Changing input A of cell $memory\q$wrmux[13][0][8]$2844_gate ($mux): \q[13]_gate [8] -> \q[13] [8]
+Changing input A of cell $memory\q$wrmux[13][0][7]$2840_gate ($mux): \q[13]_gate [7] -> \q[13] [7]
+Changing input A of cell $memory\q$wrmux[13][0][6]$2836_gate ($mux): \q[13]_gate [6] -> \q[13] [6]
+Changing input A of cell $memory\q$wrmux[13][0][5]$2832_gate ($mux): \q[13]_gate [5] -> \q[13] [5]
+Changing input A of cell $memory\q$wrmux[13][0][4]$2828_gate ($mux): \q[13]_gate [4] -> \q[13] [4]
+Changing input A of cell $memory\q$wrmux[13][0][3]$2824_gate ($mux): \q[13]_gate [3] -> \q[13] [3]
+Changing input A of cell $memory\q$wrmux[13][0][2]$2820_gate ($mux): \q[13]_gate [2] -> \q[13] [2]
+Changing input A of cell $memory\q$wrmux[13][0][1]$2816_gate ($mux): \q[13]_gate [1] -> \q[13] [1]
+Changing input A of cell $memory\q$wrmux[13][0][0]$2812_gate ($mux): \q[13]_gate [0] -> \q[13] [0]
+Changing input A of cell $memory\q$wrmux[12][0][37]$2806_gate ($mux): \q[12]_gate [37] -> \q[12] [37]
+Changing input A of cell $memory\q$wrmux[12][0][36]$2802_gate ($mux): \q[12]_gate [36] -> \q[12] [36]
+Changing input A of cell $memory\q$wrmux[12][0][35]$2798_gate ($mux): \q[12]_gate [35] -> \q[12] [35]
+Changing input A of cell $memory\q$wrmux[12][0][34]$2794_gate ($mux): \q[12]_gate [34] -> \q[12] [34]
+Changing input A of cell $memory\q$wrmux[12][0][33]$2790_gate ($mux): \q[12]_gate [33] -> \q[12] [33]
+Changing input A of cell $memory\q$wrmux[12][0][32]$2786_gate ($mux): \q[12]_gate [32] -> \q[12] [32]
+Changing input A of cell $memory\q$wrmux[12][0][31]$2782_gate ($mux): \q[12]_gate [31] -> \q[12] [31]
+Changing input A of cell $memory\q$wrmux[12][0][30]$2778_gate ($mux): \q[12]_gate [30] -> \q[12] [30]
+Changing input A of cell $memory\q$wrmux[12][0][29]$2774_gate ($mux): \q[12]_gate [29] -> \q[12] [29]
+Changing input A of cell $memory\q$wrmux[12][0][28]$2770_gate ($mux): \q[12]_gate [28] -> \q[12] [28]
+Changing input A of cell $memory\q$wrmux[12][0][27]$2766_gate ($mux): \q[12]_gate [27] -> \q[12] [27]
+Changing input A of cell $memory\q$wrmux[12][0][26]$2762_gate ($mux): \q[12]_gate [26] -> \q[12] [26]
+Changing input A of cell $memory\q$wrmux[12][0][25]$2758_gate ($mux): \q[12]_gate [25] -> \q[12] [25]
+Changing input A of cell $memory\q$wrmux[12][0][24]$2754_gate ($mux): \q[12]_gate [24] -> \q[12] [24]
+Changing input A of cell $memory\q$wrmux[12][0][23]$2750_gate ($mux): \q[12]_gate [23] -> \q[12] [23]
+Changing input A of cell $memory\q$wrmux[12][0][22]$2746_gate ($mux): \q[12]_gate [22] -> \q[12] [22]
+Changing input A of cell $memory\q$wrmux[12][0][21]$2742_gate ($mux): \q[12]_gate [21] -> \q[12] [21]
+Changing input A of cell $memory\q$wrmux[12][0][20]$2738_gate ($mux): \q[12]_gate [20] -> \q[12] [20]
+Changing input A of cell $memory\q$wrmux[12][0][19]$2734_gate ($mux): \q[12]_gate [19] -> \q[12] [19]
+Changing input A of cell $memory\q$wrmux[12][0][18]$2730_gate ($mux): \q[12]_gate [18] -> \q[12] [18]
+Changing input A of cell $memory\q$wrmux[12][0][17]$2726_gate ($mux): \q[12]_gate [17] -> \q[12] [17]
+Changing input A of cell $memory\q$wrmux[12][0][16]$2722_gate ($mux): \q[12]_gate [16] -> \q[12] [16]
+Changing input A of cell $memory\q$wrmux[12][0][15]$2718_gate ($mux): \q[12]_gate [15] -> \q[12] [15]
+Changing input A of cell $memory\q$wrmux[12][0][14]$2714_gate ($mux): \q[12]_gate [14] -> \q[12] [14]
+Changing input A of cell $memory\q$wrmux[12][0][13]$2710_gate ($mux): \q[12]_gate [13] -> \q[12] [13]
+Changing input A of cell $memory\q$wrmux[12][0][12]$2706_gate ($mux): \q[12]_gate [12] -> \q[12] [12]
+Changing input A of cell $memory\q$wrmux[12][0][11]$2702_gate ($mux): \q[12]_gate [11] -> \q[12] [11]
+Changing input A of cell $memory\q$wrmux[12][0][10]$2698_gate ($mux): \q[12]_gate [10] -> \q[12] [10]
+Changing input A of cell $memory\q$wrmux[12][0][9]$2694_gate ($mux): \q[12]_gate [9] -> \q[12] [9]
+Changing input A of cell $memory\q$wrmux[12][0][8]$2690_gate ($mux): \q[12]_gate [8] -> \q[12] [8]
+Changing input A of cell $memory\q$wrmux[12][0][7]$2686_gate ($mux): \q[12]_gate [7] -> \q[12] [7]
+Changing input A of cell $memory\q$wrmux[12][0][6]$2682_gate ($mux): \q[12]_gate [6] -> \q[12] [6]
+Changing input A of cell $memory\q$wrmux[12][0][5]$2678_gate ($mux): \q[12]_gate [5] -> \q[12] [5]
+Changing input A of cell $memory\q$wrmux[12][0][4]$2674_gate ($mux): \q[12]_gate [4] -> \q[12] [4]
+Changing input A of cell $memory\q$wrmux[12][0][3]$2670_gate ($mux): \q[12]_gate [3] -> \q[12] [3]
+Changing input A of cell $memory\q$wrmux[12][0][2]$2666_gate ($mux): \q[12]_gate [2] -> \q[12] [2]
+Changing input A of cell $memory\q$wrmux[12][0][1]$2662_gate ($mux): \q[12]_gate [1] -> \q[12] [1]
+Changing input A of cell $memory\q$wrmux[12][0][0]$2658_gate ($mux): \q[12]_gate [0] -> \q[12] [0]
+Changing input A of cell $memory\q$wrmux[11][0][37]$2650_gate ($mux): \q[11]_gate [37] -> \q[11] [37]
+Changing input A of cell $memory\q$wrmux[11][0][36]$2646_gate ($mux): \q[11]_gate [36] -> \q[11] [36]
+Changing input A of cell $memory\q$wrmux[11][0][35]$2642_gate ($mux): \q[11]_gate [35] -> \q[11] [35]
+Changing input A of cell $memory\q$wrmux[11][0][34]$2638_gate ($mux): \q[11]_gate [34] -> \q[11] [34]
+Changing input A of cell $memory\q$wrmux[11][0][33]$2634_gate ($mux): \q[11]_gate [33] -> \q[11] [33]
+Changing input A of cell $memory\q$wrmux[11][0][32]$2630_gate ($mux): \q[11]_gate [32] -> \q[11] [32]
+Changing input A of cell $memory\q$wrmux[11][0][31]$2626_gate ($mux): \q[11]_gate [31] -> \q[11] [31]
+Changing input A of cell $memory\q$wrmux[11][0][30]$2622_gate ($mux): \q[11]_gate [30] -> \q[11] [30]
+Changing input A of cell $memory\q$wrmux[11][0][29]$2618_gate ($mux): \q[11]_gate [29] -> \q[11] [29]
+Changing input A of cell $memory\q$wrmux[11][0][28]$2614_gate ($mux): \q[11]_gate [28] -> \q[11] [28]
+Changing input A of cell $memory\q$wrmux[11][0][27]$2610_gate ($mux): \q[11]_gate [27] -> \q[11] [27]
+Changing input A of cell $memory\q$wrmux[11][0][26]$2606_gate ($mux): \q[11]_gate [26] -> \q[11] [26]
+Changing input A of cell $memory\q$wrmux[11][0][25]$2602_gate ($mux): \q[11]_gate [25] -> \q[11] [25]
+Changing input A of cell $memory\q$wrmux[11][0][24]$2598_gate ($mux): \q[11]_gate [24] -> \q[11] [24]
+Changing input A of cell $memory\q$wrmux[11][0][23]$2594_gate ($mux): \q[11]_gate [23] -> \q[11] [23]
+Changing input A of cell $memory\q$wrmux[11][0][22]$2590_gate ($mux): \q[11]_gate [22] -> \q[11] [22]
+Changing input A of cell $memory\q$wrmux[11][0][21]$2586_gate ($mux): \q[11]_gate [21] -> \q[11] [21]
+Changing input A of cell $memory\q$wrmux[11][0][20]$2582_gate ($mux): \q[11]_gate [20] -> \q[11] [20]
+Changing input A of cell $memory\q$wrmux[11][0][19]$2578_gate ($mux): \q[11]_gate [19] -> \q[11] [19]
+Changing input A of cell $memory\q$wrmux[11][0][18]$2574_gate ($mux): \q[11]_gate [18] -> \q[11] [18]
+Changing input A of cell $memory\q$wrmux[11][0][17]$2570_gate ($mux): \q[11]_gate [17] -> \q[11] [17]
+Changing input A of cell $memory\q$wrmux[11][0][16]$2566_gate ($mux): \q[11]_gate [16] -> \q[11] [16]
+Changing input A of cell $memory\q$wrmux[11][0][15]$2562_gate ($mux): \q[11]_gate [15] -> \q[11] [15]
+Changing input A of cell $memory\q$wrmux[11][0][14]$2558_gate ($mux): \q[11]_gate [14] -> \q[11] [14]
+Changing input A of cell $memory\q$wrmux[11][0][13]$2554_gate ($mux): \q[11]_gate [13] -> \q[11] [13]
+Changing input A of cell $memory\q$wrmux[11][0][12]$2550_gate ($mux): \q[11]_gate [12] -> \q[11] [12]
+Changing input A of cell $memory\q$wrmux[11][0][11]$2546_gate ($mux): \q[11]_gate [11] -> \q[11] [11]
+Changing input A of cell $memory\q$wrmux[11][0][10]$2542_gate ($mux): \q[11]_gate [10] -> \q[11] [10]
+Changing input A of cell $memory\q$wrmux[11][0][9]$2538_gate ($mux): \q[11]_gate [9] -> \q[11] [9]
+Changing input A of cell $memory\q$wrmux[11][0][8]$2534_gate ($mux): \q[11]_gate [8] -> \q[11] [8]
+Changing input A of cell $memory\q$wrmux[11][0][7]$2530_gate ($mux): \q[11]_gate [7] -> \q[11] [7]
+Changing input A of cell $memory\q$wrmux[11][0][6]$2526_gate ($mux): \q[11]_gate [6] -> \q[11] [6]
+Changing input A of cell $memory\q$wrmux[11][0][5]$2522_gate ($mux): \q[11]_gate [5] -> \q[11] [5]
+Changing input A of cell $memory\q$wrmux[11][0][4]$2518_gate ($mux): \q[11]_gate [4] -> \q[11] [4]
+Changing input A of cell $memory\q$wrmux[11][0][3]$2514_gate ($mux): \q[11]_gate [3] -> \q[11] [3]
+Changing input A of cell $memory\q$wrmux[11][0][2]$2510_gate ($mux): \q[11]_gate [2] -> \q[11] [2]
+Changing input A of cell $memory\q$wrmux[11][0][1]$2506_gate ($mux): \q[11]_gate [1] -> \q[11] [1]
+Changing input A of cell $memory\q$wrmux[11][0][0]$2502_gate ($mux): \q[11]_gate [0] -> \q[11] [0]
+Changing input A of cell $memory\q$wrmux[10][0][37]$2496_gate ($mux): \q[10]_gate [37] -> \q[10] [37]
+Changing input A of cell $memory\q$wrmux[10][0][36]$2492_gate ($mux): \q[10]_gate [36] -> \q[10] [36]
+Changing input A of cell $memory\q$wrmux[10][0][35]$2488_gate ($mux): \q[10]_gate [35] -> \q[10] [35]
+Changing input A of cell $memory\q$wrmux[10][0][34]$2484_gate ($mux): \q[10]_gate [34] -> \q[10] [34]
+Changing input A of cell $memory\q$wrmux[10][0][33]$2480_gate ($mux): \q[10]_gate [33] -> \q[10] [33]
+Changing input A of cell $memory\q$wrmux[10][0][32]$2476_gate ($mux): \q[10]_gate [32] -> \q[10] [32]
+Changing input A of cell $memory\q$wrmux[10][0][31]$2472_gate ($mux): \q[10]_gate [31] -> \q[10] [31]
+Changing input A of cell $memory\q$wrmux[10][0][30]$2468_gate ($mux): \q[10]_gate [30] -> \q[10] [30]
+Changing input A of cell $memory\q$wrmux[10][0][29]$2464_gate ($mux): \q[10]_gate [29] -> \q[10] [29]
+Changing input A of cell $memory\q$wrmux[10][0][28]$2460_gate ($mux): \q[10]_gate [28] -> \q[10] [28]
+Changing input A of cell $memory\q$wrmux[10][0][27]$2456_gate ($mux): \q[10]_gate [27] -> \q[10] [27]
+Changing input A of cell $memory\q$wrmux[10][0][26]$2452_gate ($mux): \q[10]_gate [26] -> \q[10] [26]
+Changing input A of cell $memory\q$wrmux[10][0][25]$2448_gate ($mux): \q[10]_gate [25] -> \q[10] [25]
+Changing input A of cell $memory\q$wrmux[10][0][24]$2444_gate ($mux): \q[10]_gate [24] -> \q[10] [24]
+Changing input A of cell $memory\q$wrmux[10][0][23]$2440_gate ($mux): \q[10]_gate [23] -> \q[10] [23]
+Changing input A of cell $memory\q$wrmux[10][0][22]$2436_gate ($mux): \q[10]_gate [22] -> \q[10] [22]
+Changing input A of cell $memory\q$wrmux[10][0][21]$2432_gate ($mux): \q[10]_gate [21] -> \q[10] [21]
+Changing input A of cell $memory\q$wrmux[10][0][20]$2428_gate ($mux): \q[10]_gate [20] -> \q[10] [20]
+Changing input A of cell $memory\q$wrmux[10][0][19]$2424_gate ($mux): \q[10]_gate [19] -> \q[10] [19]
+Changing input A of cell $memory\q$wrmux[10][0][18]$2420_gate ($mux): \q[10]_gate [18] -> \q[10] [18]
+Changing input A of cell $memory\q$wrmux[10][0][17]$2416_gate ($mux): \q[10]_gate [17] -> \q[10] [17]
+Changing input A of cell $memory\q$wrmux[10][0][16]$2412_gate ($mux): \q[10]_gate [16] -> \q[10] [16]
+Changing input A of cell $memory\q$wrmux[10][0][15]$2408_gate ($mux): \q[10]_gate [15] -> \q[10] [15]
+Changing input A of cell $memory\q$wrmux[10][0][14]$2404_gate ($mux): \q[10]_gate [14] -> \q[10] [14]
+Changing input A of cell $memory\q$wrmux[10][0][13]$2400_gate ($mux): \q[10]_gate [13] -> \q[10] [13]
+Changing input A of cell $memory\q$wrmux[10][0][12]$2396_gate ($mux): \q[10]_gate [12] -> \q[10] [12]
+Changing input A of cell $memory\q$wrmux[10][0][11]$2392_gate ($mux): \q[10]_gate [11] -> \q[10] [11]
+Changing input A of cell $memory\q$wrmux[10][0][10]$2388_gate ($mux): \q[10]_gate [10] -> \q[10] [10]
+Changing input A of cell $memory\q$wrmux[10][0][9]$2384_gate ($mux): \q[10]_gate [9] -> \q[10] [9]
+Changing input A of cell $memory\q$wrmux[10][0][8]$2380_gate ($mux): \q[10]_gate [8] -> \q[10] [8]
+Changing input A of cell $memory\q$wrmux[10][0][7]$2376_gate ($mux): \q[10]_gate [7] -> \q[10] [7]
+Changing input A of cell $memory\q$wrmux[10][0][6]$2372_gate ($mux): \q[10]_gate [6] -> \q[10] [6]
+Changing input A of cell $memory\q$wrmux[10][0][5]$2368_gate ($mux): \q[10]_gate [5] -> \q[10] [5]
+Changing input A of cell $memory\q$wrmux[10][0][4]$2364_gate ($mux): \q[10]_gate [4] -> \q[10] [4]
+Changing input A of cell $memory\q$wrmux[10][0][3]$2360_gate ($mux): \q[10]_gate [3] -> \q[10] [3]
+Changing input A of cell $memory\q$wrmux[10][0][2]$2356_gate ($mux): \q[10]_gate [2] -> \q[10] [2]
+Changing input A of cell $memory\q$wrmux[10][0][1]$2352_gate ($mux): \q[10]_gate [1] -> \q[10] [1]
+Changing input A of cell $memory\q$wrmux[10][0][0]$2348_gate ($mux): \q[10]_gate [0] -> \q[10] [0]
+Changing input A of cell $memory\q$wrmux[9][0][37]$2342_gate ($mux): \q[9]_gate [37] -> \q[9] [37]
+Changing input A of cell $memory\q$wrmux[9][0][36]$2338_gate ($mux): \q[9]_gate [36] -> \q[9] [36]
+Changing input A of cell $memory\q$wrmux[9][0][35]$2334_gate ($mux): \q[9]_gate [35] -> \q[9] [35]
+Changing input A of cell $memory\q$wrmux[9][0][34]$2330_gate ($mux): \q[9]_gate [34] -> \q[9] [34]
+Changing input A of cell $memory\q$wrmux[9][0][33]$2326_gate ($mux): \q[9]_gate [33] -> \q[9] [33]
+Changing input A of cell $memory\q$wrmux[9][0][32]$2322_gate ($mux): \q[9]_gate [32] -> \q[9] [32]
+Changing input A of cell $memory\q$wrmux[9][0][31]$2318_gate ($mux): \q[9]_gate [31] -> \q[9] [31]
+Changing input A of cell $memory\q$wrmux[9][0][30]$2314_gate ($mux): \q[9]_gate [30] -> \q[9] [30]
+Changing input A of cell $memory\q$wrmux[9][0][29]$2310_gate ($mux): \q[9]_gate [29] -> \q[9] [29]
+Changing input A of cell $memory\q$wrmux[9][0][28]$2306_gate ($mux): \q[9]_gate [28] -> \q[9] [28]
+Changing input A of cell $memory\q$wrmux[9][0][27]$2302_gate ($mux): \q[9]_gate [27] -> \q[9] [27]
+Changing input A of cell $memory\q$wrmux[9][0][26]$2298_gate ($mux): \q[9]_gate [26] -> \q[9] [26]
+Changing input A of cell $memory\q$wrmux[9][0][25]$2294_gate ($mux): \q[9]_gate [25] -> \q[9] [25]
+Changing input A of cell $memory\q$wrmux[9][0][24]$2290_gate ($mux): \q[9]_gate [24] -> \q[9] [24]
+Changing input A of cell $memory\q$wrmux[9][0][23]$2286_gate ($mux): \q[9]_gate [23] -> \q[9] [23]
+Changing input A of cell $memory\q$wrmux[9][0][22]$2282_gate ($mux): \q[9]_gate [22] -> \q[9] [22]
+Changing input A of cell $memory\q$wrmux[9][0][21]$2278_gate ($mux): \q[9]_gate [21] -> \q[9] [21]
+Changing input A of cell $memory\q$wrmux[9][0][20]$2274_gate ($mux): \q[9]_gate [20] -> \q[9] [20]
+Changing input A of cell $memory\q$wrmux[9][0][19]$2270_gate ($mux): \q[9]_gate [19] -> \q[9] [19]
+Changing input A of cell $memory\q$wrmux[9][0][18]$2266_gate ($mux): \q[9]_gate [18] -> \q[9] [18]
+Changing input A of cell $memory\q$wrmux[9][0][17]$2262_gate ($mux): \q[9]_gate [17] -> \q[9] [17]
+Changing input A of cell $memory\q$wrmux[9][0][16]$2258_gate ($mux): \q[9]_gate [16] -> \q[9] [16]
+Changing input A of cell $memory\q$wrmux[9][0][15]$2254_gate ($mux): \q[9]_gate [15] -> \q[9] [15]
+Changing input A of cell $memory\q$wrmux[9][0][14]$2250_gate ($mux): \q[9]_gate [14] -> \q[9] [14]
+Changing input A of cell $memory\q$wrmux[9][0][13]$2246_gate ($mux): \q[9]_gate [13] -> \q[9] [13]
+Changing input A of cell $memory\q$wrmux[9][0][12]$2242_gate ($mux): \q[9]_gate [12] -> \q[9] [12]
+Changing input A of cell $memory\q$wrmux[9][0][11]$2238_gate ($mux): \q[9]_gate [11] -> \q[9] [11]
+Changing input A of cell $memory\q$wrmux[9][0][10]$2234_gate ($mux): \q[9]_gate [10] -> \q[9] [10]
+Changing input A of cell $memory\q$wrmux[9][0][9]$2230_gate ($mux): \q[9]_gate [9] -> \q[9] [9]
+Changing input A of cell $memory\q$wrmux[9][0][8]$2226_gate ($mux): \q[9]_gate [8] -> \q[9] [8]
+Changing input A of cell $memory\q$wrmux[9][0][7]$2222_gate ($mux): \q[9]_gate [7] -> \q[9] [7]
+Changing input A of cell $memory\q$wrmux[9][0][6]$2218_gate ($mux): \q[9]_gate [6] -> \q[9] [6]
+Changing input A of cell $memory\q$wrmux[9][0][5]$2214_gate ($mux): \q[9]_gate [5] -> \q[9] [5]
+Changing input A of cell $memory\q$wrmux[9][0][4]$2210_gate ($mux): \q[9]_gate [4] -> \q[9] [4]
+Changing input A of cell $memory\q$wrmux[9][0][3]$2206_gate ($mux): \q[9]_gate [3] -> \q[9] [3]
+Changing input A of cell $memory\q$wrmux[9][0][2]$2202_gate ($mux): \q[9]_gate [2] -> \q[9] [2]
+Changing input A of cell $memory\q$wrmux[9][0][1]$2198_gate ($mux): \q[9]_gate [1] -> \q[9] [1]
+Changing input A of cell $memory\q$wrmux[9][0][0]$2194_gate ($mux): \q[9]_gate [0] -> \q[9] [0]
+Changing input A of cell $memory\q$wrmux[8][0][37]$2188_gate ($mux): \q[8]_gate [37] -> \q[8] [37]
+Changing input A of cell $memory\q$wrmux[8][0][36]$2184_gate ($mux): \q[8]_gate [36] -> \q[8] [36]
+Changing input A of cell $memory\q$wrmux[8][0][35]$2180_gate ($mux): \q[8]_gate [35] -> \q[8] [35]
+Changing input A of cell $memory\q$wrmux[8][0][34]$2176_gate ($mux): \q[8]_gate [34] -> \q[8] [34]
+Changing input A of cell $memory\q$wrmux[8][0][33]$2172_gate ($mux): \q[8]_gate [33] -> \q[8] [33]
+Changing input A of cell $memory\q$wrmux[8][0][32]$2168_gate ($mux): \q[8]_gate [32] -> \q[8] [32]
+Changing input A of cell $memory\q$wrmux[8][0][31]$2164_gate ($mux): \q[8]_gate [31] -> \q[8] [31]
+Changing input A of cell $memory\q$wrmux[8][0][30]$2160_gate ($mux): \q[8]_gate [30] -> \q[8] [30]
+Changing input A of cell $memory\q$wrmux[8][0][29]$2156_gate ($mux): \q[8]_gate [29] -> \q[8] [29]
+Changing input A of cell $memory\q$wrmux[8][0][28]$2152_gate ($mux): \q[8]_gate [28] -> \q[8] [28]
+Changing input A of cell $memory\q$wrmux[8][0][27]$2148_gate ($mux): \q[8]_gate [27] -> \q[8] [27]
+Changing input A of cell $memory\q$wrmux[8][0][26]$2144_gate ($mux): \q[8]_gate [26] -> \q[8] [26]
+Changing input A of cell $memory\q$wrmux[8][0][25]$2140_gate ($mux): \q[8]_gate [25] -> \q[8] [25]
+Changing input A of cell $memory\q$wrmux[8][0][24]$2136_gate ($mux): \q[8]_gate [24] -> \q[8] [24]
+Changing input A of cell $memory\q$wrmux[8][0][23]$2132_gate ($mux): \q[8]_gate [23] -> \q[8] [23]
+Changing input A of cell $memory\q$wrmux[8][0][22]$2128_gate ($mux): \q[8]_gate [22] -> \q[8] [22]
+Changing input A of cell $memory\q$wrmux[8][0][21]$2124_gate ($mux): \q[8]_gate [21] -> \q[8] [21]
+Changing input A of cell $memory\q$wrmux[8][0][20]$2120_gate ($mux): \q[8]_gate [20] -> \q[8] [20]
+Changing input A of cell $memory\q$wrmux[8][0][19]$2116_gate ($mux): \q[8]_gate [19] -> \q[8] [19]
+Changing input A of cell $memory\q$wrmux[8][0][18]$2112_gate ($mux): \q[8]_gate [18] -> \q[8] [18]
+Changing input A of cell $memory\q$wrmux[8][0][17]$2108_gate ($mux): \q[8]_gate [17] -> \q[8] [17]
+Changing input A of cell $memory\q$wrmux[8][0][16]$2104_gate ($mux): \q[8]_gate [16] -> \q[8] [16]
+Changing input A of cell $memory\q$wrmux[8][0][15]$2100_gate ($mux): \q[8]_gate [15] -> \q[8] [15]
+Changing input A of cell $memory\q$wrmux[8][0][14]$2096_gate ($mux): \q[8]_gate [14] -> \q[8] [14]
+Changing input A of cell $memory\q$wrmux[8][0][13]$2092_gate ($mux): \q[8]_gate [13] -> \q[8] [13]
+Changing input A of cell $memory\q$wrmux[8][0][12]$2088_gate ($mux): \q[8]_gate [12] -> \q[8] [12]
+Changing input A of cell $memory\q$wrmux[8][0][11]$2084_gate ($mux): \q[8]_gate [11] -> \q[8] [11]
+Changing input A of cell $memory\q$wrmux[8][0][10]$2080_gate ($mux): \q[8]_gate [10] -> \q[8] [10]
+Changing input A of cell $memory\q$wrmux[8][0][9]$2076_gate ($mux): \q[8]_gate [9] -> \q[8] [9]
+Changing input A of cell $memory\q$wrmux[8][0][8]$2072_gate ($mux): \q[8]_gate [8] -> \q[8] [8]
+Changing input A of cell $memory\q$wrmux[8][0][7]$2068_gate ($mux): \q[8]_gate [7] -> \q[8] [7]
+Changing input A of cell $memory\q$wrmux[8][0][6]$2064_gate ($mux): \q[8]_gate [6] -> \q[8] [6]
+Changing input A of cell $memory\q$wrmux[8][0][5]$2060_gate ($mux): \q[8]_gate [5] -> \q[8] [5]
+Changing input A of cell $memory\q$wrmux[8][0][4]$2056_gate ($mux): \q[8]_gate [4] -> \q[8] [4]
+Changing input A of cell $memory\q$wrmux[8][0][3]$2052_gate ($mux): \q[8]_gate [3] -> \q[8] [3]
+Changing input A of cell $memory\q$wrmux[8][0][2]$2048_gate ($mux): \q[8]_gate [2] -> \q[8] [2]
+Changing input A of cell $memory\q$wrmux[8][0][1]$2044_gate ($mux): \q[8]_gate [1] -> \q[8] [1]
+Changing input A of cell $memory\q$wrmux[8][0][0]$2040_gate ($mux): \q[8]_gate [0] -> \q[8] [0]
+Changing input A of cell $memory\q$wrmux[7][0][37]$2030_gate ($mux): \q[7]_gate [37] -> \q[7] [37]
+Changing input A of cell $memory\q$wrmux[7][0][36]$2026_gate ($mux): \q[7]_gate [36] -> \q[7] [36]
+Changing input A of cell $memory\q$wrmux[7][0][35]$2022_gate ($mux): \q[7]_gate [35] -> \q[7] [35]
+Changing input A of cell $memory\q$wrmux[7][0][34]$2018_gate ($mux): \q[7]_gate [34] -> \q[7] [34]
+Changing input A of cell $memory\q$wrmux[7][0][33]$2014_gate ($mux): \q[7]_gate [33] -> \q[7] [33]
+Changing input A of cell $memory\q$wrmux[7][0][32]$2010_gate ($mux): \q[7]_gate [32] -> \q[7] [32]
+Changing input A of cell $memory\q$wrmux[7][0][31]$2006_gate ($mux): \q[7]_gate [31] -> \q[7] [31]
+Changing input A of cell $memory\q$wrmux[7][0][30]$2002_gate ($mux): \q[7]_gate [30] -> \q[7] [30]
+Changing input A of cell $memory\q$wrmux[7][0][29]$1998_gate ($mux): \q[7]_gate [29] -> \q[7] [29]
+Changing input A of cell $memory\q$wrmux[7][0][28]$1994_gate ($mux): \q[7]_gate [28] -> \q[7] [28]
+Changing input A of cell $memory\q$wrmux[7][0][27]$1990_gate ($mux): \q[7]_gate [27] -> \q[7] [27]
+Changing input A of cell $memory\q$wrmux[7][0][26]$1986_gate ($mux): \q[7]_gate [26] -> \q[7] [26]
+Changing input A of cell $memory\q$wrmux[7][0][25]$1982_gate ($mux): \q[7]_gate [25] -> \q[7] [25]
+Changing input A of cell $memory\q$wrmux[7][0][24]$1978_gate ($mux): \q[7]_gate [24] -> \q[7] [24]
+Changing input A of cell $memory\q$wrmux[7][0][23]$1974_gate ($mux): \q[7]_gate [23] -> \q[7] [23]
+Changing input A of cell $memory\q$wrmux[7][0][22]$1970_gate ($mux): \q[7]_gate [22] -> \q[7] [22]
+Changing input A of cell $memory\q$wrmux[7][0][21]$1966_gate ($mux): \q[7]_gate [21] -> \q[7] [21]
+Changing input A of cell $memory\q$wrmux[7][0][20]$1962_gate ($mux): \q[7]_gate [20] -> \q[7] [20]
+Changing input A of cell $memory\q$wrmux[7][0][19]$1958_gate ($mux): \q[7]_gate [19] -> \q[7] [19]
+Changing input A of cell $memory\q$wrmux[7][0][18]$1954_gate ($mux): \q[7]_gate [18] -> \q[7] [18]
+Changing input A of cell $memory\q$wrmux[7][0][17]$1950_gate ($mux): \q[7]_gate [17] -> \q[7] [17]
+Changing input A of cell $memory\q$wrmux[7][0][16]$1946_gate ($mux): \q[7]_gate [16] -> \q[7] [16]
+Changing input A of cell $memory\q$wrmux[7][0][15]$1942_gate ($mux): \q[7]_gate [15] -> \q[7] [15]
+Changing input A of cell $memory\q$wrmux[7][0][14]$1938_gate ($mux): \q[7]_gate [14] -> \q[7] [14]
+Changing input A of cell $memory\q$wrmux[7][0][13]$1934_gate ($mux): \q[7]_gate [13] -> \q[7] [13]
+Changing input A of cell $memory\q$wrmux[7][0][12]$1930_gate ($mux): \q[7]_gate [12] -> \q[7] [12]
+Changing input A of cell $memory\q$wrmux[7][0][11]$1926_gate ($mux): \q[7]_gate [11] -> \q[7] [11]
+Changing input A of cell $memory\q$wrmux[7][0][10]$1922_gate ($mux): \q[7]_gate [10] -> \q[7] [10]
+Changing input A of cell $memory\q$wrmux[7][0][9]$1918_gate ($mux): \q[7]_gate [9] -> \q[7] [9]
+Changing input A of cell $memory\q$wrmux[7][0][8]$1914_gate ($mux): \q[7]_gate [8] -> \q[7] [8]
+Changing input A of cell $memory\q$wrmux[7][0][7]$1910_gate ($mux): \q[7]_gate [7] -> \q[7] [7]
+Changing input A of cell $memory\q$wrmux[7][0][6]$1906_gate ($mux): \q[7]_gate [6] -> \q[7] [6]
+Changing input A of cell $memory\q$wrmux[7][0][5]$1902_gate ($mux): \q[7]_gate [5] -> \q[7] [5]
+Changing input A of cell $memory\q$wrmux[7][0][4]$1898_gate ($mux): \q[7]_gate [4] -> \q[7] [4]
+Changing input A of cell $memory\q$wrmux[7][0][3]$1894_gate ($mux): \q[7]_gate [3] -> \q[7] [3]
+Changing input A of cell $memory\q$wrmux[7][0][2]$1890_gate ($mux): \q[7]_gate [2] -> \q[7] [2]
+Changing input A of cell $memory\q$wrmux[7][0][1]$1886_gate ($mux): \q[7]_gate [1] -> \q[7] [1]
+Changing input A of cell $memory\q$wrmux[7][0][0]$1882_gate ($mux): \q[7]_gate [0] -> \q[7] [0]
+Changing input A of cell $memory\q$wrmux[6][0][37]$1876_gate ($mux): \q[6]_gate [37] -> \q[6] [37]
+Changing input A of cell $memory\q$wrmux[6][0][36]$1872_gate ($mux): \q[6]_gate [36] -> \q[6] [36]
+Changing input A of cell $memory\q$wrmux[6][0][35]$1868_gate ($mux): \q[6]_gate [35] -> \q[6] [35]
+Changing input A of cell $memory\q$wrmux[6][0][34]$1864_gate ($mux): \q[6]_gate [34] -> \q[6] [34]
+Changing input A of cell $memory\q$wrmux[6][0][33]$1860_gate ($mux): \q[6]_gate [33] -> \q[6] [33]
+Changing input A of cell $memory\q$wrmux[6][0][32]$1856_gate ($mux): \q[6]_gate [32] -> \q[6] [32]
+Changing input A of cell $memory\q$wrmux[6][0][31]$1852_gate ($mux): \q[6]_gate [31] -> \q[6] [31]
+Changing input A of cell $memory\q$wrmux[6][0][30]$1848_gate ($mux): \q[6]_gate [30] -> \q[6] [30]
+Changing input A of cell $memory\q$wrmux[6][0][29]$1844_gate ($mux): \q[6]_gate [29] -> \q[6] [29]
+Changing input A of cell $memory\q$wrmux[6][0][28]$1840_gate ($mux): \q[6]_gate [28] -> \q[6] [28]
+Changing input A of cell $memory\q$wrmux[6][0][27]$1836_gate ($mux): \q[6]_gate [27] -> \q[6] [27]
+Changing input A of cell $memory\q$wrmux[6][0][26]$1832_gate ($mux): \q[6]_gate [26] -> \q[6] [26]
+Changing input A of cell $memory\q$wrmux[6][0][25]$1828_gate ($mux): \q[6]_gate [25] -> \q[6] [25]
+Changing input A of cell $memory\q$wrmux[6][0][24]$1824_gate ($mux): \q[6]_gate [24] -> \q[6] [24]
+Changing input A of cell $memory\q$wrmux[6][0][23]$1820_gate ($mux): \q[6]_gate [23] -> \q[6] [23]
+Changing input A of cell $memory\q$wrmux[6][0][22]$1816_gate ($mux): \q[6]_gate [22] -> \q[6] [22]
+Changing input A of cell $memory\q$wrmux[6][0][21]$1812_gate ($mux): \q[6]_gate [21] -> \q[6] [21]
+Changing input A of cell $memory\q$wrmux[6][0][20]$1808_gate ($mux): \q[6]_gate [20] -> \q[6] [20]
+Changing input A of cell $memory\q$wrmux[6][0][19]$1804_gate ($mux): \q[6]_gate [19] -> \q[6] [19]
+Changing input A of cell $memory\q$wrmux[6][0][18]$1800_gate ($mux): \q[6]_gate [18] -> \q[6] [18]
+Changing input A of cell $memory\q$wrmux[6][0][17]$1796_gate ($mux): \q[6]_gate [17] -> \q[6] [17]
+Changing input A of cell $memory\q$wrmux[6][0][16]$1792_gate ($mux): \q[6]_gate [16] -> \q[6] [16]
+Changing input A of cell $memory\q$wrmux[6][0][15]$1788_gate ($mux): \q[6]_gate [15] -> \q[6] [15]
+Changing input A of cell $memory\q$wrmux[6][0][14]$1784_gate ($mux): \q[6]_gate [14] -> \q[6] [14]
+Changing input A of cell $memory\q$wrmux[6][0][13]$1780_gate ($mux): \q[6]_gate [13] -> \q[6] [13]
+Changing input A of cell $memory\q$wrmux[6][0][12]$1776_gate ($mux): \q[6]_gate [12] -> \q[6] [12]
+Changing input A of cell $memory\q$wrmux[6][0][11]$1772_gate ($mux): \q[6]_gate [11] -> \q[6] [11]
+Changing input A of cell $memory\q$wrmux[6][0][10]$1768_gate ($mux): \q[6]_gate [10] -> \q[6] [10]
+Changing input A of cell $memory\q$wrmux[6][0][9]$1764_gate ($mux): \q[6]_gate [9] -> \q[6] [9]
+Changing input A of cell $memory\q$wrmux[6][0][8]$1760_gate ($mux): \q[6]_gate [8] -> \q[6] [8]
+Changing input A of cell $memory\q$wrmux[6][0][7]$1756_gate ($mux): \q[6]_gate [7] -> \q[6] [7]
+Changing input A of cell $memory\q$wrmux[6][0][6]$1752_gate ($mux): \q[6]_gate [6] -> \q[6] [6]
+Changing input A of cell $memory\q$wrmux[6][0][5]$1748_gate ($mux): \q[6]_gate [5] -> \q[6] [5]
+Changing input A of cell $memory\q$wrmux[6][0][4]$1744_gate ($mux): \q[6]_gate [4] -> \q[6] [4]
+Changing input A of cell $memory\q$wrmux[6][0][3]$1740_gate ($mux): \q[6]_gate [3] -> \q[6] [3]
+Changing input A of cell $memory\q$wrmux[6][0][2]$1736_gate ($mux): \q[6]_gate [2] -> \q[6] [2]
+Changing input A of cell $memory\q$wrmux[6][0][1]$1732_gate ($mux): \q[6]_gate [1] -> \q[6] [1]
+Changing input A of cell $memory\q$wrmux[6][0][0]$1728_gate ($mux): \q[6]_gate [0] -> \q[6] [0]
+Changing input A of cell $memory\q$wrmux[5][0][37]$1722_gate ($mux): \q[5]_gate [37] -> \q[5] [37]
+Changing input A of cell $memory\q$wrmux[5][0][36]$1718_gate ($mux): \q[5]_gate [36] -> \q[5] [36]
+Changing input A of cell $memory\q$wrmux[5][0][35]$1714_gate ($mux): \q[5]_gate [35] -> \q[5] [35]
+Changing input A of cell $memory\q$wrmux[5][0][34]$1710_gate ($mux): \q[5]_gate [34] -> \q[5] [34]
+Changing input A of cell $memory\q$wrmux[5][0][33]$1706_gate ($mux): \q[5]_gate [33] -> \q[5] [33]
+Changing input A of cell $memory\q$wrmux[5][0][32]$1702_gate ($mux): \q[5]_gate [32] -> \q[5] [32]
+Changing input A of cell $memory\q$wrmux[5][0][31]$1698_gate ($mux): \q[5]_gate [31] -> \q[5] [31]
+Changing input A of cell $memory\q$wrmux[5][0][30]$1694_gate ($mux): \q[5]_gate [30] -> \q[5] [30]
+Changing input A of cell $memory\q$wrmux[5][0][29]$1690_gate ($mux): \q[5]_gate [29] -> \q[5] [29]
+Changing input A of cell $memory\q$wrmux[5][0][28]$1686_gate ($mux): \q[5]_gate [28] -> \q[5] [28]
+Changing input A of cell $memory\q$wrmux[5][0][27]$1682_gate ($mux): \q[5]_gate [27] -> \q[5] [27]
+Changing input A of cell $memory\q$wrmux[5][0][26]$1678_gate ($mux): \q[5]_gate [26] -> \q[5] [26]
+Changing input A of cell $memory\q$wrmux[5][0][25]$1674_gate ($mux): \q[5]_gate [25] -> \q[5] [25]
+Changing input A of cell $memory\q$wrmux[5][0][24]$1670_gate ($mux): \q[5]_gate [24] -> \q[5] [24]
+Changing input A of cell $memory\q$wrmux[5][0][23]$1666_gate ($mux): \q[5]_gate [23] -> \q[5] [23]
+Changing input A of cell $memory\q$wrmux[5][0][22]$1662_gate ($mux): \q[5]_gate [22] -> \q[5] [22]
+Changing input A of cell $memory\q$wrmux[5][0][21]$1658_gate ($mux): \q[5]_gate [21] -> \q[5] [21]
+Changing input A of cell $memory\q$wrmux[5][0][20]$1654_gate ($mux): \q[5]_gate [20] -> \q[5] [20]
+Changing input A of cell $memory\q$wrmux[5][0][19]$1650_gate ($mux): \q[5]_gate [19] -> \q[5] [19]
+Changing input A of cell $memory\q$wrmux[5][0][18]$1646_gate ($mux): \q[5]_gate [18] -> \q[5] [18]
+Changing input A of cell $memory\q$wrmux[5][0][17]$1642_gate ($mux): \q[5]_gate [17] -> \q[5] [17]
+Changing input A of cell $memory\q$wrmux[5][0][16]$1638_gate ($mux): \q[5]_gate [16] -> \q[5] [16]
+Changing input A of cell $memory\q$wrmux[5][0][15]$1634_gate ($mux): \q[5]_gate [15] -> \q[5] [15]
+Changing input A of cell $memory\q$wrmux[5][0][14]$1630_gate ($mux): \q[5]_gate [14] -> \q[5] [14]
+Changing input A of cell $memory\q$wrmux[5][0][13]$1626_gate ($mux): \q[5]_gate [13] -> \q[5] [13]
+Changing input A of cell $memory\q$wrmux[5][0][12]$1622_gate ($mux): \q[5]_gate [12] -> \q[5] [12]
+Changing input A of cell $memory\q$wrmux[5][0][11]$1618_gate ($mux): \q[5]_gate [11] -> \q[5] [11]
+Changing input A of cell $memory\q$wrmux[5][0][10]$1614_gate ($mux): \q[5]_gate [10] -> \q[5] [10]
+Changing input A of cell $memory\q$wrmux[5][0][9]$1610_gate ($mux): \q[5]_gate [9] -> \q[5] [9]
+Changing input A of cell $memory\q$wrmux[5][0][8]$1606_gate ($mux): \q[5]_gate [8] -> \q[5] [8]
+Changing input A of cell $memory\q$wrmux[5][0][7]$1602_gate ($mux): \q[5]_gate [7] -> \q[5] [7]
+Changing input A of cell $memory\q$wrmux[5][0][6]$1598_gate ($mux): \q[5]_gate [6] -> \q[5] [6]
+Changing input A of cell $memory\q$wrmux[5][0][5]$1594_gate ($mux): \q[5]_gate [5] -> \q[5] [5]
+Changing input A of cell $memory\q$wrmux[5][0][4]$1590_gate ($mux): \q[5]_gate [4] -> \q[5] [4]
+Changing input A of cell $memory\q$wrmux[5][0][3]$1586_gate ($mux): \q[5]_gate [3] -> \q[5] [3]
+Changing input A of cell $memory\q$wrmux[5][0][2]$1582_gate ($mux): \q[5]_gate [2] -> \q[5] [2]
+Changing input A of cell $memory\q$wrmux[5][0][1]$1578_gate ($mux): \q[5]_gate [1] -> \q[5] [1]
+Changing input A of cell $memory\q$wrmux[5][0][0]$1574_gate ($mux): \q[5]_gate [0] -> \q[5] [0]
+Changing input A of cell $memory\q$wrmux[4][0][37]$1568_gate ($mux): \q[4]_gate [37] -> \q[4] [37]
+Changing input A of cell $memory\q$wrmux[4][0][36]$1564_gate ($mux): \q[4]_gate [36] -> \q[4] [36]
+Changing input A of cell $memory\q$wrmux[4][0][35]$1560_gate ($mux): \q[4]_gate [35] -> \q[4] [35]
+Changing input A of cell $memory\q$wrmux[4][0][34]$1556_gate ($mux): \q[4]_gate [34] -> \q[4] [34]
+Changing input A of cell $memory\q$wrmux[4][0][33]$1552_gate ($mux): \q[4]_gate [33] -> \q[4] [33]
+Changing input A of cell $memory\q$wrmux[4][0][32]$1548_gate ($mux): \q[4]_gate [32] -> \q[4] [32]
+Changing input A of cell $memory\q$wrmux[4][0][31]$1544_gate ($mux): \q[4]_gate [31] -> \q[4] [31]
+Changing input A of cell $memory\q$wrmux[4][0][30]$1540_gate ($mux): \q[4]_gate [30] -> \q[4] [30]
+Changing input A of cell $memory\q$wrmux[4][0][29]$1536_gate ($mux): \q[4]_gate [29] -> \q[4] [29]
+Changing input A of cell $memory\q$wrmux[4][0][28]$1532_gate ($mux): \q[4]_gate [28] -> \q[4] [28]
+Changing input A of cell $memory\q$wrmux[4][0][27]$1528_gate ($mux): \q[4]_gate [27] -> \q[4] [27]
+Changing input A of cell $memory\q$wrmux[4][0][26]$1524_gate ($mux): \q[4]_gate [26] -> \q[4] [26]
+Changing input A of cell $memory\q$wrmux[4][0][25]$1520_gate ($mux): \q[4]_gate [25] -> \q[4] [25]
+Changing input A of cell $memory\q$wrmux[4][0][24]$1516_gate ($mux): \q[4]_gate [24] -> \q[4] [24]
+Changing input A of cell $memory\q$wrmux[4][0][23]$1512_gate ($mux): \q[4]_gate [23] -> \q[4] [23]
+Changing input A of cell $memory\q$wrmux[4][0][22]$1508_gate ($mux): \q[4]_gate [22] -> \q[4] [22]
+Changing input A of cell $memory\q$wrmux[4][0][21]$1504_gate ($mux): \q[4]_gate [21] -> \q[4] [21]
+Changing input A of cell $memory\q$wrmux[4][0][20]$1500_gate ($mux): \q[4]_gate [20] -> \q[4] [20]
+Changing input A of cell $memory\q$wrmux[4][0][19]$1496_gate ($mux): \q[4]_gate [19] -> \q[4] [19]
+Changing input A of cell $memory\q$wrmux[4][0][18]$1492_gate ($mux): \q[4]_gate [18] -> \q[4] [18]
+Changing input A of cell $memory\q$wrmux[4][0][17]$1488_gate ($mux): \q[4]_gate [17] -> \q[4] [17]
+Changing input A of cell $memory\q$wrmux[4][0][16]$1484_gate ($mux): \q[4]_gate [16] -> \q[4] [16]
+Changing input A of cell $memory\q$wrmux[4][0][15]$1480_gate ($mux): \q[4]_gate [15] -> \q[4] [15]
+Changing input A of cell $memory\q$wrmux[4][0][14]$1476_gate ($mux): \q[4]_gate [14] -> \q[4] [14]
+Changing input A of cell $memory\q$wrmux[4][0][13]$1472_gate ($mux): \q[4]_gate [13] -> \q[4] [13]
+Changing input A of cell $memory\q$wrmux[4][0][12]$1468_gate ($mux): \q[4]_gate [12] -> \q[4] [12]
+Changing input A of cell $memory\q$wrmux[4][0][11]$1464_gate ($mux): \q[4]_gate [11] -> \q[4] [11]
+Changing input A of cell $memory\q$wrmux[4][0][10]$1460_gate ($mux): \q[4]_gate [10] -> \q[4] [10]
+Changing input A of cell $memory\q$wrmux[4][0][9]$1456_gate ($mux): \q[4]_gate [9] -> \q[4] [9]
+Changing input A of cell $memory\q$wrmux[4][0][8]$1452_gate ($mux): \q[4]_gate [8] -> \q[4] [8]
+Changing input A of cell $memory\q$wrmux[4][0][7]$1448_gate ($mux): \q[4]_gate [7] -> \q[4] [7]
+Changing input A of cell $memory\q$wrmux[4][0][6]$1444_gate ($mux): \q[4]_gate [6] -> \q[4] [6]
+Changing input A of cell $memory\q$wrmux[4][0][5]$1440_gate ($mux): \q[4]_gate [5] -> \q[4] [5]
+Changing input A of cell $memory\q$wrmux[4][0][4]$1436_gate ($mux): \q[4]_gate [4] -> \q[4] [4]
+Changing input A of cell $memory\q$wrmux[4][0][3]$1432_gate ($mux): \q[4]_gate [3] -> \q[4] [3]
+Changing input A of cell $memory\q$wrmux[4][0][2]$1428_gate ($mux): \q[4]_gate [2] -> \q[4] [2]
+Changing input A of cell $memory\q$wrmux[4][0][1]$1424_gate ($mux): \q[4]_gate [1] -> \q[4] [1]
+Changing input A of cell $memory\q$wrmux[4][0][0]$1420_gate ($mux): \q[4]_gate [0] -> \q[4] [0]
+Changing input A of cell $memory\q$wrmux[3][0][37]$1410_gate ($mux): \q[3]_gate [37] -> \q[3] [37]
+Changing input A of cell $memory\q$wrmux[3][0][36]$1406_gate ($mux): \q[3]_gate [36] -> \q[3] [36]
+Changing input A of cell $memory\q$wrmux[3][0][35]$1402_gate ($mux): \q[3]_gate [35] -> \q[3] [35]
+Changing input A of cell $memory\q$wrmux[3][0][34]$1398_gate ($mux): \q[3]_gate [34] -> \q[3] [34]
+Changing input A of cell $memory\q$wrmux[3][0][33]$1394_gate ($mux): \q[3]_gate [33] -> \q[3] [33]
+Changing input A of cell $memory\q$wrmux[3][0][32]$1390_gate ($mux): \q[3]_gate [32] -> \q[3] [32]
+Changing input A of cell $memory\q$wrmux[3][0][31]$1386_gate ($mux): \q[3]_gate [31] -> \q[3] [31]
+Changing input A of cell $memory\q$wrmux[3][0][30]$1382_gate ($mux): \q[3]_gate [30] -> \q[3] [30]
+Changing input A of cell $memory\q$wrmux[3][0][29]$1378_gate ($mux): \q[3]_gate [29] -> \q[3] [29]
+Changing input A of cell $memory\q$wrmux[3][0][28]$1374_gate ($mux): \q[3]_gate [28] -> \q[3] [28]
+Changing input A of cell $memory\q$wrmux[3][0][27]$1370_gate ($mux): \q[3]_gate [27] -> \q[3] [27]
+Changing input A of cell $memory\q$wrmux[3][0][26]$1366_gate ($mux): \q[3]_gate [26] -> \q[3] [26]
+Changing input A of cell $memory\q$wrmux[3][0][25]$1362_gate ($mux): \q[3]_gate [25] -> \q[3] [25]
+Changing input A of cell $memory\q$wrmux[3][0][24]$1358_gate ($mux): \q[3]_gate [24] -> \q[3] [24]
+Changing input A of cell $memory\q$wrmux[3][0][23]$1354_gate ($mux): \q[3]_gate [23] -> \q[3] [23]
+Changing input A of cell $memory\q$wrmux[3][0][22]$1350_gate ($mux): \q[3]_gate [22] -> \q[3] [22]
+Changing input A of cell $memory\q$wrmux[3][0][21]$1346_gate ($mux): \q[3]_gate [21] -> \q[3] [21]
+Changing input A of cell $memory\q$wrmux[3][0][20]$1342_gate ($mux): \q[3]_gate [20] -> \q[3] [20]
+Changing input A of cell $memory\q$wrmux[3][0][19]$1338_gate ($mux): \q[3]_gate [19] -> \q[3] [19]
+Changing input A of cell $memory\q$wrmux[3][0][18]$1334_gate ($mux): \q[3]_gate [18] -> \q[3] [18]
+Changing input A of cell $memory\q$wrmux[3][0][17]$1330_gate ($mux): \q[3]_gate [17] -> \q[3] [17]
+Changing input A of cell $memory\q$wrmux[3][0][16]$1326_gate ($mux): \q[3]_gate [16] -> \q[3] [16]
+Changing input A of cell $memory\q$wrmux[3][0][15]$1322_gate ($mux): \q[3]_gate [15] -> \q[3] [15]
+Changing input A of cell $memory\q$wrmux[3][0][14]$1318_gate ($mux): \q[3]_gate [14] -> \q[3] [14]
+Changing input A of cell $memory\q$wrmux[3][0][13]$1314_gate ($mux): \q[3]_gate [13] -> \q[3] [13]
+Changing input A of cell $memory\q$wrmux[3][0][12]$1310_gate ($mux): \q[3]_gate [12] -> \q[3] [12]
+Changing input A of cell $memory\q$wrmux[3][0][11]$1306_gate ($mux): \q[3]_gate [11] -> \q[3] [11]
+Changing input A of cell $memory\q$wrmux[3][0][10]$1302_gate ($mux): \q[3]_gate [10] -> \q[3] [10]
+Changing input A of cell $memory\q$wrmux[3][0][9]$1298_gate ($mux): \q[3]_gate [9] -> \q[3] [9]
+Changing input A of cell $memory\q$wrmux[3][0][8]$1294_gate ($mux): \q[3]_gate [8] -> \q[3] [8]
+Changing input A of cell $memory\q$wrmux[3][0][7]$1290_gate ($mux): \q[3]_gate [7] -> \q[3] [7]
+Changing input A of cell $memory\q$wrmux[3][0][6]$1286_gate ($mux): \q[3]_gate [6] -> \q[3] [6]
+Changing input A of cell $memory\q$wrmux[3][0][5]$1282_gate ($mux): \q[3]_gate [5] -> \q[3] [5]
+Changing input A of cell $memory\q$wrmux[3][0][4]$1278_gate ($mux): \q[3]_gate [4] -> \q[3] [4]
+Changing input A of cell $memory\q$wrmux[3][0][3]$1274_gate ($mux): \q[3]_gate [3] -> \q[3] [3]
+Changing input A of cell $memory\q$wrmux[3][0][2]$1270_gate ($mux): \q[3]_gate [2] -> \q[3] [2]
+Changing input A of cell $memory\q$wrmux[3][0][1]$1266_gate ($mux): \q[3]_gate [1] -> \q[3] [1]
+Changing input A of cell $memory\q$wrmux[3][0][0]$1262_gate ($mux): \q[3]_gate [0] -> \q[3] [0]
+Changing input A of cell $memory\q$wrmux[2][0][37]$1254_gate ($mux): \q[2]_gate [37] -> \q[2] [37]
+Changing input A of cell $memory\q$wrmux[2][0][36]$1250_gate ($mux): \q[2]_gate [36] -> \q[2] [36]
+Changing input A of cell $memory\q$wrmux[2][0][35]$1246_gate ($mux): \q[2]_gate [35] -> \q[2] [35]
+Changing input A of cell $memory\q$wrmux[2][0][34]$1242_gate ($mux): \q[2]_gate [34] -> \q[2] [34]
+Changing input A of cell $memory\q$wrmux[2][0][33]$1238_gate ($mux): \q[2]_gate [33] -> \q[2] [33]
+Changing input A of cell $memory\q$wrmux[2][0][32]$1234_gate ($mux): \q[2]_gate [32] -> \q[2] [32]
+Changing input A of cell $memory\q$wrmux[2][0][31]$1230_gate ($mux): \q[2]_gate [31] -> \q[2] [31]
+Changing input A of cell $memory\q$wrmux[2][0][30]$1226_gate ($mux): \q[2]_gate [30] -> \q[2] [30]
+Changing input A of cell $memory\q$wrmux[2][0][29]$1222_gate ($mux): \q[2]_gate [29] -> \q[2] [29]
+Changing input A of cell $memory\q$wrmux[2][0][28]$1218_gate ($mux): \q[2]_gate [28] -> \q[2] [28]
+Changing input A of cell $memory\q$wrmux[2][0][27]$1214_gate ($mux): \q[2]_gate [27] -> \q[2] [27]
+Changing input A of cell $memory\q$wrmux[2][0][26]$1210_gate ($mux): \q[2]_gate [26] -> \q[2] [26]
+Changing input A of cell $memory\q$wrmux[2][0][25]$1206_gate ($mux): \q[2]_gate [25] -> \q[2] [25]
+Changing input A of cell $memory\q$wrmux[2][0][24]$1202_gate ($mux): \q[2]_gate [24] -> \q[2] [24]
+Changing input A of cell $memory\q$wrmux[2][0][23]$1198_gate ($mux): \q[2]_gate [23] -> \q[2] [23]
+Changing input A of cell $memory\q$wrmux[2][0][22]$1194_gate ($mux): \q[2]_gate [22] -> \q[2] [22]
+Changing input A of cell $memory\q$wrmux[2][0][21]$1190_gate ($mux): \q[2]_gate [21] -> \q[2] [21]
+Changing input A of cell $memory\q$wrmux[2][0][20]$1186_gate ($mux): \q[2]_gate [20] -> \q[2] [20]
+Changing input A of cell $memory\q$wrmux[2][0][19]$1182_gate ($mux): \q[2]_gate [19] -> \q[2] [19]
+Changing input A of cell $memory\q$wrmux[2][0][18]$1178_gate ($mux): \q[2]_gate [18] -> \q[2] [18]
+Changing input A of cell $memory\q$wrmux[2][0][17]$1174_gate ($mux): \q[2]_gate [17] -> \q[2] [17]
+Changing input A of cell $memory\q$wrmux[2][0][16]$1170_gate ($mux): \q[2]_gate [16] -> \q[2] [16]
+Changing input A of cell $memory\q$wrmux[2][0][15]$1166_gate ($mux): \q[2]_gate [15] -> \q[2] [15]
+Changing input A of cell $memory\q$wrmux[2][0][14]$1162_gate ($mux): \q[2]_gate [14] -> \q[2] [14]
+Changing input A of cell $memory\q$wrmux[2][0][13]$1158_gate ($mux): \q[2]_gate [13] -> \q[2] [13]
+Changing input A of cell $memory\q$wrmux[2][0][12]$1154_gate ($mux): \q[2]_gate [12] -> \q[2] [12]
+Changing input A of cell $memory\q$wrmux[2][0][11]$1150_gate ($mux): \q[2]_gate [11] -> \q[2] [11]
+Changing input A of cell $memory\q$wrmux[2][0][10]$1146_gate ($mux): \q[2]_gate [10] -> \q[2] [10]
+Changing input A of cell $memory\q$wrmux[2][0][9]$1142_gate ($mux): \q[2]_gate [9] -> \q[2] [9]
+Changing input A of cell $memory\q$wrmux[2][0][8]$1138_gate ($mux): \q[2]_gate [8] -> \q[2] [8]
+Changing input A of cell $memory\q$wrmux[2][0][7]$1134_gate ($mux): \q[2]_gate [7] -> \q[2] [7]
+Changing input A of cell $memory\q$wrmux[2][0][6]$1130_gate ($mux): \q[2]_gate [6] -> \q[2] [6]
+Changing input A of cell $memory\q$wrmux[2][0][5]$1126_gate ($mux): \q[2]_gate [5] -> \q[2] [5]
+Changing input A of cell $memory\q$wrmux[2][0][4]$1122_gate ($mux): \q[2]_gate [4] -> \q[2] [4]
+Changing input A of cell $memory\q$wrmux[2][0][3]$1118_gate ($mux): \q[2]_gate [3] -> \q[2] [3]
+Changing input A of cell $memory\q$wrmux[2][0][2]$1114_gate ($mux): \q[2]_gate [2] -> \q[2] [2]
+Changing input A of cell $memory\q$wrmux[2][0][1]$1110_gate ($mux): \q[2]_gate [1] -> \q[2] [1]
+Changing input A of cell $memory\q$wrmux[2][0][0]$1106_gate ($mux): \q[2]_gate [0] -> \q[2] [0]
+Changing input A of cell $memory\q$wrmux[1][0][37]$1096_gate ($mux): \q[1]_gate [37] -> \q[1] [37]
+Changing input A of cell $memory\q$wrmux[1][0][36]$1092_gate ($mux): \q[1]_gate [36] -> \q[1] [36]
+Changing input A of cell $memory\q$wrmux[1][0][35]$1088_gate ($mux): \q[1]_gate [35] -> \q[1] [35]
+Changing input A of cell $memory\q$wrmux[1][0][34]$1084_gate ($mux): \q[1]_gate [34] -> \q[1] [34]
+Changing input A of cell $memory\q$wrmux[1][0][33]$1080_gate ($mux): \q[1]_gate [33] -> \q[1] [33]
+Changing input A of cell $memory\q$wrmux[1][0][32]$1076_gate ($mux): \q[1]_gate [32] -> \q[1] [32]
+Changing input A of cell $memory\q$wrmux[1][0][31]$1072_gate ($mux): \q[1]_gate [31] -> \q[1] [31]
+Changing input A of cell $memory\q$wrmux[1][0][30]$1068_gate ($mux): \q[1]_gate [30] -> \q[1] [30]
+Changing input A of cell $memory\q$wrmux[1][0][29]$1064_gate ($mux): \q[1]_gate [29] -> \q[1] [29]
+Changing input A of cell $memory\q$wrmux[1][0][28]$1060_gate ($mux): \q[1]_gate [28] -> \q[1] [28]
+Changing input A of cell $memory\q$wrmux[1][0][27]$1056_gate ($mux): \q[1]_gate [27] -> \q[1] [27]
+Changing input A of cell $memory\q$wrmux[1][0][26]$1052_gate ($mux): \q[1]_gate [26] -> \q[1] [26]
+Changing input A of cell $memory\q$wrmux[1][0][25]$1048_gate ($mux): \q[1]_gate [25] -> \q[1] [25]
+Changing input A of cell $memory\q$wrmux[1][0][24]$1044_gate ($mux): \q[1]_gate [24] -> \q[1] [24]
+Changing input A of cell $memory\q$wrmux[1][0][23]$1040_gate ($mux): \q[1]_gate [23] -> \q[1] [23]
+Changing input A of cell $memory\q$wrmux[1][0][22]$1036_gate ($mux): \q[1]_gate [22] -> \q[1] [22]
+Changing input A of cell $memory\q$wrmux[1][0][21]$1032_gate ($mux): \q[1]_gate [21] -> \q[1] [21]
+Changing input A of cell $memory\q$wrmux[1][0][20]$1028_gate ($mux): \q[1]_gate [20] -> \q[1] [20]
+Changing input A of cell $memory\q$wrmux[1][0][19]$1024_gate ($mux): \q[1]_gate [19] -> \q[1] [19]
+Changing input A of cell $memory\q$wrmux[1][0][18]$1020_gate ($mux): \q[1]_gate [18] -> \q[1] [18]
+Changing input A of cell $memory\q$wrmux[1][0][17]$1016_gate ($mux): \q[1]_gate [17] -> \q[1] [17]
+Changing input A of cell $memory\q$wrmux[1][0][16]$1012_gate ($mux): \q[1]_gate [16] -> \q[1] [16]
+Changing input A of cell $memory\q$wrmux[1][0][15]$1008_gate ($mux): \q[1]_gate [15] -> \q[1] [15]
+Changing input A of cell $memory\q$wrmux[1][0][14]$1004_gate ($mux): \q[1]_gate [14] -> \q[1] [14]
+Changing input A of cell $memory\q$wrmux[1][0][13]$1000_gate ($mux): \q[1]_gate [13] -> \q[1] [13]
+Changing input A of cell $memory\q$wrmux[1][0][12]$996_gate ($mux): \q[1]_gate [12] -> \q[1] [12]
+Changing input A of cell $memory\q$wrmux[1][0][11]$992_gate ($mux): \q[1]_gate [11] -> \q[1] [11]
+Changing input A of cell $memory\q$wrmux[1][0][10]$988_gate ($mux): \q[1]_gate [10] -> \q[1] [10]
+Changing input A of cell $memory\q$wrmux[1][0][9]$984_gate ($mux): \q[1]_gate [9] -> \q[1] [9]
+Changing input A of cell $memory\q$wrmux[1][0][8]$980_gate ($mux): \q[1]_gate [8] -> \q[1] [8]
+Changing input A of cell $memory\q$wrmux[1][0][7]$976_gate ($mux): \q[1]_gate [7] -> \q[1] [7]
+Changing input A of cell $memory\q$wrmux[1][0][6]$972_gate ($mux): \q[1]_gate [6] -> \q[1] [6]
+Changing input A of cell $memory\q$wrmux[1][0][5]$968_gate ($mux): \q[1]_gate [5] -> \q[1] [5]
+Changing input A of cell $memory\q$wrmux[1][0][4]$964_gate ($mux): \q[1]_gate [4] -> \q[1] [4]
+Changing input A of cell $memory\q$wrmux[1][0][3]$960_gate ($mux): \q[1]_gate [3] -> \q[1] [3]
+Changing input A of cell $memory\q$wrmux[1][0][2]$956_gate ($mux): \q[1]_gate [2] -> \q[1] [2]
+Changing input A of cell $memory\q$wrmux[1][0][1]$952_gate ($mux): \q[1]_gate [1] -> \q[1] [1]
+Changing input A of cell $memory\q$wrmux[1][0][0]$948_gate ($mux): \q[1]_gate [0] -> \q[1] [0]
+Changing input A of cell $memory\q$wrmux[0][0][37]$938_gate ($mux): \q[0]_gate [37] -> \q[0] [37]
+Changing input A of cell $memory\q$wrmux[0][0][36]$934_gate ($mux): \q[0]_gate [36] -> \q[0] [36]
+Changing input A of cell $memory\q$wrmux[0][0][35]$930_gate ($mux): \q[0]_gate [35] -> \q[0] [35]
+Changing input A of cell $memory\q$wrmux[0][0][34]$926_gate ($mux): \q[0]_gate [34] -> \q[0] [34]
+Changing input A of cell $memory\q$wrmux[0][0][33]$922_gate ($mux): \q[0]_gate [33] -> \q[0] [33]
+Changing input A of cell $memory\q$wrmux[0][0][32]$918_gate ($mux): \q[0]_gate [32] -> \q[0] [32]
+Changing input A of cell $memory\q$wrmux[0][0][31]$914_gate ($mux): \q[0]_gate [31] -> \q[0] [31]
+Changing input A of cell $memory\q$wrmux[0][0][30]$910_gate ($mux): \q[0]_gate [30] -> \q[0] [30]
+Changing input A of cell $memory\q$wrmux[0][0][29]$906_gate ($mux): \q[0]_gate [29] -> \q[0] [29]
+Changing input A of cell $memory\q$wrmux[0][0][28]$902_gate ($mux): \q[0]_gate [28] -> \q[0] [28]
+Changing input A of cell $memory\q$wrmux[0][0][27]$898_gate ($mux): \q[0]_gate [27] -> \q[0] [27]
+Changing input A of cell $memory\q$wrmux[0][0][26]$894_gate ($mux): \q[0]_gate [26] -> \q[0] [26]
+Changing input A of cell $memory\q$wrmux[0][0][25]$890_gate ($mux): \q[0]_gate [25] -> \q[0] [25]
+Changing input A of cell $memory\q$wrmux[0][0][24]$886_gate ($mux): \q[0]_gate [24] -> \q[0] [24]
+Changing input A of cell $memory\q$wrmux[0][0][23]$882_gate ($mux): \q[0]_gate [23] -> \q[0] [23]
+Changing input A of cell $memory\q$wrmux[0][0][22]$878_gate ($mux): \q[0]_gate [22] -> \q[0] [22]
+Changing input A of cell $memory\q$wrmux[0][0][21]$874_gate ($mux): \q[0]_gate [21] -> \q[0] [21]
+Changing input A of cell $memory\q$wrmux[0][0][20]$870_gate ($mux): \q[0]_gate [20] -> \q[0] [20]
+Changing input A of cell $memory\q$wrmux[0][0][19]$866_gate ($mux): \q[0]_gate [19] -> \q[0] [19]
+Changing input A of cell $memory\q$wrmux[0][0][18]$862_gate ($mux): \q[0]_gate [18] -> \q[0] [18]
+Changing input A of cell $memory\q$wrmux[0][0][17]$858_gate ($mux): \q[0]_gate [17] -> \q[0] [17]
+Changing input A of cell $memory\q$wrmux[0][0][16]$854_gate ($mux): \q[0]_gate [16] -> \q[0] [16]
+Changing input A of cell $memory\q$wrmux[0][0][15]$850_gate ($mux): \q[0]_gate [15] -> \q[0] [15]
+Changing input A of cell $memory\q$wrmux[0][0][14]$846_gate ($mux): \q[0]_gate [14] -> \q[0] [14]
+Changing input A of cell $memory\q$wrmux[0][0][13]$842_gate ($mux): \q[0]_gate [13] -> \q[0] [13]
+Changing input A of cell $memory\q$wrmux[0][0][12]$838_gate ($mux): \q[0]_gate [12] -> \q[0] [12]
+Changing input A of cell $memory\q$wrmux[0][0][11]$834_gate ($mux): \q[0]_gate [11] -> \q[0] [11]
+Changing input A of cell $memory\q$wrmux[0][0][10]$830_gate ($mux): \q[0]_gate [10] -> \q[0] [10]
+Changing input A of cell $memory\q$wrmux[0][0][9]$826_gate ($mux): \q[0]_gate [9] -> \q[0] [9]
+Changing input A of cell $memory\q$wrmux[0][0][8]$822_gate ($mux): \q[0]_gate [8] -> \q[0] [8]
+Changing input A of cell $memory\q$wrmux[0][0][7]$818_gate ($mux): \q[0]_gate [7] -> \q[0] [7]
+Changing input A of cell $memory\q$wrmux[0][0][6]$814_gate ($mux): \q[0]_gate [6] -> \q[0] [6]
+Changing input A of cell $memory\q$wrmux[0][0][5]$810_gate ($mux): \q[0]_gate [5] -> \q[0] [5]
+Changing input A of cell $memory\q$wrmux[0][0][4]$806_gate ($mux): \q[0]_gate [4] -> \q[0] [4]
+Changing input A of cell $memory\q$wrmux[0][0][3]$802_gate ($mux): \q[0]_gate [3] -> \q[0] [3]
+Changing input A of cell $memory\q$wrmux[0][0][2]$798_gate ($mux): \q[0]_gate [2] -> \q[0] [2]
+Changing input A of cell $memory\q$wrmux[0][0][1]$794_gate ($mux): \q[0]_gate [1] -> \q[0] [1]
+Changing input A of cell $memory\q$wrmux[0][0][0]$790_gate ($mux): \q[0]_gate [0] -> \q[0] [0]
+Changing input B of cell $memory\q$rdmux[0][3][7]$771_gate ($mux): \q[15]_gate -> \q[15]
+Changing input A of cell $memory\q$rdmux[0][3][7]$771_gate ($mux): \q[14]_gate -> \q[14]
+Changing input S of cell $memory\q$rdmux[0][3][7]$771_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][6]$768_gate ($mux): \q[13]_gate -> \q[13]
+Changing input A of cell $memory\q$rdmux[0][3][6]$768_gate ($mux): \q[12]_gate -> \q[12]
+Changing input S of cell $memory\q$rdmux[0][3][6]$768_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][5]$765_gate ($mux): \q[11]_gate -> \q[11]
+Changing input A of cell $memory\q$rdmux[0][3][5]$765_gate ($mux): \q[10]_gate -> \q[10]
+Changing input S of cell $memory\q$rdmux[0][3][5]$765_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][4]$762_gate ($mux): \q[9]_gate -> \q[9]
+Changing input A of cell $memory\q$rdmux[0][3][4]$762_gate ($mux): \q[8]_gate -> \q[8]
+Changing input S of cell $memory\q$rdmux[0][3][4]$762_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][3]$759_gate ($mux): \q[7]_gate -> \q[7]
+Changing input A of cell $memory\q$rdmux[0][3][3]$759_gate ($mux): \q[6]_gate -> \q[6]
+Changing input S of cell $memory\q$rdmux[0][3][3]$759_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][2]$756_gate ($mux): \q[5]_gate -> \q[5]
+Changing input A of cell $memory\q$rdmux[0][3][2]$756_gate ($mux): \q[4]_gate -> \q[4]
+Changing input S of cell $memory\q$rdmux[0][3][2]$756_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][1]$753_gate ($mux): \q[3]_gate -> \q[3]
+Changing input A of cell $memory\q$rdmux[0][3][1]$753_gate ($mux): \q[2]_gate -> \q[2]
+Changing input S of cell $memory\q$rdmux[0][3][1]$753_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input B of cell $memory\q$rdmux[0][3][0]$750_gate ($mux): \q[1]_gate -> \q[1]
+Changing input A of cell $memory\q$rdmux[0][3][0]$750_gate ($mux): \q[0]_gate -> \q[0]
+Changing input S of cell $memory\q$rdmux[0][3][0]$750_gate ($mux): \rp_gate [0] -> \rp [0]
+Changing input S of cell $memory\q$rdmux[0][2][3]$747_gate ($mux): \rp_gate [1] -> \rp [1]
+Changing input S of cell $memory\q$rdmux[0][2][2]$744_gate ($mux): \rp_gate [1] -> \rp [1]
+Changing input S of cell $memory\q$rdmux[0][2][1]$741_gate ($mux): \rp_gate [1] -> \rp [1]
+Changing input S of cell $memory\q$rdmux[0][2][0]$738_gate ($mux): \rp_gate [1] -> \rp [1]
+Changing input S of cell $memory\q$rdmux[0][1][1]$735_gate ($mux): \rp_gate [2] -> \rp [2]
+Changing input S of cell $memory\q$rdmux[0][1][0]$732_gate ($mux): \rp_gate [2] -> \rp [2]
+Changing input S of cell $memory\q$rdmux[0][0][0]$729_gate ($mux): \rp_gate [3] -> \rp [3]
+Changing input B of cell $procmux$619_gate ($mux): \wp_gate -> \wp
+Changing input S of cell $procmux$610_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$608_gate ($mux): \o_valid_gate -> \o_valid
+Changing input S of cell $procmux$606_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$606_gate ($mux): \o_kind_gate -> \o_kind
+Changing input S of cell $procmux$604_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$604_gate ($mux): \o_data_gate -> \o_data
+Changing input S of cell $procmux$602_gate ($mux): \rfire_gate -> \rfire
+Changing input B of cell $procmux$602_gate ($mux): { $new.sv:82$eq$566_Y_gate \off_gate [4] } -> { $new.sv:82$eq$566_Y_gate \off [4] }
+Changing input A of cell $procmux$602_gate ($mux): \o_pt_gate -> \o_pt
+Changing input S of cell $procmux$600_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$600_gate ($mux): \o_col_gate -> \o_col
+Changing input S of cell $procmux$598_gate ($mux): \rfire_gate -> \rfire
+Changing input B of cell $procmux$598_gate ($mux): \off_gate [3:0] -> \off [3:0]
+Changing input A of cell $procmux$598_gate ($mux): \o_beat_gate -> \o_beat
+Changing input S of cell $procmux$596_gate ($mux): \rfire_gate -> \rfire
+Changing input B of cell $procmux$596_gate ($mux): { \off_gate [5:0] 4'0000 } -> { \off [5:0] 4'0000 }
+Changing input A of cell $procmux$596_gate ($mux): \o_row_gate -> \o_row
+Changing input S of cell $procmux$594_gate ($mux): \rfire_gate -> \rfire
+Changing input B of cell $procmux$594_gate ($mux): \h_gate [37:26] -> \h [37:26]
+Changing input A of cell $procmux$594_gate ($mux): \o_tau_gate -> \o_tau
+Changing input S of cell $procmux$592_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$592_gate ($mux): \o_gend_gate -> \o_gend
+Changing input S of cell $procmux$590_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$584_gate ($mux): \err_gate -> \err
+Changing input A of cell $procmux$582_gate ($mux): \wp_gate -> \wp
+Changing input S of cell $procmux$580_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$580_gate ($mux): \rp_gate -> \rp
+Changing input A of cell $procmux$578_gate ($mux): \rp_gate -> \rp
+Changing input S of cell $procmux$575_gate ($mux): \rfire_gate -> \rfire
+Changing input A of cell $procmux$575_gate ($mux): \bi_gate -> \bi
+Changing input A of cell $new.sv:87$add$571_gate ($add): \bi_gate -> \bi
+Changing input A of cell $new.sv:87$add$570_gate ($add): \rp_gate -> \rp
+Changing input B of cell $new.sv:86$ne$569_gate ($ne): \lastb_gate -> \lastb
+Changing input B of cell $new.sv:83$ternary$568_gate ($mux): \off_gate [17:6] -> \off [17:6]
+Changing input A of cell $new.sv:83$ternary$568_gate ($mux): \off_gate [16:5] -> \off [16:5]
+Changing input A of cell $new.sv:83$eq$567_gate ($logic_not): \h_gate [19:18] -> \h [19:18]
+Changing input A of cell $new.sv:82$eq$566_gate ($eq): \h_gate [19:18] -> \h [19:18]
+Changing input A of cell $new.sv:81$eq$563_gate ($logic_not): \h_gate [19:18] -> \h [19:18]
+Changing input A of cell $new.sv:81$eq$562_gate ($eq): \h_gate [19:18] -> \h [19:18]
+Changing input B of cell $new.sv:80$logic_and$561_gate ($logic_and): \lastb_gate -> \lastb
+Changing input A of cell $new.sv:80$logic_and$561_gate ($logic_and): \h_gate [25] -> \h [25]
+Changing input A of cell $new.sv:78$eq$559_gate ($logic_not): \cnt_gate -> \cnt
+Changing input A of cell $new.sv:77$logic_and$558_gate ($logic_and): \o_valid_gate -> \o_valid
+Changing input A of cell $new.sv:76$logic_and$556_gate ($logic_and): \rfire_gate -> \rfire
+Changing input A of cell $new.sv:76$add$555_gate ($add): \cnt_gate -> \cnt
+Changing input A of cell $new.sv:75$add$554_gate ($add): \wp_gate -> \wp
+Changing input A of cell $new.sv:64$logic_and$543_gate ($logic_and): \rfire_gate -> \rfire
+Changing input B of cell $new.sv:63$logic_and$542_gate ($logic_and): \rready_gate -> \rready
+Changing input A of cell $new.sv:62$ne$540_gate ($reduce_bool): \cnt_gate -> \cnt
+Changing input A of cell $new.sv:62$logic_not$538_gate ($logic_not): \o_valid_gate -> \o_valid
+Changing input A of cell $new.sv:60$eq$537_gate ($eq): { 1'0 \bi_gate } -> { 1'0 \bi }
+Changing input A of cell $new.sv:60$sub$536_gate ($sub): { 1'0 \h_gate [24:20] } -> { 1'0 \h [24:20] }
+Changing input B of cell $new.sv:59$add$535_gate ($add): { 13'0000000000000 \bi_gate } -> { 13'0000000000000 \bi }
+Changing input A of cell $new.sv:59$add$535_gate ($add): \h_gate [17:0] -> \h [17:0]
+Changing input A of cell $memory\q$wrmux[15][0][37]$3268_gate ($mux): \q[15]_gate [37] -> \q[15] [37]
+Changing input A of cell $base.sv:51$eq$3_gold ($eq): \cnt_gold -> \cnt
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$411_gold ($mux): \q[4]_gold -> \q[4]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$404_gold ($mux): \q[3]_gold -> \q[3]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$467_gold ($mux): \q[12]_gold -> \q[12]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$481_gold ($mux): \q[14]_gold -> \q[14]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$418_gold ($mux): \q[5]_gold -> \q[5]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$383_gold ($mux): \q[0]_gold -> \q[0]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$446_gold ($mux): \q[9]_gold -> \q[9]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$488_gold ($mux): \q[15]_gold -> \q[15]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$425_gold ($mux): \q[6]_gold -> \q[6]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$397_gold ($mux): \q[2]_gold -> \q[2]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$390_gold ($mux): \q[1]_gold -> \q[1]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$460_gold ($mux): \q[11]_gold -> \q[11]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$432_gold ($mux): \q[7]_gold -> \q[7]
+Changing input S of cell $procmux$307_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$305_gold ($mux): \o_valid_gold -> \o_valid
+Changing input S of cell $procmux$303_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$303_gold ($mux): \o_kind_gold -> \o_kind
+Changing input S of cell $procmux$301_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$301_gold ($mux): \o_data_gold -> \o_data
+Changing input S of cell $procmux$299_gold ($mux): \rfire_gold -> \rfire
+Changing input B of cell $procmux$299_gold ($mux): { $base.sv:79$eq$36_Y_gold \off_gold [4] } -> { $base.sv:79$eq$36_Y_gold \off [4] }
+Changing input A of cell $procmux$299_gold ($mux): \o_pt_gold -> \o_pt
+Changing input S of cell $procmux$297_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$297_gold ($mux): \o_col_gold -> \o_col
+Changing input S of cell $procmux$295_gold ($mux): \rfire_gold -> \rfire
+Changing input B of cell $procmux$295_gold ($mux): \off_gold [3:0] -> \off [3:0]
+Changing input A of cell $procmux$295_gold ($mux): \o_beat_gold -> \o_beat
+Changing input S of cell $procmux$293_gold ($mux): \rfire_gold -> \rfire
+Changing input B of cell $procmux$293_gold ($mux): { \off_gold [5:0] 4'0000 } -> { \off [5:0] 4'0000 }
+Changing input A of cell $procmux$293_gold ($mux): \o_row_gold -> \o_row
+Changing input S of cell $procmux$291_gold ($mux): \rfire_gold -> \rfire
+Changing input B of cell $procmux$291_gold ($mux): \h_gold [37:26] -> \h [37:26]
+Changing input A of cell $procmux$291_gold ($mux): \o_tau_gold -> \o_tau
+Changing input S of cell $procmux$289_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$289_gold ($mux): \o_gend_gold -> \o_gend
+Changing input S of cell $procmux$287_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$281_gold ($mux): \err_gold -> \err
+Changing input A of cell $procmux$279_gold ($mux): \wp_gold -> \wp
+Changing input S of cell $procmux$276_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$276_gold ($mux): \rp_gold -> \rp
+Changing input A of cell $procmux$274_gold ($mux): \rp_gold -> \rp
+Changing input S of cell $procmux$271_gold ($mux): \rfire_gold -> \rfire
+Changing input A of cell $procmux$271_gold ($mux): \bi_gold -> \bi
+Changing input A of cell $procmux$266_gold ($mux): \q[0]_gold -> \q[0]
+Changing input A of cell $procmux$264_gold ($mux): \q[0]_gold -> \q[0]
+Changing input A of cell $procmux$265_CMP0_gold ($logic_not): \wp_gold -> \wp
+Changing input A of cell $procmux$246_gold ($mux): \q[1]_gold -> \q[1]
+Changing input A of cell $procmux$244_gold ($mux): \q[1]_gold -> \q[1]
+Changing input A of cell $procmux$245_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$227_gold ($mux): \q[2]_gold -> \q[2]
+Changing input A of cell $procmux$225_gold ($mux): \q[2]_gold -> \q[2]
+Changing input A of cell $procmux$226_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$209_gold ($mux): \q[3]_gold -> \q[3]
+Changing input A of cell $procmux$207_gold ($mux): \q[3]_gold -> \q[3]
+Changing input A of cell $procmux$208_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$192_gold ($mux): \q[4]_gold -> \q[4]
+Changing input A of cell $procmux$190_gold ($mux): \q[4]_gold -> \q[4]
+Changing input A of cell $procmux$191_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$176_gold ($mux): \q[5]_gold -> \q[5]
+Changing input A of cell $procmux$174_gold ($mux): \q[5]_gold -> \q[5]
+Changing input A of cell $procmux$175_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$161_gold ($mux): \q[6]_gold -> \q[6]
+Changing input A of cell $procmux$159_gold ($mux): \q[6]_gold -> \q[6]
+Changing input A of cell $procmux$160_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$147_gold ($mux): \q[7]_gold -> \q[7]
+Changing input A of cell $procmux$145_gold ($mux): \q[7]_gold -> \q[7]
+Changing input A of cell $procmux$146_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$134_gold ($mux): \q[8]_gold -> \q[8]
+Changing input A of cell $procmux$132_gold ($mux): \q[8]_gold -> \q[8]
+Changing input A of cell $procmux$133_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$122_gold ($mux): \q[9]_gold -> \q[9]
+Changing input A of cell $procmux$120_gold ($mux): \q[9]_gold -> \q[9]
+Changing input A of cell $procmux$121_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$111_gold ($mux): \q[10]_gold -> \q[10]
+Changing input A of cell $procmux$109_gold ($mux): \q[10]_gold -> \q[10]
+Changing input A of cell $procmux$110_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$101_gold ($mux): \q[11]_gold -> \q[11]
+Changing input A of cell $procmux$99_gold ($mux): \q[11]_gold -> \q[11]
+Changing input A of cell $procmux$100_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$92_gold ($mux): \q[12]_gold -> \q[12]
+Changing input A of cell $procmux$90_gold ($mux): \q[12]_gold -> \q[12]
+Changing input A of cell $procmux$91_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$84_gold ($mux): \q[13]_gold -> \q[13]
+Changing input A of cell $procmux$82_gold ($mux): \q[13]_gold -> \q[13]
+Changing input A of cell $procmux$83_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$77_gold ($mux): \q[14]_gold -> \q[14]
+Changing input A of cell $procmux$75_gold ($mux): \q[14]_gold -> \q[14]
+Changing input A of cell $procmux$76_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $procmux$71_gold ($mux): \q[15]_gold -> \q[15]
+Changing input A of cell $procmux$69_gold ($mux): \q[15]_gold -> \q[15]
+Changing input A of cell $procmux$70_CMP0_gold ($eq): \wp_gold -> \wp
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$453_gold ($mux): \q[10]_gold -> \q[10]
+Changing input A of cell $procmux$61_CMP0_gold ($logic_not): \rp_gold -> \rp
+Changing input A of cell $procmux$60_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$59_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$58_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$57_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$56_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$55_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$54_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$53_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$52_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$51_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$50_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$49_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$48_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $procmux$47_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input B of cell $procmux$45_gold ($pmux): { \q[0]_gold \q[1]_gold \q[2]_gold \q[3]_gold \q[4]_gold \q[5]_gold \q[6]_gold \q[7]_gold \q[8]_gold \q[9]_gold \q[10]_gold \q[11]_gold \q[12]_gold \q[13]_gold \q[14]_gold \q[15]_gold } -> { \q[0] \q[1] \q[2] \q[3] \q[4] \q[5] \q[6] \q[7] \q[8] \q[9] \q[10] \q[11] \q[12] \q[13] \q[14] \q[15] }
+Changing input A of cell $procmux$46_CMP0_gold ($eq): \rp_gold -> \rp
+Changing input A of cell $base.sv:84$add$41_gold ($add): \bi_gold -> \bi
+Changing input A of cell $base.sv:84$add$40_gold ($add): \rp_gold -> \rp
+Changing input B of cell $base.sv:83$ne$39_gold ($ne): \lastb_gold -> \lastb
+Changing input B of cell $base.sv:80$ternary$38_gold ($mux): \off_gold [17:6] -> \off [17:6]
+Changing input A of cell $base.sv:80$ternary$38_gold ($mux): \off_gold [16:5] -> \off [16:5]
+Changing input A of cell $base.sv:80$eq$37_gold ($logic_not): \h_gold [19:18] -> \h [19:18]
+Changing input A of cell $base.sv:79$eq$36_gold ($eq): \h_gold [19:18] -> \h [19:18]
+Changing input A of cell $base.sv:78$eq$33_gold ($logic_not): \h_gold [19:18] -> \h [19:18]
+Changing input A of cell $base.sv:78$eq$32_gold ($eq): \h_gold [19:18] -> \h [19:18]
+Changing input B of cell $base.sv:77$logic_and$31_gold ($logic_and): \lastb_gold -> \lastb
+Changing input A of cell $base.sv:77$logic_and$31_gold ($logic_and): \h_gold [25] -> \h [25]
+Changing input A of cell $base.sv:75$eq$29_gold ($logic_not): \cnt_gold -> \cnt
+Changing input A of cell $base.sv:74$logic_and$28_gold ($logic_and): \o_valid_gold -> \o_valid
+Changing input A of cell $base.sv:73$logic_and$26_gold ($logic_and): \rfire_gold -> \rfire
+Changing input A of cell $base.sv:73$add$25_gold ($add): \cnt_gold -> \cnt
+Changing input A of cell $base.sv:72$add$24_gold ($add): \wp_gold -> \wp
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$439_gold ($mux): \q[8]_gold -> \q[8]
+Changing input A of cell $base.sv:64$logic_and$15_gold ($logic_and): \rfire_gold -> \rfire
+Changing input B of cell $base.sv:63$logic_and$14_gold ($logic_and): \rready_gold -> \rready
+Changing input A of cell $base.sv:62$ne$12_gold ($reduce_bool): \cnt_gold -> \cnt
+Changing input A of cell $base.sv:62$logic_not$10_gold ($logic_not): \o_valid_gold -> \o_valid
+Changing input A of cell $base.sv:60$eq$9_gold ($eq): { 1'0 \bi_gold } -> { 1'0 \bi }
+Changing input A of cell $base.sv:60$sub$8_gold ($sub): { 1'0 \h_gold [24:20] } -> { 1'0 \h [24:20] }
+Changing input B of cell $base.sv:59$add$7_gold ($add): { 13'0000000000000 \bi_gold } -> { 13'0000000000000 \bi }
+Changing input A of cell $base.sv:59$add$7_gold ($add): \h_gold [17:0] -> \h [17:0]
+Changing input A of cell $auto$proc_dff.cc:243:proc_dff$474_gold ($mux): \q[13]_gold -> \q[13]
+
+14. Executing HIERARCHY pass (managing design hierarchy).
+
+14.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+14.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+
+15. Executing EQUIV_SIMPLE pass.
+Found 898 unproven $equiv cells (42 groups) in equiv:
+  Trying to prove $equiv for \tq_full:
+ezsat
+    success!
+  Trying to prove $equiv for \rready:
+ezsat
+    success!
+  Trying to prove $equiv for \r_done:
+ezsat
+    success!
+  Trying to prove $equiv for \o_valid:
+ezsat
+ezsat
+    success!
+ Grouping SAT models for \o_kind:
+  Trying to prove $equiv for \o_kind [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_kind [1]:
+ezsat
+    success!
+ Grouping SAT models for \o_data:
+  Trying to prove $equiv for \o_data [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [37]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [38]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [39]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [40]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [41]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [42]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [43]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [44]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [45]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [46]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [47]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [48]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [49]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [50]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [51]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [52]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [53]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [54]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [55]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [56]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [57]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [58]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [59]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [60]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [61]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [62]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [63]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [64]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [65]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [66]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [67]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [68]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [69]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [70]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [71]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [72]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [73]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [74]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [75]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [76]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [77]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [78]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [79]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [80]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [81]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [82]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [83]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [84]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [85]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [86]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [87]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [88]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [89]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [90]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [91]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [92]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [93]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [94]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [95]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [96]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [97]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [98]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [99]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [100]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [101]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [102]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [103]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [104]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [105]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [106]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [107]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [108]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [109]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [110]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [111]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [112]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [113]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [114]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [115]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [116]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [117]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [118]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [119]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [120]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [121]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [122]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [123]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [124]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [125]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [126]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_data [127]:
+ezsat
+    success!
+ Grouping SAT models for \o_pt:
+  Trying to prove $equiv for \o_pt [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_pt [1]:
+ezsat
+    success!
+ Grouping SAT models for \o_col:
+  Trying to prove $equiv for \o_col [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_col [11]:
+ezsat
+    success!
+ Grouping SAT models for \o_beat:
+  Trying to prove $equiv for \o_beat [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_beat [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_beat [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_beat [3]:
+ezsat
+    success!
+ Grouping SAT models for \o_row:
+  Trying to prove $equiv for \o_row [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_row [9]:
+ezsat
+    success!
+ Grouping SAT models for \o_tau:
+  Trying to prove $equiv for \o_tau [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_tau [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \o_gend:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \err:
+ezsat
+ezsat
+    success!
+ Grouping SAT models for \wp:
+  Trying to prove $equiv for \wp [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \wp [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \wp [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \wp [3]:
+ezsat
+    success!
+ Grouping SAT models for \rp:
+  Trying to prove $equiv for \rp [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \rp [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \rp [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \rp [3]:
+ezsat
+    success!
+ Grouping SAT models for \cnt:
+  Trying to prove $equiv for \cnt [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \cnt [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \cnt [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \cnt [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \cnt [4]:
+ezsat
+    success!
+ Grouping SAT models for \bi:
+  Trying to prove $equiv for \bi [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \bi [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \bi [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \bi [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \bi [4]:
+ezsat
+    success!
+ Grouping SAT models for \h:
+  Trying to prove $equiv for \h [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \h [37]:
+ezsat
+    success!
+ Grouping SAT models for \h_ro:
+  Trying to prove $equiv for \h_ro [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ro [17]:
+ezsat
+    success!
+ Grouping SAT models for \h_reg:
+  Trying to prove $equiv for \h_reg [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_reg [1]:
+ezsat
+    success!
+ Grouping SAT models for \h_len:
+  Trying to prove $equiv for \h_len [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_len [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_len [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_len [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_len [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_ue:
+ezsat
+    success!
+ Grouping SAT models for \h_tau:
+  Trying to prove $equiv for \h_tau [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \h_tau [11]:
+ezsat
+    success!
+ Grouping SAT models for \off:
+  Trying to prove $equiv for \off [0]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \off [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \lastb:
+ezsat
+    success!
+  Trying to prove $equiv for \rfire:
+ezsat
+    success!
+ Grouping SAT models for \q[0]:
+  Trying to prove $equiv for \q[0] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[0] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[1]:
+  Trying to prove $equiv for \q[1] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[1] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[2]:
+  Trying to prove $equiv for \q[2] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[2] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[3]:
+  Trying to prove $equiv for \q[3] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[3] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[4]:
+  Trying to prove $equiv for \q[4] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[4] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[5]:
+  Trying to prove $equiv for \q[5] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[5] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[6]:
+  Trying to prove $equiv for \q[6] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[6] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[7]:
+  Trying to prove $equiv for \q[7] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[7] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[8]:
+  Trying to prove $equiv for \q[8] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[8] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[9]:
+  Trying to prove $equiv for \q[9] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[9] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[10]:
+  Trying to prove $equiv for \q[10] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[10] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[11]:
+  Trying to prove $equiv for \q[11] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[11] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[12]:
+  Trying to prove $equiv for \q[12] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[12] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[13]:
+  Trying to prove $equiv for \q[13] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[13] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[14]:
+  Trying to prove $equiv for \q[14] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[14] [37]:
+ezsat
+    success!
+ Grouping SAT models for \q[15]:
+  Trying to prove $equiv for \q[15] [0]:
+ezsat
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [1]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [2]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [3]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [4]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [5]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [6]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [7]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [8]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [9]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [10]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [11]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [12]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [13]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [14]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [15]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [16]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [17]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [18]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [19]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [20]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [21]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [22]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [23]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [24]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [25]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [26]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [27]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [28]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [29]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [30]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [31]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [32]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [33]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [34]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [35]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [36]:
+ezsat
+    success!
+  Trying to prove $equiv for \q[15] [37]:
+ezsat
+    success!
+Proved 898 previously unproven $equiv cells.
+
+16. Executing EQUIV_INDUCT pass.
+No selected unproven $equiv cells found in equiv.
+Proved 0 previously unproven $equiv cells.
+
+17. Executing EQUIV_STATUS pass.
+Found 898 $equiv cells in equiv:
+  Of those cells 898 are proven and 0 are unproven.
+  Equivalence successfully proven!
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 4fbae825a2, time: 2.67s, user: 2.68s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 86% 1x equiv_simple (2 sec), 4% 8x opt_clean (0 sec), ...

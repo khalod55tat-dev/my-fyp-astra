@@ -1,0 +1,378 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv test/banks.sv; prep -top miter -flatten; sat -verify -prove mismatch 0' --
+
+1. Executing Verilog-2005 frontend: test/banks.sv
+Parsing SystemVerilog input from `test/banks.sv' to AST representation.
+Generating RTLIL representation for module `\steering'.
+Warning: Replacing memory \genblk2.wd with list of registers. See test/banks.sv:25
+Warning: Replacing memory \genblk2.wi with list of registers. See test/banks.sv:25
+Generating RTLIL representation for module `\miter'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     \steering
+Parameter \DIRECT = 1
+Parameter \FAST = 1
+
+2.1.2. Executing AST frontend in derive mode using pre-parsed AST for module `\steering'.
+Parameter \DIRECT = 1
+Parameter \FAST = 1
+Generating RTLIL representation for module `$paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering'.
+Parameter \DIRECT = 0
+
+2.1.3. Executing AST frontend in derive mode using pre-parsed AST for module `\steering'.
+Parameter \DIRECT = 0
+Generating RTLIL representation for module `$paramod\steering\DIRECT=s32'00000000000000000000000000000000'.
+Warning: Replacing memory \genblk2.wd with list of registers. See test/banks.sv:25
+Warning: Replacing memory \genblk2.wi with list of registers. See test/banks.sv:25
+
+2.1.4. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     $paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering
+Used module:     $paramod\steering\DIRECT=s32'00000000000000000000000000000000
+
+2.1.5. Analyzing design hierarchy..
+Top module:  \miter
+Used module:     $paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering
+Used module:     $paramod\steering\DIRECT=s32'00000000000000000000000000000000
+Removing unused module `\steering'.
+Removed 1 unused modules.
+Mapping positional arguments of cell miter.t ($paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering).
+Mapping positional arguments of cell miter.r ($paramod\steering\DIRECT=s32'00000000000000000000000000000000).
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 8 dead cases from process $test/banks.sv:24$proc$87 in module $paramod\steering\DIRECT=s32'00000000000000000000000000000000.
+Marked 8 switch rules as full_case in process $test/banks.sv:24$proc$87 in module $paramod\steering\DIRECT=s32'00000000000000000000000000000000.
+Removed a total of 8 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 30 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$112'.
+Creating decoders for process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$110'.
+Creating decoders for process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$108'.
+Creating decoders for process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$106'.
+Creating decoders for process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+     1/32: $4\genblk2.wd[0][63:0]
+     2/32: $4\genblk2.wd[3][63:0]
+     3/32: $4\genblk2.wd[2][63:0]
+     4/32: $4\genblk2.wd[1][63:0]
+     5/32: $4\genblk2.wi[0][10:0]
+     6/32: $4\genblk2.wi[3][10:0]
+     7/32: $4\genblk2.wi[2][10:0]
+     8/32: $4\genblk2.wi[1][10:0]
+     9/32: $3\genblk2.wd[0][63:0]
+    10/32: $3\genblk2.wd[3][63:0]
+    11/32: $3\genblk2.wd[2][63:0]
+    12/32: $3\genblk2.wd[1][63:0]
+    13/32: $3\genblk2.wi[0][10:0]
+    14/32: $3\genblk2.wi[3][10:0]
+    15/32: $3\genblk2.wi[2][10:0]
+    16/32: $3\genblk2.wi[1][10:0]
+    17/32: $2\genblk2.wd[0][63:0]
+    18/32: $2\genblk2.wd[3][63:0]
+    19/32: $2\genblk2.wd[2][63:0]
+    20/32: $2\genblk2.wd[1][63:0]
+    21/32: $2\genblk2.wi[0][10:0]
+    22/32: $2\genblk2.wi[3][10:0]
+    23/32: $2\genblk2.wi[2][10:0]
+    24/32: $2\genblk2.wi[1][10:0]
+    25/32: $1\genblk2.wd[0][63:0]
+    26/32: $1\genblk2.wd[3][63:0]
+    27/32: $1\genblk2.wd[2][63:0]
+    28/32: $1\genblk2.wd[1][63:0]
+    29/32: $1\genblk2.wi[0][10:0]
+    30/32: $1\genblk2.wi[3][10:0]
+    31/32: $1\genblk2.wi[2][10:0]
+    32/32: $1\genblk2.wi[1][10:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.yr[3]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$112'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.yr[2]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$110'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.yr[1]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$108'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.yr[0]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$106'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wi[0]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wi[1]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wi[2]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wi[3]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wd[0]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wd[1]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wd[2]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+No latch inferred for signal `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.\genblk2.wd[3]' from process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$112'.
+Removing empty process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$110'.
+Removing empty process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$108'.
+Removing empty process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:20$proc$106'.
+Found and cleaned up 8 empty switches in `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+Removing empty process `$paramod\steering\DIRECT=s32'00000000000000000000000000000000.$test/banks.sv:24$proc$87'.
+Cleaned up 8 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering.
+Optimizing module miter.
+Optimizing module $paramod\steering\DIRECT=s32'00000000000000000000000000000000.
+<suppressed ~33 debug messages>
+
+2.3. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering...
+Checking module miter...
+Checking module $paramod\steering\DIRECT=s32'00000000000000000000000000000000...
+Found and reported 0 problems.
+
+2.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$55439e99a07053ebbfcf48847389faec556e0ef3\steering.
+Deleting now unused module $paramod\steering\DIRECT=s32'00000000000000000000000000000000.
+<suppressed ~2 debug messages>
+
+2.5. Executing FUTURE pass.
+
+2.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.7. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+2.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 1 unused cells and 100 unused wires.
+<suppressed ~3 debug messages>
+
+2.9. Executing OPT pass (performing simple optimizations).
+
+2.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 192 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 78 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~342 debug messages>
+Removed a total of 114 cells.
+
+2.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~496 debug messages>
+
+2.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+    New ctrl vector for $pmux cell $flatten\r.$procmux$204: { $auto$opt_reduce.cc:137:opt_pmux$277 $flatten\r.$procmux$196_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$154: { $auto$opt_reduce.cc:137:opt_pmux$279 $flatten\r.$procmux$158_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$209: { $auto$opt_reduce.cc:137:opt_pmux$281 $flatten\r.$procmux$197_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$214: { $auto$opt_reduce.cc:137:opt_pmux$283 $flatten\r.$procmux$198_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$159: { $flatten\r.$procmux$155_CMP $auto$opt_reduce.cc:137:opt_pmux$285 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$119: { $flatten\r.$procmux$115_CMP $auto$opt_reduce.cc:137:opt_pmux$287 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$219: { $flatten\r.$procmux$195_CMP $auto$opt_reduce.cc:137:opt_pmux$289 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$164: { $auto$opt_reduce.cc:137:opt_pmux$291 $flatten\r.$procmux$156_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$124: { $auto$opt_reduce.cc:137:opt_pmux$293 $flatten\r.$procmux$116_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$224: { $auto$opt_reduce.cc:137:opt_pmux$295 $flatten\r.$procmux$196_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$169: { $auto$opt_reduce.cc:137:opt_pmux$297 $flatten\r.$procmux$157_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$229: { $auto$opt_reduce.cc:137:opt_pmux$299 $flatten\r.$procmux$197_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$129: { $auto$opt_reduce.cc:137:opt_pmux$301 $flatten\r.$procmux$117_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$234: { $auto$opt_reduce.cc:137:opt_pmux$303 $flatten\r.$procmux$238_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$174: { $auto$opt_reduce.cc:137:opt_pmux$305 $flatten\r.$procmux$158_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$239: { $flatten\r.$procmux$235_CMP $auto$opt_reduce.cc:137:opt_pmux$307 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$134: { $auto$opt_reduce.cc:137:opt_pmux$309 $flatten\r.$procmux$118_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$244: { $auto$opt_reduce.cc:137:opt_pmux$311 $flatten\r.$procmux$236_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$179: { $flatten\r.$procmux$155_CMP $auto$opt_reduce.cc:137:opt_pmux$313 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$249: { $auto$opt_reduce.cc:137:opt_pmux$315 $flatten\r.$procmux$237_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$184: { $auto$opt_reduce.cc:137:opt_pmux$317 $flatten\r.$procmux$156_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$139: { $flatten\r.$procmux$115_CMP $auto$opt_reduce.cc:137:opt_pmux$319 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$254: { $auto$opt_reduce.cc:137:opt_pmux$321 $flatten\r.$procmux$238_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$189: { $auto$opt_reduce.cc:137:opt_pmux$323 $flatten\r.$procmux$157_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$259: { $flatten\r.$procmux$235_CMP $auto$opt_reduce.cc:137:opt_pmux$325 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$144: { $auto$opt_reduce.cc:137:opt_pmux$327 $flatten\r.$procmux$116_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$194: { $auto$opt_reduce.cc:137:opt_pmux$329 $flatten\r.$procmux$198_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$264: { $auto$opt_reduce.cc:137:opt_pmux$331 $flatten\r.$procmux$236_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$269: { $auto$opt_reduce.cc:137:opt_pmux$333 $flatten\r.$procmux$237_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$199: { $flatten\r.$procmux$195_CMP $auto$opt_reduce.cc:137:opt_pmux$335 }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$114: { $auto$opt_reduce.cc:137:opt_pmux$337 $flatten\r.$procmux$118_CMP }
+    New ctrl vector for $pmux cell $flatten\r.$procmux$149: { $auto$opt_reduce.cc:137:opt_pmux$339 $flatten\r.$procmux$117_CMP }
+  Optimizing cells in module \miter.
+Performed a total of 32 changes.
+
+2.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 110 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Computing hashes of 94 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+<suppressed ~48 debug messages>
+Removed a total of 16 cells.
+
+2.9.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+Removed 0 unused cells and 129 unused wires.
+<suppressed ~1 debug messages>
+
+2.9.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.9.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.9.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \miter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~40 debug messages>
+
+2.9.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \miter.
+Performed a total of 0 changes.
+
+2.9.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 94 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+2.9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+2.9.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.9.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 17) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$113 ($add).
+Removed top 11 bits (of 17) from port B of cell miter.$flatten\r.$test/banks.sv:20$add$113 ($add).
+Removed top 1 bits (of 17) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$111 ($add).
+Removed top 11 bits (of 17) from port B of cell miter.$flatten\r.$test/banks.sv:20$add$111 ($add).
+Removed top 4 bits (of 17) from port Y of cell miter.$flatten\r.$test/banks.sv:20$add$111 ($add).
+Removed top 3 bits (of 16) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$111 ($add).
+Removed top 1 bits (of 17) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$109 ($add).
+Removed top 12 bits (of 17) from port B of cell miter.$flatten\r.$test/banks.sv:20$add$109 ($add).
+Removed top 4 bits (of 17) from port Y of cell miter.$flatten\r.$test/banks.sv:20$add$109 ($add).
+Removed top 3 bits (of 16) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$109 ($add).
+Removed top 1 bits (of 17) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$107 ($add).
+Removed top 16 bits (of 17) from port B of cell miter.$flatten\r.$test/banks.sv:20$add$107 ($add).
+Removed top 4 bits (of 17) from port Y of cell miter.$flatten\r.$test/banks.sv:20$add$107 ($add).
+Removed top 3 bits (of 16) from port A of cell miter.$flatten\r.$test/banks.sv:20$add$107 ($add).
+Removed top 3 bits (of 17) from port B of cell miter.$flatten\r.$test/banks.sv:7$ge$79 ($ge).
+Removed top 4 bits (of 16) from port B of cell miter.$flatten\r.$test/banks.sv:7$lt$78 ($lt).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\r.$procmux$237_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\r.$procmux$197_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\r.$procmux$157_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell miter.$flatten\r.$procmux$117_CMP0 ($eq).
+
+2.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+2.12. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.13. Executing OPT pass (performing simple optimizations).
+
+2.13.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+2.13.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\miter'.
+Computing hashes of 94 cells of `\miter'.
+Finding duplicate cells in `\miter'.
+Removed a total of 0 cells.
+
+2.13.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \miter..
+
+2.13.4. Finished fast OPT passes.
+
+2.14. Executing SORT pass.
+
+2.15. Printing statistics.
+
+=== miter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      117 wires
+     3031 wire bits
+       42 public wires
+     2080 public wire bits
+        5 ports
+      163 port bits
+       94 cells
+        4   $add
+       12   $eq
+        1   $ge
+        6   $logic_and
+        7   $logic_not
+        6   $logic_or
+        1   $lt
+        3   $ne
+       32   $pmux
+        1   $reduce_bool
+       19   $reduce_or
+        2   $scopeinfo
+
+2.16. Executing CHECK pass (checking for obvious problems).
+Checking module miter...
+Found and reported 0 problems.
+
+3. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 94 cells to SAT database.
+Import proof-constraint: \mismatch = 1'0
+Final proof equation: \mismatch = 1'0
+
+Solving problem with 11012 variables and 30239 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+Warnings: 2 unique messages, 4 total
+End of script. Logfile hash: 6701bd1f76, time: 0.21s, user: 0.21s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 51% 1x sat (0 sec), 10% 3x check (0 sec), ...

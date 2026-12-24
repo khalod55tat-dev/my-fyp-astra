@@ -1,0 +1,1 @@
+PASS 103680 descriptors valid=14922 shape/fields=51610 range=37148

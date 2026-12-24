@@ -1,0 +1,424 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv lane.sv; prep -top plane; check -assert; sat -set s1_pt 0 -prove ok 1 -show-ports; sat -set s1_pt 1 -prove ok 1 -show-ports; sat -set s1_pt 2 -prove ok 1 -show-ports; sat -set s1_pt 3 -prove ok 1 -show-ports' --
+
+1. Executing Verilog-2005 frontend: lane.sv
+Parsing SystemVerilog input from `lane.sv' to AST representation.
+Generating RTLIL representation for module `\plane'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \plane
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \plane
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $lane.sv:36$proc$17 in module plane.
+Marked 2 switch rules as full_case in process $lane.sv:14$proc$7 in module plane.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 11 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\plane.$lane.sv:36$proc$17'.
+     1/1: $1\coeff[31:0]
+Creating decoders for process `\plane.$lane.sv:14$proc$7'.
+     1/5: $1\v[9:0]
+     2/5: $1\snew[0:0]
+     3/5: $1\shl2[0:0]
+     4/5: $1\neg[0:0]
+     5/5: $1\sel[1:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\plane.\coeff' from process `\plane.$lane.sv:36$proc$17'.
+No latch inferred for signal `\plane.\c' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\o' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\anew' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\snew' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\code' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\sel' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\neg' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\shl2' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\v' from process `\plane.$lane.sv:14$proc$7'.
+No latch inferred for signal `\plane.\cs' from process `\plane.$lane.sv:14$proc$7'.
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\plane.$lane.sv:36$proc$17'.
+Removing empty process `plane.$lane.sv:36$proc$17'.
+Found and cleaned up 2 empty switches in `\plane.$lane.sv:14$proc$7'.
+Removing empty process `plane.$lane.sv:14$proc$7'.
+Cleaned up 3 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+<suppressed ~12 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module plane...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plane..
+Removed 1 unused cells and 33 unused wires.
+<suppressed ~2 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\plane'.
+Computing hashes of 54 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+Computing hashes of 43 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+Computing hashes of 42 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+<suppressed ~36 debug messages>
+Removed a total of 12 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \plane..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \plane.
+    New ctrl vector for $pmux cell $procmux$58: { $auto$opt_reduce.cc:137:opt_pmux$67 $procmux$60_CMP }
+    New ctrl vector for $pmux cell $procmux$54: $auto$opt_reduce.cc:137:opt_pmux$69
+  Optimizing cells in module \plane.
+Performed a total of 2 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\plane'.
+Computing hashes of 44 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+Computing hashes of 42 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plane..
+Removed 0 unused cells and 14 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+<suppressed ~2 debug messages>
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \plane..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $lane.sv:46$ternary$35.
+    dead port 2/2 on $mux $lane.sv:46$ternary$35.
+Removed 2 multiplexer ports.
+<suppressed ~29 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \plane.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\plane'.
+Computing hashes of 39 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plane..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~2 debug messages>
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+
+2.7.14. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.15. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \plane..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~29 debug messages>
+
+2.7.16. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \plane.
+Performed a total of 0 changes.
+
+2.7.17. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\plane'.
+Computing hashes of 39 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+Removed a total of 0 cells.
+
+2.7.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plane..
+
+2.7.19. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+
+2.7.20. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Converting cell plane.$lane.sv:10$add$1 ($add) from unsigned to signed.
+Removed top 2 bits (of 10) from port A of cell plane.$lane.sv:10$add$1 ($add).
+Removed top 1 bits (of 10) from port B of cell plane.$lane.sv:10$add$1 ($add).
+Removed top 1 bits (of 12) from mux cell plane.$lane.sv:24$ternary$11 ($mux).
+Removed top 9 bits (of 24) from mux cell plane.$lane.sv:29$ternary$14 ($mux).
+Removed top 23 bits (of 24) from port B of cell plane.$lane.sv:29$add$16 ($add).
+Removed top 29 bits (of 32) from port B of cell plane.$lane.sv:38$mul$21 ($mul).
+Converting cell plane.$lane.sv:39$mul$22 ($mul) from unsigned to signed.
+Removed top 28 bits (of 32) from port A of cell plane.$lane.sv:39$mul$22 ($mul).
+Removed top 30 bits (of 32) from port B of cell plane.$lane.sv:39$mul$22 ($mul).
+Removed top 26 bits (of 32) from port Y of cell plane.$lane.sv:39$mul$22 ($mul).
+Converting cell plane.$lane.sv:43$mul$24 ($mul) from unsigned to signed.
+Removed top 24 bits (of 32) from port B of cell plane.$lane.sv:43$mul$24 ($mul).
+Removed top 8 bits (of 32) from port Y of cell plane.$lane.sv:42$add$25 ($add).
+Removed top 8 bits (of 32) from port A of cell plane.$lane.sv:42$add$25 ($add).
+Removed top 8 bits (of 32) from port B of cell plane.$lane.sv:42$add$25 ($add).
+Removed top 30 bits (of 32) from port B of cell plane.$lane.sv:44$lt$26 ($lt).
+Removed top 1 bits (of 2) from port B of cell plane.$procmux$46_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell plane.$procmux$60_CMP0 ($eq).
+Removed top 8 bits (of 32) from mux cell plane.$lane.sv:42$ternary$23 ($mux).
+Removed top 8 bits (of 32) from port Y of cell plane.$lane.sv:43$mul$24 ($mul).
+Removed top 8 bits (of 32) from wire plane.$lane.sv:42$ternary$23_Y.
+Removed top 8 bits (of 32) from wire plane.$lane.sv:43$mul$24_Y.
+Removed top 8 bits (of 32) from wire plane.ref_sum.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plane..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module plane.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\plane'.
+Computing hashes of 39 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+Computing hashes of 38 cells of `\plane'.
+Finding duplicate cells in `\plane'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \plane..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== plane ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+      486 wire bits
+       27 public wires
+      229 public wire bits
+        8 ports
+       42 port bits
+       38 cells
+        4   $add
+        8   $eq
+        1   $logic_and
+        2   $logic_not
+        1   $logic_or
+        1   $lt
+        3   $mul
+       10   $mux
+        4   $pmux
+        2   $reduce_bool
+        1   $reduce_or
+        1   $xor
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module plane...
+Found and reported 0 problems.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module plane...
+Found and reported 0 problems.
+
+4. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \s1_pt = 2'00
+Final constraint equation: \s1_pt = 2'00
+Imported 38 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+Import show expression: \aold
+Import show expression: \promo_en
+Import show expression: \s1_d
+Import show expression: \s1_pt
+Import show expression: \sign_saved
+Import show expression: \wfresh
+Import show expression: \xr
+Import show expression: \ok
+
+Solving problem with 6261 variables and 17929 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+5. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \s1_pt = 2'01
+Final constraint equation: \s1_pt = 2'01
+Imported 38 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+Import show expression: \aold
+Import show expression: \promo_en
+Import show expression: \s1_d
+Import show expression: \s1_pt
+Import show expression: \sign_saved
+Import show expression: \wfresh
+Import show expression: \xr
+Import show expression: \ok
+
+Solving problem with 6261 variables and 17929 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \s1_pt = 2'10
+Final constraint equation: \s1_pt = 2'10
+Imported 38 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+Import show expression: \aold
+Import show expression: \promo_en
+Import show expression: \s1_d
+Import show expression: \s1_pt
+Import show expression: \sign_saved
+Import show expression: \wfresh
+Import show expression: \xr
+Import show expression: \ok
+
+Solving problem with 6261 variables and 17929 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+7. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Import set-constraint: \s1_pt = 2'11
+Final constraint equation: \s1_pt = 2'11
+Imported 38 cells to SAT database.
+Import proof-constraint: \ok = 1'1
+Final proof equation: \ok = 1'1
+Import show expression: \aold
+Import show expression: \promo_en
+Import show expression: \s1_d
+Import show expression: \s1_pt
+Import show expression: \sign_saved
+Import show expression: \wfresh
+Import show expression: \xr
+Import show expression: \ok
+
+Solving problem with 6261 variables and 17929 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: b0dbd31b12, time: 1.29s, user: 1.30s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 92% 4x sat (1 sec), 1% 1x proc_dlatch (0 sec), ...

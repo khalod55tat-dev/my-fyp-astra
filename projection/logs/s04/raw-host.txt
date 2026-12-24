@@ -1,0 +1,7 @@
+PASS early ACK order=0 rows=2048
+PASS early ACK order=1 rows=2048
+PASS early ACK order=2 rows=2048
+PASS reset_partial=2 reset_responses=2 START_read ACK_read busy_lock last_word=0x1fffc
+PASS decode aligned=32768 writable=1036 read_only=29 unaligned_pairs=51
+PASS strobes=16576 simultaneous=5524 AW_first=5525 W_first=5527
+PASS stream pairs=4096 concurrent_BR_cycles=15182 B_stalls=16716 R_stalls=20778

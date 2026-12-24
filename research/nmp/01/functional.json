@@ -1,0 +1,27 @@
+{
+  "N30": {
+    "tiers": [
+      293,
+      694,
+      37
+    ],
+    "entries": 240,
+    "bursts": 3136,
+    "bytes": 802816,
+    "outputs": 2048,
+    "relative_L2": 0.11424038648103015,
+    "sha256_y36": "41fc9b511557e9d03b57c2e736308ebfc33a71caa2bd13ddd45f5ef9020287e1"
+  },
+  "D4": {
+    "tiers": [
+      0,
+      1024
+    ],
+    "entries": 16,
+    "bursts": 4160,
+    "bytes": 1064960,
+    "outputs": 2048,
+    "relative_L2": 0.09193757403064826,
+    "sha256_y36": "c0c88d3b72447f82657713584be24330289ba655e70ce46f4c9452d5cf3f20a7"
+  }
+}

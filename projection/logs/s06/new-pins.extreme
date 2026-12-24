@@ -1,0 +1,37 @@
+PASS full_m1 seed=7 scenario=0 exec=140118 bursts=16512 R=264192 checked_rows=1024
+METRIC full_m1 7 140118 26819 0 4227072 1024 140117 1084 264192 264192 0 16512 287230 0 8998 0 0 1
+PASS full_m1 seed=23 scenario=0 exec=79601 bursts=16512 R=264192 checked_rows=1024
+METRIC full_m1 23 79601 4747 0 4227072 1024 79600 1084 264192 264192 0 16512 46789 0 7371 0 0 1
+PASS full_m1 seed=20261223 scenario=0 exec=79579 bursts=16512 R=264192 checked_rows=1024
+METRIC full_m1 20261223 79579 4709 0 4227072 1024 79578 1084 264192 264192 0 16512 47089 0 6983 0 0 1
+PASS six_n40 seed=7 scenario=0 exec=32093 bursts=3120 R=49920 checked_rows=6144
+METRIC six_n40 7 32093 5140 0 798720 6144 32092 124 49920 49920 0 3120 55601 0 22799 0 0 1
+PASS six_n40 seed=23 scenario=0 exec=19005 bursts=3120 R=49920 checked_rows=6144
+METRIC six_n40 23 19005 911 0 798720 6144 19004 124 49920 49920 0 3120 10010 0 16038 0 0 1
+PASS six_n40 seed=20261223 scenario=0 exec=18915 bursts=3120 R=49920 checked_rows=6144
+METRIC six_n40 20261223 18915 863 0 798720 6144 18914 124 49920 49920 0 3120 10182 0 15506 0 0 1
+PASS six_sparse seed=7 scenario=0 exec=29504 bursts=2352 R=37632 checked_rows=6144
+METRIC six_sparse 7 29504 3989 0 602112 6144 29503 124 37632 37632 0 2352 41996 0 38336 0 0 1
+PASS six_sparse seed=23 scenario=0 exec=17685 bursts=2352 R=37632 checked_rows=6144
+METRIC six_sparse 23 17685 655 0 602112 6144 17684 124 37632 37632 0 2352 7998 0 25058 0 0 1
+PASS six_sparse seed=20261223 scenario=0 exec=17641 bursts=2352 R=37632 checked_rows=6144
+METRIC six_sparse 20261223 17641 664 0 602112 6144 17640 124 37632 37632 0 2352 7956 0 24924 0 0 1
+PASS six_clip seed=7 scenario=0 exec=4019 bursts=192 R=3072 checked_rows=6144
+METRIC six_clip 7 4019 301 0 49152 6144 4018 124 3072 3072 0 192 4551 0 8401 0 0 1
+PASS six_clip seed=23 scenario=0 exec=3321 bursts=192 R=3072 checked_rows=6144
+METRIC six_clip 23 3321 48 0 49152 6144 3320 124 3072 3072 0 192 1935 0 8225 0 0 1
+PASS six_clip seed=20261223 scenario=0 exec=3262 bursts=192 R=3072 checked_rows=6144
+METRIC six_clip 20261223 3262 59 0 49152 6144 3261 124 3072 3072 0 192 1930 0 7994 0 0 1
+PASS six_empty seed=7 scenario=0 exec=1718 bursts=0 R=0 checked_rows=6144
+METRIC six_empty 7 1718 0 0 0 6144 1717 1706 0 0 0 0 0 0 6820 0 0 1
+PASS six_empty seed=23 scenario=0 exec=1718 bursts=0 R=0 checked_rows=6144
+METRIC six_empty 23 1718 0 0 0 6144 1717 1706 0 0 0 0 0 0 6820 0 0 1
+PASS six_empty seed=20261223 scenario=0 exec=1718 bursts=0 R=0 checked_rows=6144
+METRIC six_empty 20261223 1718 0 0 0 6144 1717 1706 0 0 0 0 0 0 6820 0 0 1
+PASS six_n40 seed=3 scenario=0 exec=19167 bursts=3120 R=49920 checked_rows=6144
+PASS six_empty seed=4 scenario=0 exec=1718 bursts=0 R=0 checked_rows=6144
+PASS full_m1 seed=5 scenario=0 exec=79732 bursts=16512 R=264192 checked_rows=1024
+PASS six_sparse seed=6 scenario=0 exec=17767 bursts=2352 R=37632 checked_rows=6144
+PASS six_clip seed=7 scenario=0 exec=4065 bursts=192 R=3072 checked_rows=6144
+PASS six_empty seed=8 scenario=0 exec=1718 bursts=0 R=0 checked_rows=6144
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections

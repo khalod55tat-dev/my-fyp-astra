@@ -1,0 +1,122 @@
+{
+  "L0_qkv_N30": {
+    "input": 1024,
+    "rows": 2048,
+    "entries": 240,
+    "groups": 16,
+    "bursts": 3136,
+    "per_tile_slice": [
+      [
+        394,
+        402,
+        378,
+        394
+      ],
+      [
+        394,
+        402,
+        378,
+        394
+      ]
+    ],
+    "relL2": 0.11424038648103015,
+    "hash_y": "fb102dbd4731d60f575edea7ba814b4cb235c46d4aa1e1fb3019fc393cd3a47b",
+    "hash_trace": "74a6c1baab0fac3e81d6d2ac1806a40d18ce8a9c1f6db287e60116de1ebbce4e"
+  },
+  "L0_qkv_D4": {
+    "input": 1024,
+    "rows": 2048,
+    "entries": 16,
+    "groups": 16,
+    "bursts": 4160,
+    "per_tile_slice": [
+      [
+        520,
+        520,
+        520,
+        520
+      ],
+      [
+        520,
+        520,
+        520,
+        520
+      ]
+    ],
+    "relL2": 0.09193757403064826,
+    "hash_y": "5ace8d9c7bd24af661e7e93c96390616518e96782dd68abd9b5a8ca3acda32f1",
+    "hash_trace": "2a21c24abd8d79c97114c46f5bb37837d7a1af28afd2fde6a1137ba91afd9b1d"
+  },
+  "L13_o_N35": {
+    "input": 2048,
+    "rows": 1024,
+    "entries": 449,
+    "groups": 16,
+    "bursts": 3648,
+    "per_tile_slice": [
+      [
+        862,
+        886,
+        896,
+        1004
+      ]
+    ],
+    "relL2": 0.11846831252275823,
+    "hash_y": "cb415921d4ef0d69c9c21b4336470dc459d8da98017a24347144650197e6c3dc",
+    "hash_trace": "1f240c756cee866ff76a7dbf9f1192fc5836a0c44f0298f9b7ccb0908df9136d"
+  },
+  "L13_o_D4": {
+    "input": 2048,
+    "rows": 1024,
+    "entries": 32,
+    "groups": 16,
+    "bursts": 4160,
+    "per_tile_slice": [
+      [
+        1040,
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "relL2": 0.17007672444572453,
+    "hash_y": "23ce67cb98407593a0cfdf96eeccdae0d7415da6a60ea6566385b0e92188ed85",
+    "hash_trace": "258fd7e60bcc435bda5a4ae91016373f1aea51eec9111a8529dc49e42990b80d"
+  },
+  "L27_down_S25": {
+    "input": 3072,
+    "rows": 1024,
+    "entries": 98,
+    "groups": 24,
+    "bursts": 3936,
+    "per_tile_slice": [
+      [
+        1040,
+        1040,
+        938,
+        918
+      ]
+    ],
+    "relL2": 0.0,
+    "hash_y": "b15caa773d7a746006050d4b1a6bc5a4116c3461ea842f67d14d386f3870e83e",
+    "hash_trace": "0928dd48ee9c8b7f6adeeebe5b86a593a752d11ee4af1d47b26d30119c786525"
+  },
+  "L27_down_D4": {
+    "input": 3072,
+    "rows": 1024,
+    "entries": 48,
+    "groups": 24,
+    "bursts": 6240,
+    "per_tile_slice": [
+      [
+        1560,
+        1560,
+        1560,
+        1560
+      ]
+    ],
+    "relL2": 0.0,
+    "hash_y": "b15caa773d7a746006050d4b1a6bc5a4116c3461ea842f67d14d386f3870e83e",
+    "hash_trace": "61d75b84d44b286650edbff349cc4f2ac296b737f7ead18366454024fc6a8b14"
+  }
+}

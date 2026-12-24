@@ -1,0 +1,135 @@
+PASS boundary seed=7 mode=1 exec=1640 final=1640 code=5
+PASS few_cap seed=7 scenario=0 exec=2855 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=7 mode=2 exec=1640 final=1640 code=3
+PASS few_cap seed=7 scenario=0 exec=2855 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=7 mode=3 exec=1640 final=1640 code=4
+PASS few_cap seed=7 scenario=0 exec=2855 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=7 mode=4 exec=0 final=0 code=4
+PASS few_cap seed=7 scenario=0 exec=2855 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=7 mode=5 exec=2825 final=1640 code=4
+PASS few_cap seed=7 scenario=0 exec=2855 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=13 mode=1 exec=1375 final=1375 code=5
+PASS few_cap seed=13 scenario=0 exec=2058 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=13 mode=2 exec=1375 final=1375 code=3
+PASS few_cap seed=13 scenario=0 exec=2058 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=13 mode=3 exec=1375 final=1375 code=4
+PASS few_cap seed=13 scenario=0 exec=2058 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=13 mode=4 exec=0 final=0 code=4
+PASS few_cap seed=13 scenario=0 exec=2058 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=13 mode=5 exec=2052 final=1375 code=4
+PASS few_cap seed=13 scenario=0 exec=2058 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=43 mode=1 exec=1405 final=1405 code=5
+PASS few_cap seed=43 scenario=0 exec=2051 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=43 mode=2 exec=1405 final=1405 code=3
+PASS few_cap seed=43 scenario=0 exec=2051 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=43 mode=3 exec=1405 final=1405 code=4
+PASS few_cap seed=43 scenario=0 exec=2051 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=43 mode=4 exec=0 final=0 code=4
+PASS few_cap seed=43 scenario=0 exec=2051 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=43 mode=5 exec=2075 final=1405 code=4
+PASS few_cap seed=43 scenario=0 exec=2051 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=101 mode=1 exec=1371 final=1371 code=5
+PASS few_cap seed=101 scenario=0 exec=2088 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=101 mode=2 exec=1371 final=1371 code=3
+PASS few_cap seed=101 scenario=0 exec=2088 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=101 mode=3 exec=1371 final=1371 code=4
+PASS few_cap seed=101 scenario=0 exec=2088 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=101 mode=4 exec=0 final=0 code=4
+PASS few_cap seed=101 scenario=0 exec=2088 bursts=128 R=2048 checked_rows=2048
+PASS boundary seed=101 mode=5 exec=2046 final=1371 code=4
+PASS few_cap seed=101 scenario=0 exec=2088 bursts=128 R=2048 checked_rows=2048
+RED 1671220 15773 9069
+PROBE 80629 10234 38170 20258 15782 2 1952905 1516703
+PROBE 80629 10234 37708 20225 15782 2 1920633 1499655
+PROBE 80629 10231 37144 19679 15782 2 1909548 1495667
+PROBE 80629 10228 36949 19541 15782 2 1893339 1499309
+PASS down_S25 seed=3 scenario=0 exec=21285 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25_cap seed=4 scenario=0 exec=6870 bursts=1080 R=17280 checked_rows=1024
+PASS empty seed=5 scenario=0 exec=17051 bursts=3120 R=49920 checked_rows=2048
+PASS empty_cap seed=6 scenario=0 exec=1160 bursts=0 R=0 checked_rows=2048
+PASS few seed=7 scenario=0 exec=29606 bursts=3136 R=50176 checked_rows=2048
+PASS few_cap seed=8 scenario=0 exec=2079 bursts=128 R=2048 checked_rows=2048
+PASS gu_syn_D4 seed=9 scenario=0 exec=59911 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_N30 seed=10 scenario=0 exec=45893 bursts=9408 R=150528 checked_rows=6144
+PASS max_plan seed=11 scenario=0 exec=80697 bursts=16640 R=266240 checked_rows=2048
+PASS o_D4 seed=12 scenario=0 exec=21158 bursts=4160 R=66560 checked_rows=1024
+PASS o_N30 seed=13 scenario=0 exec=16893 bursts=3136 R=50176 checked_rows=1024
+PASS o_N40 seed=14 scenario=0 exec=21599 bursts=4160 R=66560 checked_rows=1024
+PASS qkv_D4 seed=15 scenario=0 exec=20750 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N30 seed=16 scenario=0 exec=16243 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N40 seed=17 scenario=0 exec=20794 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_full_syn_D4 seed=18 scenario=0 exec=40476 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_N30 seed=19 scenario=0 exec=31215 bursts=6272 R=100352 checked_rows=4096
+PASS random seed=20 scenario=0 exec=16209 bursts=3136 R=50176 checked_rows=2048
+PASS random_cap seed=21 scenario=0 exec=11756 bursts=2192 R=35072 checked_rows=2048
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections
+RED 1316200 11520 2890
+PROBE 481645 364832 28416 11008 11520 34050 1545496 931520
+PROBE 481645 364640 29696 11008 11520 34154 1629383 1046972
+PROBE 481645 365728 27392 11008 11520 34272 1485348 901234
+PROBE 481645 360544 28160 11008 11520 33888 1524818 913818
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections
+PASS qkv_N30 seed=1 scenario=0 exec=16211 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=3 exec=16156 bursts=3136 R=50176 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2031 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=4 exec=401 bursts=10 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=7 exec=416 bursts=18 R=16 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=8 exec=401 bursts=10 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=5 exec=4500 bursts=64 R=0 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=9 exec=4500 bursts=4 R=0 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=10 exec=4500 bursts=64 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS coordinated mid-job reset
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+RED 492136 5120 867
+PROBE 64184 26176 10240 5120 5120 3299 621546 434986
+PROBE 64184 26592 10240 5120 5120 3374 620662 433054
+PROBE 64184 26656 10240 5120 5120 3364 617416 429876
+PROBE 64184 27072 10240 5120 5120 3410 612905 430326
+PASS quarantine race 1
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+RED 52486 512 81
+PROBE 2169 320 1280 512 512 2 73709 44234
+PROBE 2169 256 1024 512 512 2 59270 44322
+PROBE 2169 256 1024 512 512 2 58738 43946
+PROBE 2169 192 768 512 512 2 43801 43930
+PASS quarantine race 2
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+RED 98894 1024 171
+PROBE 4247 576 2304 1024 1024 2 133121 89050
+PROBE 4247 512 2048 1024 1024 2 118526 88672
+PROBE 4247 512 2048 1024 1024 2 117518 87950
+PROBE 4247 448 1792 1024 1024 2 101949 88012
+PASS quarantine race 3
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+RED 98894 1024 171
+PROBE 4247 576 2304 1024 1024 2 133121 89050
+PROBE 4247 512 2048 1024 1024 2 118526 88672
+PROBE 4247 512 2048 1024 1024 2 117518 87950
+PROBE 4247 448 1792 1024 1024 2 101949 88012
+PASS quarantine race 4
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+RED 98894 1024 171
+PROBE 4247 576 2304 1024 1024 2 133121 89050
+PROBE 4247 512 2048 1024 1024 2 118526 88672
+PROBE 4247 512 2048 1024 1024 2 117518 87950
+PROBE 4247 448 1792 1024 1024 2 101949 88012
+PASS quarantine race 5
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+RED 98894 1024 171
+PROBE 4247 576 2304 1024 1024 2 133121 89050
+PROBE 4247 512 2048 1024 1024 2 118526 88672
+PROBE 4247 512 2048 1024 1024 2 117518 87950
+PROBE 4247 448 1792 1024 1024 2 101949 88012
+PASS quarantine race 6
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+RED 52486 512 81
+PROBE 2169 320 1280 512 512 2 73709 44234
+PROBE 2169 256 1024 512 512 2 59270 44322
+PROBE 2169 256 1024 512 512 2 58738 43946
+PROBE 2169 192 768 512 512 2 43801 43930

@@ -1,0 +1,22 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.954 MB sources in 19 modules, into 3.671 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 1.382 s (elab=0.082, cvt=1.150, bld=0.000); cpu 1.231 s on 1 threads; allocated 49.473 MB
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 1.060 MB sources in 20 modules, into 3.732 MB in 10 C++ files needing 0.000 MB
+- Verilator: Walltime 1.220 s (elab=0.092, cvt=0.976, bld=0.000); cpu 1.086 s on 1 threads; allocated 49.934 MB
+PASS shared synthesis lists and lint without test defines
+Inspect all five address maps, IRQ, clock and recovery before saving manually.
+PASS offline Tcl call order, four HP endpoints and segment order
+PASS six additional bad mappings rejected before BD mutation
+SAT proof finished - model found: FAIL!
+SAT proof finished - no model found: SUCCESS!
+PASS detected prior counterexample and verified 12-step repaired write control
+Induction step proven: SUCCESS!
+SAT solving finished - model found:
+patching file base.sv (read from new.sv)
+Found and reported 0 problems.
+Found and reported 0 problems.
+patching file s05.sv (read from candidate.sv)
+Found and reported 0 problems.
+Found and reported 0 problems.
+PASS static

@@ -1,0 +1,32 @@
+layer 0 3.25
+layer 1 6.42
+layer 2 9.76
+layer 3 13.22
+layer 4 17.29
+layer 5 21.19
+layer 6 24.54
+layer 7 28.54
+layer 8 31.88
+layer 9 35.33
+layer 10 38.9
+layer 11 42.91
+layer 12 46.97
+layer 13 50.95
+layer 14 55.48
+layer 15 60.17
+layer 16 63.62
+layer 17 67.86
+layer 18 71.98
+layer 19 75.3
+layer 20 78.98
+layer 21 82.46
+layer 22 85.94
+layer 23 89.37
+layer 24 92.98
+layer 25 96.06
+model/qwen3np.py:80: RuntimeWarning: overflow encountered in exp
+  a = g / (1 + np.exp(-g)) * u
+layer 26 99.81
+layer 27 102.9
+head checked 119.76
+scores complete 121.4

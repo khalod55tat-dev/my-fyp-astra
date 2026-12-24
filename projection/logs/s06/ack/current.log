@@ -1,0 +1,565 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -sv ackcheck.uLAx0Vza/model.sv; prep -top ack_check; async2sync; opt; check -assert; sat -seq 12 -set rst_n 1 -set-at 1 rst_n 0 -show-inputs -show-outputs -prove bad 0' --
+
+1. Executing Verilog-2005 frontend: ackcheck.uLAx0Vza/model.sv
+Parsing SystemVerilog input from `ackcheck.uLAx0Vza/model.sv' to AST representation.
+Generating RTLIL representation for module `\ack_check'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1.1. Analyzing design hierarchy..
+Top module:  \ack_check
+
+2.1.2. Analyzing design hierarchy..
+Top module:  \ack_check
+Removed 0 unused modules.
+
+2.2. Executing PROC pass (convert processes to netlists).
+
+2.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $ackcheck.uLAx0Vza/model.sv:73$proc$112 in module ack_check.
+Marked 4 switch rules as full_case in process $ackcheck.uLAx0Vza/model.sv:40$proc$67 in module ack_check.
+Removed a total of 0 dead cases.
+
+2.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 3 assignments to connections.
+
+2.2.4. Executing PROC_INIT pass (extract init attributes).
+
+2.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+
+2.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~11 debug messages>
+
+2.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+     1/8: $0\last_blocked[0:0]
+     2/8: $0\last_b[1:0]
+     3/8: $0\cmd_d[0:0]
+     4/8: $0\cmd_a[0:0]
+     5/8: $0\ok_d[0:0]
+     6/8: $0\ok_a[0:0]
+     7/8: $0\seen_d[0:0]
+     8/8: $0\seen_a[0:0]
+Creating decoders for process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+     1/25: $4$lookahead\descriptor$66[255:0]$84
+     2/25: $4$bitselwrite$pos$ackcheck.uLAx0Vza/model.sv:57$2[31:0]$83
+     3/25: $3$lookahead\descriptor$66[255:0]$82
+     4/25: $3$bitselwrite$pos$ackcheck.uLAx0Vza/model.sv:57$2[31:0]$81
+     5/25: $2$lookahead\descriptor$66[255:0]$79
+     6/25: $2$bitselwrite$pos$ackcheck.uLAx0Vza/model.sv:57$2[31:0]$78
+     7/25: $0\read_ram[0:0]
+     8/25: $1$lookahead\descriptor$66[255:0]$72
+     9/25: $1$bitselwrite$pos$ackcheck.uLAx0Vza/model.sv:57$2[31:0]$71
+    10/25: $0\strb[3:0]
+    11/25: $0\wd[31:0]
+    12/25: $0\aw[16:0]
+    13/25: $0\w_saw_done[0:0]
+    14/25: $0\aw_saw_done[0:0]
+    15/25: $0\have_w[0:0]
+    16/25: $0\have_aw[0:0]
+    17/25: $0\timeout_cycles[31:0]
+    18/25: $0\span[31:0]
+    19/25: $0\base[31:0]
+    20/25: $0\seq[31:0]
+    21/25: $0\s_rdata[31:0]
+    22/25: $0\s_rresp[1:0]
+    23/25: $0\s_bresp[1:0]
+    24/25: $0\s_rvalid[0:0]
+    25/25: $0\s_bvalid[0:0]
+
+2.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\ack_check.\seen_a' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$339' with positive edge clock.
+Creating register for signal `\ack_check.\seen_d' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$340' with positive edge clock.
+Creating register for signal `\ack_check.\ok_a' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$341' with positive edge clock.
+Creating register for signal `\ack_check.\ok_d' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$342' with positive edge clock.
+Creating register for signal `\ack_check.\cmd_a' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$343' with positive edge clock.
+Creating register for signal `\ack_check.\cmd_d' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$344' with positive edge clock.
+Creating register for signal `\ack_check.\last_blocked' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$345' with positive edge clock.
+Creating register for signal `\ack_check.\last_b' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+  created $dff cell `$procdff$346' with positive edge clock.
+Creating register for signal `\ack_check.\s_bvalid' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$351' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\s_rvalid' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$356' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\s_bresp' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$361' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\s_rresp' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$366' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\s_rdata' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$371' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\seq' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$376' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\base' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$381' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\span' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$386' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\timeout_cycles' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$391' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\descriptor' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$396' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\have_aw' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$401' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\have_w' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$406' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\read_ram' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$411' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\aw_saw_done' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$416' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\w_saw_done' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$421' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\aw' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$426' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\wd' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$431' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.\strb' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$436' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.$bitselwrite$pos$ackcheck.uLAx0Vza/model.sv:57$2' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$441' with positive edge clock and positive level reset.
+Creating register for signal `\ack_check.$lookahead\descriptor$66' using process `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+  created $adff cell `$procdff$446' with positive edge clock and positive level reset.
+
+2.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+Removing empty process `ack_check.$ackcheck.uLAx0Vza/model.sv:73$proc$112'.
+Found and cleaned up 7 empty switches in `\ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+Removing empty process `ack_check.$ackcheck.uLAx0Vza/model.sv:40$proc$67'.
+Cleaned up 11 empty switches.
+
+2.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+<suppressed ~61 debug messages>
+
+2.3. Executing FUTURE pass.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+2.5. Executing CHECK pass (checking for obvious problems).
+Checking module ack_check...
+Found and reported 0 problems.
+
+2.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+Removed 93 unused cells and 215 unused wires.
+<suppressed ~103 debug messages>
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 190 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Computing hashes of 171 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Computing hashes of 170 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Computing hashes of 169 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+<suppressed ~63 debug messages>
+Removed a total of 21 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ack_check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ack_check.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 169 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+Removed 0 unused cells and 21 unused wires.
+<suppressed ~1 debug messages>
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+2.7.8. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.7.9. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ack_check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+2.7.10. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ack_check.
+Performed a total of 0 changes.
+
+2.7.11. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 169 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Removed a total of 0 cells.
+
+2.7.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+
+2.7.13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+2.7.14. Finished fast OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 4) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:14$ne$3 ($ne).
+Removed top 31 bits (of 32) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:31$eq$29 ($eq).
+Removed top 13 bits (of 17) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:36$eq$49 ($eq).
+Removed top 12 bits (of 17) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:36$eq$50 ($eq).
+Removed top 12 bits (of 17) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:36$eq$52 ($eq).
+Removed top 12 bits (of 17) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:36$eq$54 ($eq).
+Removed top 30 bits (of 32) from mux cell ack_check.$ackcheck.uLAx0Vza/model.sv:55$ternary$80 ($mux).
+Removed top 6 bits (of 8) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:85$eq$122 ($eq).
+Removed top 1 bits (of 4) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:93$eq$145 ($eq).
+Removed top 30 bits (of 32) from port B of cell ack_check.$ackcheck.uLAx0Vza/model.sv:98$eq$161 ($eq).
+Removed top 30 bits (of 32) from wire ack_check.$ackcheck.uLAx0Vza/model.sv:55$ternary$80_Y.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 169 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Executing SORT pass.
+
+2.13. Printing statistics.
+
+=== ack_check ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      183 wires
+      406 wire bits
+       47 public wires
+      217 public wire bits
+       13 ports
+       69 port bits
+      169 cells
+       10   $adff
+        1   $and
+        8   $dff
+        8   $eq
+        2   $ge
+       51   $logic_and
+       20   $logic_not
+       27   $logic_or
+        2   $lt
+       29   $mux
+       10   $ne
+        1   $reduce_or
+
+2.14. Executing CHECK pass (checking for obvious problems).
+Checking module ack_check...
+Found and reported 0 problems.
+
+3. Executing ASYNC2SYNC pass.
+Replacing ack_check.$procdff$351 ($adff): ARST=\rst_n, D=$0\s_bvalid[0:0], Q=\s_bvalid
+Replacing ack_check.$procdff$361 ($adff): ARST=\rst_n, D=$0\s_bresp[1:0], Q=\s_bresp
+Replacing ack_check.$procdff$401 ($adff): ARST=\rst_n, D=$0\have_aw[0:0], Q=\have_aw
+Replacing ack_check.$procdff$406 ($adff): ARST=\rst_n, D=$0\have_w[0:0], Q=\have_w
+Replacing ack_check.$procdff$411 ($adff): ARST=\rst_n, D=\rd_mem, Q=\read_ram
+Replacing ack_check.$procdff$416 ($adff): ARST=\rst_n, D=$0\aw_saw_done[0:0], Q=\aw_saw_done
+Replacing ack_check.$procdff$421 ($adff): ARST=\rst_n, D=$0\w_saw_done[0:0], Q=\w_saw_done
+Replacing ack_check.$procdff$426 ($adff): ARST=\rst_n, D=$0\aw[16:0], Q=\aw
+Replacing ack_check.$procdff$431 ($adff): ARST=\rst_n, D=$0\wd[31:0], Q=\wd
+Replacing ack_check.$procdff$436 ($adff): ARST=\rst_n, D=$0\strb[3:0], Q=\strb
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 179 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Removed a total of 0 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ack_check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~66 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ack_check.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 179 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$346 ($dff) from module ack_check (D = \s_bresp, Q = \last_b).
+Adding SRST signal on $procdff$345 ($dff) from module ack_check (D = $ackcheck.uLAx0Vza/model.sv:77$logic_and$115_Y, Q = \last_blocked, rval = 1'0).
+Adding EN signal on $procdff$344 ($dff) from module ack_check (D = $ackcheck.uLAx0Vza/model.sv:85$logic_and$135_Y, Q = \cmd_d).
+Adding EN signal on $procdff$343 ($dff) from module ack_check (D = $ackcheck.uLAx0Vza/model.sv:81$eq$119_Y, Q = \cmd_a).
+Adding EN signal on $procdff$342 ($dff) from module ack_check (D = $ackcheck.uLAx0Vza/model.sv:32$eq$39_Y, Q = \ok_d).
+Adding EN signal on $procdff$341 ($dff) from module ack_check (D = $ackcheck.uLAx0Vza/model.sv:32$eq$39_Y, Q = \ok_a).
+Adding SRST signal on $procdff$340 ($dff) from module ack_check (D = $procmux$225_Y, Q = \seen_d, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$482 ($sdff) from module ack_check (D = $procmux$225_Y, Q = \seen_d).
+Adding SRST signal on $procdff$339 ($dff) from module ack_check (D = $procmux$232_Y, Q = \seen_a, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$486 ($sdff) from module ack_check (D = $procmux$232_Y, Q = \seen_a).
+Adding SRST signal on $procdff$401 ($sdff) from module ack_check (D = $procmux$288_Y, Q = $auto$async2sync.cc:253:execute$452, rval = 1'0).
+Adding SRST signal on $procdff$406 ($sdff) from module ack_check (D = $procmux$283_Y, Q = $auto$async2sync.cc:253:execute$454, rval = 1'0).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+Removed 14 unused cells and 14 unused wires.
+<suppressed ~15 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+<suppressed ~2 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ack_check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~46 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ack_check.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 175 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Computing hashes of 171 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Computing hashes of 170 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \ack_check..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~48 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \ack_check.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\ack_check'.
+Computing hashes of 170 cells of `\ack_check'.
+Finding duplicate cells in `\ack_check'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \ack_check..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module ack_check.
+
+4.23. Finished fast OPT passes. (There is nothing left to do.)
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module ack_check...
+Found and reported 0 problems.
+
+6. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up time step 1:
+Import set-constraint: \rst_n = 1'1
+Import set-constraint for this timestep: \rst_n = 1'0
+Final constraint equation: \rst_n = 1'0
+Imported 170 cells to SAT database.
+No constraints for initial state found.
+
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 2:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 3:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 4:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 5:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 6:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 7:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 8:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 9:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 10:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 11:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+
+Setting up time step 12:
+Import set-constraint: \rst_n = 1'1
+Final constraint equation: \rst_n = 1'1
+Imported 170 cells to SAT database.
+Import proof-constraint: \bad = 1'0
+Final proof equation: \bad = 1'0
+Import show expression: \clk
+Import show expression: \m_rvalid
+Import show expression: \phase
+Import show expression: \rd_mem
+Import show expression: \rst_n
+Import show expression: \s_awaddr
+Import show expression: \s_awvalid
+Import show expression: \s_bready
+Import show expression: \s_wdata
+Import show expression: \s_wstrb
+Import show expression: \s_wvalid
+Import show expression: \bad
+Import show expression: \matched
+
+Solving problem with 27673 variables and 74196 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 4d9893a847, time: 0.38s, user: 0.39s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 73% 1x sat (0 sec), 6% 2x read_verilog (0 sec), ...

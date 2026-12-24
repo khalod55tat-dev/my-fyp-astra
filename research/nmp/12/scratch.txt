@@ -1,0 +1,2 @@
+projected size, slack 201088 61056
+bank coverage and read-after-write distance OK

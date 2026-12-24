@@ -1,0 +1,41 @@
+--- a/rtl/bs_lanes.sv
++++ b/rtl/bs_lanes.sv
+@@ -66,7 +66,7 @@
+   // ---------------- x / tier RAM (registered read). Run 22: 4 banks of 1024 x 10 b (bank = column mod 4), so the
+   // front-end can write a whole 4-column tier word per cycle (x_we4); the 1-column port x_we is kept for testbenches.
+   logic [9:0] xb0 [0:1023], xb1 [0:1023], xb2 [0:1023], xb3 [0:1023];
+-  logic [9:0] xq0, xq1, xq2, xq3;         // registered read of every bank (so each bank maps to one RAMB18)
++  logic [9:0] xq0, xq1, xq2, xq3;         // registered bank reads (so each bank maps to one RAMB18)
+   logic [9:0] xr;
+   logic [1:0] xcs;                        // registered column mod 4: selects the bank after the read register
+   always_ff @(posedge clk) begin
+@@ -74,8 +74,16 @@
+     if (x_we4 || (x_we && x_wa[1:0] == 2'd1)) xb1[x_we4 ? x_wa4 : x_wa[11:2]] <= x_we4 ? x_wd4[19:10] : x_wd;
+     if (x_we4 || (x_we && x_wa[1:0] == 2'd2)) xb2[x_we4 ? x_wa4 : x_wa[11:2]] <= x_we4 ? x_wd4[29:20] : x_wd;
+     if (x_we4 || (x_we && x_wa[1:0] == 2'd3)) xb3[x_we4 ? x_wa4 : x_wa[11:2]] <= x_we4 ? x_wd4[39:30] : x_wd;
+-    xq0 <= xb0[i_col[11:2]]; xq1 <= xb1[i_col[11:2]]; xq2 <= xb2[i_col[11:2]]; xq3 <= xb3[i_col[11:2]];
+-    xcs <= i_col[1:0];
++    // Only accepted operands consume xr. Keep the original synchronous read latency.
++    if (i_valid && i_ready && i_kind != 2'd0) begin
++      case (i_col[1:0])
++        2'd0: xq0 <= xb0[i_col[11:2]];
++        2'd1: xq1 <= xb1[i_col[11:2]];
++        2'd2: xq2 <= xb2[i_col[11:2]];
++        default: xq3 <= xb3[i_col[11:2]];
++      endcase
++      xcs <= i_col[1:0];
++    end
+   end
+   always_comb case (xcs) 2'd0: xr = xq0; 2'd1: xr = xq1; 2'd2: xr = xq2; default: xr = xq3; endcase
+ 
+@@ -223,7 +231,9 @@
+       wire [7:0] ra = (e1_v && e1_p == gp) ? e1_a : rr_addr;
+       wire [YW-1:0] yo = e2_f ? '0 : yrd[gp][gq];
+       always_ff @(posedge clk) begin
+-        yrd[gp][gq] <= ym[ra];
++        // First drain overwrites this parity. Reduce must still read its last address.
++        if ((e1_v && e1_p == gp && !e1_f) || (rr_en && rr_par == gp))
++          yrd[gp][gq] <= ym[ra];
+         if (e2_v && e2_p == gp) ym[e2_a] <= yo + {{(YW-33){e2_pr[gq][32]}}, e2_pr[gq]};
+       end
+     end

@@ -1,0 +1,1768 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Executing script file `fpga/scratch.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/bs_scratch.sv
+Parsing SystemVerilog input from `rtl/bs_scratch.sv' to AST representation.
+Generating RTLIL representation for module `\bs_scratch'.
+Warning: Replacing memory \q with list of registers. See rtl/bs_scratch.sv:20
+Successfully finished Verilog frontend.
+
+2. Executing SYNTH_XILINX pass.
+
+2.1. Executing Verilog-2005 frontend: /share/xilinx/cells_sim.v
+Parsing Verilog input from `/share/xilinx/cells_sim.v' to AST representation.
+Generating RTLIL representation for module `\VCC'.
+Generating RTLIL representation for module `\GND'.
+Generating RTLIL representation for module `\IBUF'.
+Generating RTLIL representation for module `\IBUFG'.
+Generating RTLIL representation for module `\OBUF'.
+Generating RTLIL representation for module `\IOBUF'.
+Generating RTLIL representation for module `\OBUFT'.
+Generating RTLIL representation for module `\BUFG'.
+Generating RTLIL representation for module `\BUFGCTRL'.
+Generating RTLIL representation for module `\BUFHCE'.
+Generating RTLIL representation for module `\INV'.
+Generating RTLIL representation for module `\LUT1'.
+Generating RTLIL representation for module `\LUT2'.
+Generating RTLIL representation for module `\LUT3'.
+Generating RTLIL representation for module `\LUT4'.
+Generating RTLIL representation for module `\LUT5'.
+Generating RTLIL representation for module `\LUT6'.
+Generating RTLIL representation for module `\LUT6_2'.
+Generating RTLIL representation for module `\$__ABC9_LUT7'.
+Generating RTLIL representation for module `\$__ABC9_LUT8'.
+Generating RTLIL representation for module `\MUXCY'.
+Generating RTLIL representation for module `\MUXF5'.
+Generating RTLIL representation for module `\MUXF6'.
+Generating RTLIL representation for module `\MUXF7'.
+Generating RTLIL representation for module `\MUXF8'.
+Generating RTLIL representation for module `\MUXF9'.
+Generating RTLIL representation for module `\XORCY'.
+Generating RTLIL representation for module `\CARRY4'.
+Generating RTLIL representation for module `\CARRY8'.
+Generating RTLIL representation for module `\ORCY'.
+Generating RTLIL representation for module `\MULT_AND'.
+Generating RTLIL representation for module `\FDRE'.
+Generating RTLIL representation for module `\FDRE_1'.
+Generating RTLIL representation for module `\FDSE'.
+Generating RTLIL representation for module `\FDSE_1'.
+Generating RTLIL representation for module `\FDRSE'.
+Generating RTLIL representation for module `\FDRSE_1'.
+Generating RTLIL representation for module `\FDCE'.
+Generating RTLIL representation for module `\FDCE_1'.
+Generating RTLIL representation for module `\FDPE'.
+Generating RTLIL representation for module `\FDPE_1'.
+Generating RTLIL representation for module `\FDCPE'.
+Generating RTLIL representation for module `\FDCPE_1'.
+Generating RTLIL representation for module `\LDCE'.
+Generating RTLIL representation for module `\LDPE'.
+Generating RTLIL representation for module `\LDCPE'.
+Generating RTLIL representation for module `\AND2B1L'.
+Generating RTLIL representation for module `\OR2L'.
+Generating RTLIL representation for module `\RAM16X1S'.
+Generating RTLIL representation for module `\RAM16X1S_1'.
+Generating RTLIL representation for module `\RAM32X1S'.
+Generating RTLIL representation for module `\RAM32X1S_1'.
+Generating RTLIL representation for module `\RAM64X1S'.
+Generating RTLIL representation for module `\RAM64X1S_1'.
+Generating RTLIL representation for module `\RAM128X1S'.
+Generating RTLIL representation for module `\RAM128X1S_1'.
+Generating RTLIL representation for module `\RAM256X1S'.
+Generating RTLIL representation for module `\RAM512X1S'.
+Generating RTLIL representation for module `\RAM16X2S'.
+Generating RTLIL representation for module `\RAM32X2S'.
+Generating RTLIL representation for module `\RAM64X2S'.
+Generating RTLIL representation for module `\RAM16X4S'.
+Generating RTLIL representation for module `\RAM32X4S'.
+Generating RTLIL representation for module `\RAM16X8S'.
+Generating RTLIL representation for module `\RAM32X8S'.
+Generating RTLIL representation for module `\RAM16X1D'.
+Generating RTLIL representation for module `\RAM16X1D_1'.
+Generating RTLIL representation for module `\RAM32X1D'.
+Generating RTLIL representation for module `\RAM32X1D_1'.
+Generating RTLIL representation for module `\RAM64X1D'.
+Generating RTLIL representation for module `\RAM64X1D_1'.
+Generating RTLIL representation for module `\RAM128X1D'.
+Generating RTLIL representation for module `\RAM256X1D'.
+Generating RTLIL representation for module `\RAM32M'.
+Generating RTLIL representation for module `\RAM32M16'.
+Generating RTLIL representation for module `\RAM64M'.
+Generating RTLIL representation for module `\RAM64M8'.
+Generating RTLIL representation for module `\RAM32X16DR8'.
+Generating RTLIL representation for module `\RAM64X8SW'.
+Generating RTLIL representation for module `\ROM16X1'.
+Generating RTLIL representation for module `\ROM32X1'.
+Generating RTLIL representation for module `\ROM64X1'.
+Generating RTLIL representation for module `\ROM128X1'.
+Generating RTLIL representation for module `\ROM256X1'.
+Generating RTLIL representation for module `\SRL16'.
+Generating RTLIL representation for module `\SRL16E'.
+Generating RTLIL representation for module `\SRLC16'.
+Generating RTLIL representation for module `\SRLC16E'.
+Generating RTLIL representation for module `\SRLC32E'.
+Generating RTLIL representation for module `\CFGLUT5'.
+Generating RTLIL representation for module `\MULT18X18'.
+Generating RTLIL representation for module `\MULT18X18S'.
+Generating RTLIL representation for module `\MULT18X18SIO'.
+Generating RTLIL representation for module `\DSP48A'.
+Generating RTLIL representation for module `\DSP48A1'.
+Generating RTLIL representation for module `\DSP48'.
+Generating RTLIL representation for module `\DSP48E1'.
+Generating RTLIL representation for module `\RAMB18E1'.
+Generating RTLIL representation for module `\RAMB36E1'.
+Successfully finished Verilog frontend.
+
+2.2. Executing Verilog-2005 frontend: /share/xilinx/cells_xtra.v
+Parsing Verilog input from `/share/xilinx/cells_xtra.v' to AST representation.
+Generating RTLIL representation for module `\RAMB4_S1'.
+Generating RTLIL representation for module `\RAMB4_S2'.
+Generating RTLIL representation for module `\RAMB4_S4'.
+Generating RTLIL representation for module `\RAMB4_S8'.
+Generating RTLIL representation for module `\RAMB4_S16'.
+Generating RTLIL representation for module `\RAMB4_S1_S1'.
+Generating RTLIL representation for module `\RAMB4_S1_S2'.
+Generating RTLIL representation for module `\RAMB4_S1_S4'.
+Generating RTLIL representation for module `\RAMB4_S1_S8'.
+Generating RTLIL representation for module `\RAMB4_S1_S16'.
+Generating RTLIL representation for module `\RAMB4_S2_S2'.
+Generating RTLIL representation for module `\RAMB4_S2_S4'.
+Generating RTLIL representation for module `\RAMB4_S2_S8'.
+Generating RTLIL representation for module `\RAMB4_S2_S16'.
+Generating RTLIL representation for module `\RAMB4_S4_S4'.
+Generating RTLIL representation for module `\RAMB4_S4_S8'.
+Generating RTLIL representation for module `\RAMB4_S4_S16'.
+Generating RTLIL representation for module `\RAMB4_S8_S8'.
+Generating RTLIL representation for module `\RAMB4_S8_S16'.
+Generating RTLIL representation for module `\RAMB4_S16_S16'.
+Generating RTLIL representation for module `\RAMB16_S1'.
+Generating RTLIL representation for module `\RAMB16_S2'.
+Generating RTLIL representation for module `\RAMB16_S4'.
+Generating RTLIL representation for module `\RAMB16_S9'.
+Generating RTLIL representation for module `\RAMB16_S18'.
+Generating RTLIL representation for module `\RAMB16_S36'.
+Generating RTLIL representation for module `\RAMB16_S1_S1'.
+Generating RTLIL representation for module `\RAMB16_S1_S2'.
+Generating RTLIL representation for module `\RAMB16_S1_S4'.
+Generating RTLIL representation for module `\RAMB16_S1_S9'.
+Generating RTLIL representation for module `\RAMB16_S1_S18'.
+Generating RTLIL representation for module `\RAMB16_S1_S36'.
+Generating RTLIL representation for module `\RAMB16_S2_S2'.
+Generating RTLIL representation for module `\RAMB16_S2_S4'.
+Generating RTLIL representation for module `\RAMB16_S2_S9'.
+Generating RTLIL representation for module `\RAMB16_S2_S18'.
+Generating RTLIL representation for module `\RAMB16_S2_S36'.
+Generating RTLIL representation for module `\RAMB16_S4_S4'.
+Generating RTLIL representation for module `\RAMB16_S4_S9'.
+Generating RTLIL representation for module `\RAMB16_S4_S18'.
+Generating RTLIL representation for module `\RAMB16_S4_S36'.
+Generating RTLIL representation for module `\RAMB16_S9_S9'.
+Generating RTLIL representation for module `\RAMB16_S9_S18'.
+Generating RTLIL representation for module `\RAMB16_S9_S36'.
+Generating RTLIL representation for module `\RAMB16_S18_S18'.
+Generating RTLIL representation for module `\RAMB16_S18_S36'.
+Generating RTLIL representation for module `\RAMB16_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S18_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S9'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S18'.
+Generating RTLIL representation for module `\RAMB16BWE_S36_S36'.
+Generating RTLIL representation for module `\RAMB16BWER'.
+Generating RTLIL representation for module `\RAMB8BWER'.
+Generating RTLIL representation for module `\FIFO16'.
+Generating RTLIL representation for module `\RAMB16'.
+Generating RTLIL representation for module `\RAMB32_S64_ECC'.
+Generating RTLIL representation for module `\FIFO18'.
+Generating RTLIL representation for module `\FIFO18_36'.
+Generating RTLIL representation for module `\FIFO36'.
+Generating RTLIL representation for module `\FIFO36_72'.
+Generating RTLIL representation for module `\RAMB18'.
+Generating RTLIL representation for module `\RAMB36'.
+Generating RTLIL representation for module `\RAMB18SDP'.
+Generating RTLIL representation for module `\RAMB36SDP'.
+Generating RTLIL representation for module `\FIFO18E1'.
+Generating RTLIL representation for module `\FIFO36E1'.
+Generating RTLIL representation for module `\FIFO18E2'.
+Generating RTLIL representation for module `\FIFO36E2'.
+Generating RTLIL representation for module `\RAMB18E2'.
+Generating RTLIL representation for module `\RAMB36E2'.
+Generating RTLIL representation for module `\URAM288'.
+Generating RTLIL representation for module `\URAM288_BASE'.
+Generating RTLIL representation for module `\DSP48E'.
+Generating RTLIL representation for module `\DSP48E2'.
+Generating RTLIL representation for module `\FDDRCPE'.
+Generating RTLIL representation for module `\FDDRRSE'.
+Generating RTLIL representation for module `\IFDDRCPE'.
+Generating RTLIL representation for module `\IFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRCPE'.
+Generating RTLIL representation for module `\OFDDRRSE'.
+Generating RTLIL representation for module `\OFDDRTCPE'.
+Generating RTLIL representation for module `\OFDDRTRSE'.
+Generating RTLIL representation for module `\IDDR2'.
+Generating RTLIL representation for module `\ODDR2'.
+Generating RTLIL representation for module `\IDDR'.
+Generating RTLIL representation for module `\IDDR_2CLK'.
+Generating RTLIL representation for module `\ODDR'.
+Generating RTLIL representation for module `\IDELAYCTRL'.
+Generating RTLIL representation for module `\IDELAY'.
+Generating RTLIL representation for module `\ISERDES'.
+Generating RTLIL representation for module `\OSERDES'.
+Generating RTLIL representation for module `\IODELAY'.
+Generating RTLIL representation for module `\ISERDES_NODELAY'.
+Generating RTLIL representation for module `\IODELAYE1'.
+Generating RTLIL representation for module `\ISERDESE1'.
+Generating RTLIL representation for module `\OSERDESE1'.
+Generating RTLIL representation for module `\IDELAYE2'.
+Generating RTLIL representation for module `\ODELAYE2'.
+Generating RTLIL representation for module `\ISERDESE2'.
+Generating RTLIL representation for module `\OSERDESE2'.
+Generating RTLIL representation for module `\PHASER_IN'.
+Generating RTLIL representation for module `\PHASER_IN_PHY'.
+Generating RTLIL representation for module `\PHASER_OUT'.
+Generating RTLIL representation for module `\PHASER_OUT_PHY'.
+Generating RTLIL representation for module `\PHASER_REF'.
+Generating RTLIL representation for module `\PHY_CONTROL'.
+Generating RTLIL representation for module `\IDDRE1'.
+Generating RTLIL representation for module `\ODDRE1'.
+Generating RTLIL representation for module `\IDELAYE3'.
+Generating RTLIL representation for module `\ODELAYE3'.
+Generating RTLIL representation for module `\ISERDESE3'.
+Generating RTLIL representation for module `\OSERDESE3'.
+Generating RTLIL representation for module `\BITSLICE_CONTROL'.
+Generating RTLIL representation for module `\RIU_OR'.
+Generating RTLIL representation for module `\RX_BITSLICE'.
+Generating RTLIL representation for module `\RXTX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE'.
+Generating RTLIL representation for module `\TX_BITSLICE_TRI'.
+Generating RTLIL representation for module `\IODELAY2'.
+Generating RTLIL representation for module `\IODRP2'.
+Generating RTLIL representation for module `\IODRP2_MCB'.
+Generating RTLIL representation for module `\ISERDES2'.
+Generating RTLIL representation for module `\OSERDES2'.
+Generating RTLIL representation for module `\IBUF_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUF_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUF_ANALOG'.
+Generating RTLIL representation for module `\IBUFE3'.
+Generating RTLIL representation for module `\IBUFDS'.
+Generating RTLIL representation for module `\IBUFDS_DLY_ADJ'.
+Generating RTLIL representation for module `\IBUFDS_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_IBUFDISABLE'.
+Generating RTLIL representation for module `\IBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IBUFDSE3'.
+Generating RTLIL representation for module `\IBUFDS_DPHY'.
+Generating RTLIL representation for module `\IBUFGDS'.
+Generating RTLIL representation for module `\IBUFGDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUF_DCIEN'.
+Generating RTLIL representation for module `\IOBUF_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFE3'.
+Generating RTLIL representation for module `\IOBUFDS'.
+Generating RTLIL representation for module `\IOBUFDS_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_DCIEN'.
+Generating RTLIL representation for module `\IOBUFDS_DIFF_OUT_INTERMDISABLE'.
+Generating RTLIL representation for module `\IOBUFDSE3'.
+Generating RTLIL representation for module `\OBUFDS'.
+Generating RTLIL representation for module `\OBUFDS_DPHY'.
+Generating RTLIL representation for module `\OBUFTDS'.
+Generating RTLIL representation for module `\KEEPER'.
+Generating RTLIL representation for module `\PULLDOWN'.
+Generating RTLIL representation for module `\PULLUP'.
+Generating RTLIL representation for module `\DCIRESET'.
+Generating RTLIL representation for module `\HPIO_VREF'.
+Generating RTLIL representation for module `\BUFGCE'.
+Generating RTLIL representation for module `\BUFGCE_1'.
+Generating RTLIL representation for module `\BUFGMUX'.
+Generating RTLIL representation for module `\BUFGMUX_1'.
+Generating RTLIL representation for module `\BUFGMUX_CTRL'.
+Generating RTLIL representation for module `\BUFGMUX_VIRTEX4'.
+Generating RTLIL representation for module `\BUFG_GT'.
+Generating RTLIL representation for module `\BUFG_GT_SYNC'.
+Generating RTLIL representation for module `\BUFG_PS'.
+Generating RTLIL representation for module `\BUFGCE_DIV'.
+Generating RTLIL representation for module `\BUFH'.
+Generating RTLIL representation for module `\BUFIO2'.
+Generating RTLIL representation for module `\BUFIO2_2CLK'.
+Generating RTLIL representation for module `\BUFIO2FB'.
+Generating RTLIL representation for module `\BUFPLL'.
+Generating RTLIL representation for module `\BUFPLL_MCB'.
+Generating RTLIL representation for module `\BUFIO'.
+Generating RTLIL representation for module `\BUFIODQS'.
+Generating RTLIL representation for module `\BUFR'.
+Generating RTLIL representation for module `\BUFMR'.
+Generating RTLIL representation for module `\BUFMRCE'.
+Generating RTLIL representation for module `\DCM'.
+Generating RTLIL representation for module `\DCM_SP'.
+Generating RTLIL representation for module `\DCM_CLKGEN'.
+Generating RTLIL representation for module `\DCM_ADV'.
+Generating RTLIL representation for module `\DCM_BASE'.
+Generating RTLIL representation for module `\DCM_PS'.
+Generating RTLIL representation for module `\PMCD'.
+Generating RTLIL representation for module `\PLL_ADV'.
+Generating RTLIL representation for module `\PLL_BASE'.
+Generating RTLIL representation for module `\MMCM_ADV'.
+Generating RTLIL representation for module `\MMCM_BASE'.
+Generating RTLIL representation for module `\MMCME2_ADV'.
+Generating RTLIL representation for module `\MMCME2_BASE'.
+Generating RTLIL representation for module `\PLLE2_ADV'.
+Generating RTLIL representation for module `\PLLE2_BASE'.
+Generating RTLIL representation for module `\MMCME3_ADV'.
+Generating RTLIL representation for module `\MMCME3_BASE'.
+Generating RTLIL representation for module `\PLLE3_ADV'.
+Generating RTLIL representation for module `\PLLE3_BASE'.
+Generating RTLIL representation for module `\MMCME4_ADV'.
+Generating RTLIL representation for module `\MMCME4_BASE'.
+Generating RTLIL representation for module `\PLLE4_ADV'.
+Generating RTLIL representation for module `\PLLE4_BASE'.
+Generating RTLIL representation for module `\BUFT'.
+Generating RTLIL representation for module `\IN_FIFO'.
+Generating RTLIL representation for module `\OUT_FIFO'.
+Generating RTLIL representation for module `\HARD_SYNC'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3E'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN3A'.
+Generating RTLIL representation for module `\STARTUP_SPARTAN6'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX4'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX5'.
+Generating RTLIL representation for module `\STARTUP_VIRTEX6'.
+Generating RTLIL representation for module `\STARTUPE2'.
+Generating RTLIL representation for module `\STARTUPE3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3'.
+Generating RTLIL representation for module `\CAPTURE_SPARTAN3A'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX4'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX5'.
+Generating RTLIL representation for module `\CAPTURE_VIRTEX6'.
+Generating RTLIL representation for module `\CAPTUREE2'.
+Generating RTLIL representation for module `\ICAP_SPARTAN3A'.
+Generating RTLIL representation for module `\ICAP_SPARTAN6'.
+Generating RTLIL representation for module `\ICAP_VIRTEX4'.
+Generating RTLIL representation for module `\ICAP_VIRTEX5'.
+Generating RTLIL representation for module `\ICAP_VIRTEX6'.
+Generating RTLIL representation for module `\ICAPE2'.
+Generating RTLIL representation for module `\ICAPE3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN3A'.
+Generating RTLIL representation for module `\BSCAN_SPARTAN6'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX4'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX5'.
+Generating RTLIL representation for module `\BSCAN_VIRTEX6'.
+Generating RTLIL representation for module `\BSCANE2'.
+Generating RTLIL representation for module `\DNA_PORT'.
+Generating RTLIL representation for module `\DNA_PORTE2'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX4'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX5'.
+Generating RTLIL representation for module `\FRAME_ECC_VIRTEX6'.
+Generating RTLIL representation for module `\FRAME_ECCE2'.
+Generating RTLIL representation for module `\FRAME_ECCE3'.
+Generating RTLIL representation for module `\FRAME_ECCE4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX4'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX5'.
+Generating RTLIL representation for module `\USR_ACCESS_VIRTEX6'.
+Generating RTLIL representation for module `\USR_ACCESSE2'.
+Generating RTLIL representation for module `\POST_CRC_INTERNAL'.
+Generating RTLIL representation for module `\SUSPEND_SYNC'.
+Generating RTLIL representation for module `\KEY_CLEAR'.
+Generating RTLIL representation for module `\MASTER_JTAG'.
+Generating RTLIL representation for module `\SPI_ACCESS'.
+Generating RTLIL representation for module `\EFUSE_USR'.
+Generating RTLIL representation for module `\SYSMON'.
+Generating RTLIL representation for module `\XADC'.
+Generating RTLIL representation for module `\SYSMONE1'.
+Generating RTLIL representation for module `\SYSMONE4'.
+Generating RTLIL representation for module `\GTPA1_DUAL'.
+Generating RTLIL representation for module `\GT11_CUSTOM'.
+Generating RTLIL representation for module `\GT11_DUAL'.
+Generating RTLIL representation for module `\GT11CLK'.
+Generating RTLIL representation for module `\GT11CLK_MGT'.
+Generating RTLIL representation for module `\GTP_DUAL'.
+Generating RTLIL representation for module `\GTX_DUAL'.
+Generating RTLIL representation for module `\CRC32'.
+Generating RTLIL representation for module `\CRC64'.
+Generating RTLIL representation for module `\GTHE1_QUAD'.
+Generating RTLIL representation for module `\GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTXE1'.
+Generating RTLIL representation for module `\IBUFDS_GTHE1'.
+Generating RTLIL representation for module `\GTHE2_CHANNEL'.
+Generating RTLIL representation for module `\GTHE2_COMMON'.
+Generating RTLIL representation for module `\GTPE2_CHANNEL'.
+Generating RTLIL representation for module `\GTPE2_COMMON'.
+Generating RTLIL representation for module `\GTXE2_CHANNEL'.
+Generating RTLIL representation for module `\GTXE2_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE2'.
+Generating RTLIL representation for module `\GTHE3_CHANNEL'.
+Generating RTLIL representation for module `\GTHE3_COMMON'.
+Generating RTLIL representation for module `\GTYE3_CHANNEL'.
+Generating RTLIL representation for module `\GTYE3_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3'.
+Generating RTLIL representation for module `\OBUFDS_GTE3_ADV'.
+Generating RTLIL representation for module `\GTHE4_CHANNEL'.
+Generating RTLIL representation for module `\GTHE4_COMMON'.
+Generating RTLIL representation for module `\GTYE4_CHANNEL'.
+Generating RTLIL representation for module `\GTYE4_COMMON'.
+Generating RTLIL representation for module `\IBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4'.
+Generating RTLIL representation for module `\OBUFDS_GTE4_ADV'.
+Generating RTLIL representation for module `\GTM_DUAL'.
+Generating RTLIL representation for module `\IBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM'.
+Generating RTLIL representation for module `\OBUFDS_GTM_ADV'.
+Generating RTLIL representation for module `\HSDAC'.
+Generating RTLIL representation for module `\HSADC'.
+Generating RTLIL representation for module `\RFDAC'.
+Generating RTLIL representation for module `\RFADC'.
+Generating RTLIL representation for module `\PCIE_A1'.
+Generating RTLIL representation for module `\PCIE_EP'.
+Generating RTLIL representation for module `\PCIE_2_0'.
+Generating RTLIL representation for module `\PCIE_2_1'.
+Generating RTLIL representation for module `\PCIE_3_0'.
+Generating RTLIL representation for module `\PCIE_3_1'.
+Generating RTLIL representation for module `\PCIE40E4'.
+Generating RTLIL representation for module `\PCIE4CE4'.
+Generating RTLIL representation for module `\EMAC'.
+Generating RTLIL representation for module `\TEMAC'.
+Generating RTLIL representation for module `\TEMAC_SINGLE'.
+Generating RTLIL representation for module `\CMAC'.
+Generating RTLIL representation for module `\CMACE4'.
+Generating RTLIL representation for module `\MCB'.
+Generating RTLIL representation for module `\HBM_REF_CLK'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_APB'.
+Generating RTLIL representation for module `\HBM_SNGLBLI_INTF_AXI'.
+Generating RTLIL representation for module `\HBM_ONE_STACK_INTF'.
+Generating RTLIL representation for module `\HBM_TWO_STACK_INTF'.
+Generating RTLIL representation for module `\PPC405_ADV'.
+Generating RTLIL representation for module `\PPC440'.
+Generating RTLIL representation for module `\PS7'.
+Generating RTLIL representation for module `\PS8'.
+Generating RTLIL representation for module `\ILKN'.
+Generating RTLIL representation for module `\ILKNE4'.
+Generating RTLIL representation for module `\VCU'.
+Generating RTLIL representation for module `\FE'.
+Successfully finished Verilog frontend.
+
+2.3. Executing HIERARCHY pass (managing design hierarchy).
+
+2.3.1. Analyzing design hierarchy..
+Top module:  \bs_scratch
+
+2.3.2. Analyzing design hierarchy..
+Top module:  \bs_scratch
+Removed 0 unused modules.
+
+2.4. Executing PROC pass (convert processes to netlists).
+
+2.4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $rtl/bs_scratch.sv:12$proc$271 in module bs_scratch.
+Marked 1 switch rules as full_case in process $rtl/bs_scratch.sv:12$proc$271 in module bs_scratch.
+Removed 1 dead cases from process $rtl/bs_scratch.sv:12$proc$268 in module bs_scratch.
+Marked 1 switch rules as full_case in process $rtl/bs_scratch.sv:12$proc$268 in module bs_scratch.
+Marked 8 switch rules as full_case in process $rtl/bs_scratch.sv:19$proc$217 in module bs_scratch.
+Marked 8 switch rules as full_case in process $rtl/bs_scratch.sv:19$proc$160 in module bs_scratch.
+Marked 8 switch rules as full_case in process $rtl/bs_scratch.sv:19$proc$103 in module bs_scratch.
+Marked 8 switch rules as full_case in process $rtl/bs_scratch.sv:19$proc$46 in module bs_scratch.
+Removed a total of 2 dead cases.
+
+2.4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 102 assignments to connections.
+
+2.4.4. Executing PROC_INIT pass (extract init attributes).
+
+2.4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~39 debug messages>
+
+2.4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:12$proc$271'.
+     1/1: $1$mem2reg_rd$\q$rtl/bs_scratch.sv:12$5_DATA[63:0]$273
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:12$proc$268'.
+     1/1: $1$mem2reg_rd$\q$rtl/bs_scratch.sv:12$4_DATA[63:0]$270
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+     1/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$267
+     2/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_DATA[63:0]$266
+     3/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_ADDR[10:0]$265
+     4/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$264
+     5/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_DATA[63:0]$263
+     6/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_ADDR[10:0]$262
+     7/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$261
+     8/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_DATA[63:0]$260
+     9/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_ADDR[10:0]$259
+    10/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$258
+    11/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_DATA[63:0]$257
+    12/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_ADDR[10:0]$256
+    13/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$255
+    14/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_DATA[63:0]$254
+    15/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_ADDR[10:0]$253
+    16/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$252
+    17/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_DATA[63:0]$251
+    18/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_ADDR[10:0]$250
+    19/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$249
+    20/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_DATA[63:0]$248
+    21/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_ADDR[10:0]$247
+    22/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$246
+    23/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_DATA[63:0]$245
+    24/25: $1$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_ADDR[10:0]$244
+    25/25: $0\q[3][63:0]
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+     1/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$210
+     2/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_DATA[63:0]$209
+     3/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_ADDR[10:0]$208
+     4/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$207
+     5/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_DATA[63:0]$206
+     6/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_ADDR[10:0]$205
+     7/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$204
+     8/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_DATA[63:0]$203
+     9/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_ADDR[10:0]$202
+    10/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$201
+    11/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_DATA[63:0]$200
+    12/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_ADDR[10:0]$199
+    13/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$198
+    14/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_DATA[63:0]$197
+    15/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_ADDR[10:0]$196
+    16/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$195
+    17/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_DATA[63:0]$194
+    18/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_ADDR[10:0]$193
+    19/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$192
+    20/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_DATA[63:0]$191
+    21/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_ADDR[10:0]$190
+    22/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$189
+    23/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_DATA[63:0]$188
+    24/25: $1$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_ADDR[10:0]$187
+    25/25: $0\q[2][63:0]
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+     1/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$153
+     2/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_DATA[63:0]$152
+     3/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_ADDR[10:0]$151
+     4/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$150
+     5/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_DATA[63:0]$149
+     6/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_ADDR[10:0]$148
+     7/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$147
+     8/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_DATA[63:0]$146
+     9/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_ADDR[10:0]$145
+    10/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$144
+    11/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_DATA[63:0]$143
+    12/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_ADDR[10:0]$142
+    13/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$141
+    14/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_DATA[63:0]$140
+    15/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_ADDR[10:0]$139
+    16/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$138
+    17/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_DATA[63:0]$137
+    18/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_ADDR[10:0]$136
+    19/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$135
+    20/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_DATA[63:0]$134
+    21/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_ADDR[10:0]$133
+    22/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$132
+    23/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_DATA[63:0]$131
+    24/25: $1$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_ADDR[10:0]$130
+    25/25: $0\q[1][63:0]
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+     1/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$96
+     2/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_DATA[63:0]$95
+     3/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_ADDR[10:0]$94
+     4/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$93
+     5/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_DATA[63:0]$92
+     6/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_ADDR[10:0]$91
+     7/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$90
+     8/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_DATA[63:0]$89
+     9/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_ADDR[10:0]$88
+    10/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$87
+    11/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_DATA[63:0]$86
+    12/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_ADDR[10:0]$85
+    13/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$84
+    14/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_DATA[63:0]$83
+    15/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_ADDR[10:0]$82
+    16/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$81
+    17/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_DATA[63:0]$80
+    18/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_ADDR[10:0]$79
+    19/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$78
+    20/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_DATA[63:0]$77
+    21/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_ADDR[10:0]$76
+    22/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$75
+    23/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_DATA[63:0]$74
+    24/25: $1$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_ADDR[10:0]$73
+    25/25: $0\q[0][63:0]
+Creating decoders for process `\bs_scratch.$rtl/bs_scratch.sv:11$proc$38'.
+     1/1: $0\sel[2:0]
+
+2.4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\bs_scratch.$mem2reg_rd$\q$rtl/bs_scratch.sv:12$5_DATA' from process `\bs_scratch.$rtl/bs_scratch.sv:12$proc$271'.
+No latch inferred for signal `\bs_scratch.$mem2reg_rd$\q$rtl/bs_scratch.sv:12$4_DATA' from process `\bs_scratch.$rtl/bs_scratch.sv:12$proc$268'.
+
+2.4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\bs_scratch.\bank[3].$fordecl_block$1.i' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1678' with positive edge clock.
+Creating register for signal `\bs_scratch.\q[3]' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1679' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1680' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1681' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1682' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1683' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1684' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1685' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1686' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1687' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1688' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1689' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1690' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1691' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1692' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1693' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1694' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1695' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1696' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1697' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1698' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1699' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1700' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1701' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1702' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+  created $dff cell `$procdff$1703' with positive edge clock.
+Creating register for signal `\bs_scratch.\bank[2].$fordecl_block$1.i' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1704' with positive edge clock.
+Creating register for signal `\bs_scratch.\q[2]' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1705' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1706' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1707' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1708' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1709' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1710' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1711' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1712' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1713' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1714' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1715' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1716' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1717' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1718' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1719' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1720' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1721' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1722' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1723' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1724' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1725' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1726' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1727' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1728' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+  created $dff cell `$procdff$1729' with positive edge clock.
+Creating register for signal `\bs_scratch.\bank[1].$fordecl_block$1.i' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1730' with positive edge clock.
+Creating register for signal `\bs_scratch.\q[1]' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1731' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1732' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1733' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1734' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1735' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1736' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1737' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1738' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1739' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1740' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1741' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1742' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1743' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1744' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1745' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1746' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1747' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1748' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1749' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1750' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1751' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1752' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1753' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1754' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+  created $dff cell `$procdff$1755' with positive edge clock.
+Creating register for signal `\bs_scratch.\bank[0].$fordecl_block$1.i' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1756' with positive edge clock.
+Creating register for signal `\bs_scratch.\q[0]' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1757' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1758' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1759' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1760' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1761' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1762' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1763' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1764' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1765' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1766' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1767' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1768' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1769' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1770' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1771' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1772' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1773' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1774' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1775' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1776' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1777' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1778' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_ADDR' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1779' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_DATA' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1780' with positive edge clock.
+Creating register for signal `\bs_scratch.$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN' using process `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+  created $dff cell `$procdff$1781' with positive edge clock.
+Creating register for signal `\bs_scratch.\sel' using process `\bs_scratch.$rtl/bs_scratch.sv:11$proc$38'.
+  created $dff cell `$procdff$1782' with positive edge clock.
+
+2.4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\bs_scratch.$rtl/bs_scratch.sv:12$proc$271'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:12$proc$271'.
+Found and cleaned up 1 empty switch in `\bs_scratch.$rtl/bs_scratch.sv:12$proc$268'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:12$proc$268'.
+Found and cleaned up 9 empty switches in `\bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:19$proc$217'.
+Found and cleaned up 9 empty switches in `\bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:19$proc$160'.
+Found and cleaned up 9 empty switches in `\bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:19$proc$103'.
+Found and cleaned up 9 empty switches in `\bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:19$proc$46'.
+Found and cleaned up 1 empty switch in `\bs_scratch.$rtl/bs_scratch.sv:11$proc$38'.
+Removing empty process `bs_scratch.$rtl/bs_scratch.sv:11$proc$38'.
+Cleaned up 39 empty switches.
+
+2.4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+<suppressed ~3 debug messages>
+
+2.5. Executing TRIBUF pass.
+
+2.6. Executing DEMINOUT pass (demote inout ports to input or output).
+
+2.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.8. Executing CHECK pass (checking for obvious problems).
+Checking module bs_scratch...
+Found and reported 0 problems.
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 100 unused cells and 423 unused wires.
+<suppressed ~101 debug messages>
+
+2.10. Executing OPT pass (performing simple optimizations).
+
+2.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 177 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Computing hashes of 173 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+2.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~302 debug messages>
+
+2.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+    Consolidated identical input bits for $mux cell $procmux$1666:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000000000000011111111, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0]
+      New connections: $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [63:1] = { 56'00000000000000000000000000000000000000000000000000000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1657:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000001111111100000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [63:9] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [7:0] } = { 48'000000000000000000000000000000000000000000000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53 [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $procmux$1648:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000111111110000000000000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [63:17] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [15:0] } = { 40'0000000000000000000000000000000000000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56 [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1639:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000011111111000000000000000000000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [63:25] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [23:0] } = { 32'00000000000000000000000000000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59 [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1630:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000001111111100000000000000000000000000000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [63:33] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [31:0] } = { 24'000000000000000000000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62 [32] 32'00000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1621:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000111111110000000000000000000000000000000000000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [63:41] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [39:0] } = { 16'0000000000000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65 [40] 40'0000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1612:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000011111111000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [63:49] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [47:0] } = { 8'00000000 $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68 [48] 48'000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1603:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111100000000000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56]
+      New connections: { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [63:57] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [55:0] } = { $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] $0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$13_EN[63:0]$71 [56] 56'00000000000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1592:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000000000000011111111, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0]
+      New connections: $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [63:1] = { 56'00000000000000000000000000000000000000000000000000000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1583:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000001111111100000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [63:9] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [7:0] } = { 48'000000000000000000000000000000000000000000000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110 [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $procmux$1574:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000111111110000000000000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [63:17] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [15:0] } = { 40'0000000000000000000000000000000000000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113 [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1565:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000011111111000000000000000000000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [63:25] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [23:0] } = { 32'00000000000000000000000000000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116 [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1556:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000001111111100000000000000000000000000000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [63:33] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [31:0] } = { 24'000000000000000000000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119 [32] 32'00000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1547:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000111111110000000000000000000000000000000000000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [63:41] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [39:0] } = { 16'0000000000000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122 [40] 40'0000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1538:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000011111111000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [63:49] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [47:0] } = { 8'00000000 $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125 [48] 48'000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1529:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111100000000000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56]
+      New connections: { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [63:57] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [55:0] } = { $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] $0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$21_EN[63:0]$128 [56] 56'00000000000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1518:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000000000000011111111, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0]
+      New connections: $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [63:1] = { 56'00000000000000000000000000000000000000000000000000000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1509:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000001111111100000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [63:9] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [7:0] } = { 48'000000000000000000000000000000000000000000000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167 [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $procmux$1500:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000111111110000000000000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [63:17] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [15:0] } = { 40'0000000000000000000000000000000000000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170 [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1491:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000011111111000000000000000000000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [63:25] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [23:0] } = { 32'00000000000000000000000000000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173 [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1482:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000001111111100000000000000000000000000000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [63:33] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [31:0] } = { 24'000000000000000000000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176 [32] 32'00000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1473:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000111111110000000000000000000000000000000000000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [63:41] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [39:0] } = { 16'0000000000000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179 [40] 40'0000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1464:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000011111111000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [63:49] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [47:0] } = { 8'00000000 $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182 [48] 48'000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1455:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111100000000000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56]
+      New connections: { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [63:57] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [55:0] } = { $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] $0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$29_EN[63:0]$185 [56] 56'00000000000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1444:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000000000000011111111, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0]
+      New connections: $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [63:1] = { 56'00000000000000000000000000000000000000000000000000000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221 [0] }
+    Consolidated identical input bits for $mux cell $procmux$1435:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000000000001111111100000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [63:9] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [7:0] } = { 48'000000000000000000000000000000000000000000000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224 [8] 8'00000000 }
+    Consolidated identical input bits for $mux cell $procmux$1426:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000000000000111111110000000000000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [63:17] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [15:0] } = { 40'0000000000000000000000000000000000000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227 [16] 16'0000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1417:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000000000000011111111000000000000000000000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [63:25] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [23:0] } = { 32'00000000000000000000000000000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230 [24] 24'000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1408:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000000000001111111100000000000000000000000000000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [63:33] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [31:0] } = { 24'000000000000000000000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233 [32] 32'00000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1399:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000000000000111111110000000000000000000000000000000000000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [63:41] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [39:0] } = { 16'0000000000000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236 [40] 40'0000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1390:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'0000000011111111000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [63:49] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [47:0] } = { 8'00000000 $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239 [48] 48'000000000000000000000000000000000000000000000000 }
+    Consolidated identical input bits for $mux cell $procmux$1381:
+      Old ports: A=64'0000000000000000000000000000000000000000000000000000000000000000, B=64'1111111100000000000000000000000000000000000000000000000000000000, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242
+      New ports: A=1'0, B=1'1, Y=$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56]
+      New connections: { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [63:57] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [55:0] } = { $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] $0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$37_EN[63:0]$242 [56] 56'00000000000000000000000000000000000000000000000000000000 }
+  Optimizing cells in module \bs_scratch.
+Performed a total of 32 changes.
+
+2.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 173 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Computing hashes of 166 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+<suppressed ~21 debug messages>
+Removed a total of 7 cells.
+
+2.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+2.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~300 debug messages>
+
+2.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+Performed a total of 0 changes.
+
+2.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 166 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.10.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.11. Executing FSM pass (extract and optimize FSM).
+
+2.11.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+2.11.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+2.11.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.11.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+2.11.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+2.11.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+2.11.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+2.12. Executing OPT pass (performing simple optimizations).
+
+2.12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 166 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~300 debug messages>
+
+2.12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+Performed a total of 0 changes.
+
+2.12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 166 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.12.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1705 ($dff) from module bs_scratch (D = $rtl/bs_scratch.sv:20$memrd$186$\bank[2].ram_DATA, Q = \q[2]).
+Adding EN signal on $procdff$1782 ($dff) from module bs_scratch (D = { \ra [6:5] \ra [0] }, Q = \sel).
+Adding EN signal on $procdff$1731 ($dff) from module bs_scratch (D = $rtl/bs_scratch.sv:20$memrd$129$\bank[1].ram_DATA, Q = \q[1]).
+Adding EN signal on $procdff$1757 ($dff) from module bs_scratch (D = $rtl/bs_scratch.sv:20$memrd$72$\bank[0].ram_DATA, Q = \q[0]).
+Adding EN signal on $procdff$1679 ($dff) from module bs_scratch (D = $rtl/bs_scratch.sv:20$memrd$243$\bank[3].ram_DATA, Q = \q[3]).
+
+2.12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 5 unused cells and 5 unused wires.
+<suppressed ~6 debug messages>
+
+2.12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~290 debug messages>
+
+2.12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+Performed a total of 0 changes.
+
+2.12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 161 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.12.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.12.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.13. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell bs_scratch.$rtl/bs_scratch.sv:17$ne$99 ($ne).
+Removed top 1 bits (of 2) from port B of cell bs_scratch.$procmux$1378_CMP0 ($eq).
+Removed top 48 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$7_EN[63:0]$53.
+Removed top 48 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$23_EN[63:0]$167.
+Removed top 56 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$22_EN[63:0]$164.
+Removed top 56 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$6_EN[63:0]$50.
+Removed top 48 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$31_EN[63:0]$224.
+Removed top 56 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$30_EN[63:0]$221.
+Removed top 40 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$8_EN[63:0]$56.
+Removed top 32 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$9_EN[63:0]$59.
+Removed top 8 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$36_EN[63:0]$239.
+Removed top 8 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$20_EN[63:0]$125.
+Removed top 16 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$19_EN[63:0]$122.
+Removed top 24 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$18_EN[63:0]$119.
+Removed top 32 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$17_EN[63:0]$116.
+Removed top 40 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$16_EN[63:0]$113.
+Removed top 48 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$15_EN[63:0]$110.
+Removed top 56 bits (of 64) from wire bs_scratch.$0$memwr$\bank[1].ram$rtl/bs_scratch.sv:21$14_EN[63:0]$107.
+Removed top 16 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$35_EN[63:0]$236.
+Removed top 24 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$34_EN[63:0]$233.
+Removed top 32 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$33_EN[63:0]$230.
+Removed top 40 bits (of 64) from wire bs_scratch.$0$memwr$\bank[3].ram$rtl/bs_scratch.sv:21$32_EN[63:0]$227.
+Removed top 8 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$28_EN[63:0]$182.
+Removed top 16 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$27_EN[63:0]$179.
+Removed top 24 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$26_EN[63:0]$176.
+Removed top 32 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$25_EN[63:0]$173.
+Removed top 40 bits (of 64) from wire bs_scratch.$0$memwr$\bank[2].ram$rtl/bs_scratch.sv:21$24_EN[63:0]$170.
+Removed top 8 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$12_EN[63:0]$68.
+Removed top 16 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$11_EN[63:0]$65.
+Removed top 24 bits (of 64) from wire bs_scratch.$0$memwr$\bank[0].ram$rtl/bs_scratch.sv:21$10_EN[63:0]$62.
+
+2.14. Executing PEEPOPT pass (run peephole optimizers).
+
+2.15. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 0 unused cells and 28 unused wires.
+<suppressed ~1 debug messages>
+
+2.16. Executing PMUX2SHIFTX pass.
+Inspecting $pmux cell bs_scratch/$procmux$1375.
+  data width: 64 (next power-of-2 = 64, log2 = 6)
+  checking ctrl signal \sel [2:1]
+    best permutation: \sel [2:1]
+    best xor mask: 2'00
+      0: 2'11 -> 2'11 -> 2'11: \q[3]
+      1: 2'10 -> 2'10 -> 2'10: \q[2]
+      2: 2'01 -> 2'01 -> 2'01: \q[1]
+      3: 2'00 -> 2'00 -> 2'00: \q[0]
+    choices: 4
+    min choice: 0
+    max choice: 3
+    range density: 100%
+    absolute density: 100%
+    full density: 100%
+    update to full case.
+    new min choice: 0
+    new max choice: 3
+    full case: true
+    created $shiftx cell $auto$pmux2shiftx.cc:714:execute$1849.
+Removed 4 unused cells and 4 unused wires.
+
+2.17. Executing SORT pass.
+
+2.18. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\bank[0].ram'[0] in module `\bs_scratch':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+    Write port 2: non-transparent.
+    Write port 3: non-transparent.
+    Write port 4: non-transparent.
+    Write port 5: non-transparent.
+    Write port 6: non-transparent.
+    Write port 7: non-transparent.
+Checking read port `\bank[1].ram'[0] in module `\bs_scratch':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+    Write port 2: non-transparent.
+    Write port 3: non-transparent.
+    Write port 4: non-transparent.
+    Write port 5: non-transparent.
+    Write port 6: non-transparent.
+    Write port 7: non-transparent.
+Checking read port `\bank[2].ram'[0] in module `\bs_scratch':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+    Write port 2: non-transparent.
+    Write port 3: non-transparent.
+    Write port 4: non-transparent.
+    Write port 5: non-transparent.
+    Write port 6: non-transparent.
+    Write port 7: non-transparent.
+Checking read port `\bank[3].ram'[0] in module `\bs_scratch':
+    merging output FF to cell.
+    Write port 0: non-transparent.
+    Write port 1: non-transparent.
+    Write port 2: non-transparent.
+    Write port 3: non-transparent.
+    Write port 4: non-transparent.
+    Write port 5: non-transparent.
+    Write port 6: non-transparent.
+    Write port 7: non-transparent.
+
+2.19. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module bs_scratch:
+  created 0 $alu and 0 $macc cells.
+
+2.20. Executing MACCMAP pass (map $macc cells).
+
+2.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 4 unused cells and 260 unused wires.
+<suppressed ~5 debug messages>
+
+2.22. Executing TECHMAP pass (map to technology primitives).
+
+2.22.1. Executing Verilog-2005 frontend: /share/mul2dsp.v
+Parsing Verilog input from `/share/mul2dsp.v' to AST representation.
+Generating RTLIL representation for module `\_80_mul'.
+Generating RTLIL representation for module `\_90_soft_mul'.
+Successfully finished Verilog frontend.
+
+2.22.2. Executing Verilog-2005 frontend: /share/xilinx/xcu_dsp_map.v
+Parsing Verilog input from `/share/xilinx/xcu_dsp_map.v' to AST representation.
+Generating RTLIL representation for module `$__MUL27X18'.
+Successfully finished Verilog frontend.
+
+2.22.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~5 debug messages>
+
+2.23. Executing OPT_EXPR pass (perform const folding).
+
+2.24. Executing WREDUCE pass (reducing word size of cells).
+
+2.25. Executing XILINX_DSP pass (pack resources into DSPs).
+
+2.26. Executing TECHMAP pass (map to technology primitives).
+
+2.26.1. Executing Verilog-2005 frontend: /share/cmp2lut.v
+Parsing Verilog input from `/share/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+2.26.2. Executing Verilog-2005 frontend: /share/cmp2lcu.v
+Parsing Verilog input from `/share/cmp2lcu.v' to AST representation.
+Generating RTLIL representation for module `\_80_lcu_cmp_'.
+Generating RTLIL representation for module `$__CMP2LCU'.
+Successfully finished Verilog frontend.
+
+2.26.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~7 debug messages>
+
+2.27. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module bs_scratch:
+  created 0 $alu and 0 $macc cells.
+
+2.28. Executing SHARE pass (SAT-based resource sharing).
+
+2.29. Executing OPT pass (performing simple optimizations).
+
+2.29.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.29.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 154 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.29.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/6 on $pmux $procmux$1375.
+    dead port 2/6 on $pmux $procmux$1375.
+    dead port 3/6 on $pmux $procmux$1375.
+    dead port 4/6 on $pmux $procmux$1375.
+    dead port 6/6 on $pmux $procmux$1375.
+Removed 5 multiplexer ports.
+<suppressed ~290 debug messages>
+
+2.29.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+Performed a total of 0 changes.
+
+2.29.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 153 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.29.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.29.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+2.29.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.29.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+2.29.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~286 debug messages>
+
+2.29.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+Performed a total of 0 changes.
+
+2.29.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 153 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.29.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.29.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.29.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.29.16. Finished fast OPT passes. (There is nothing left to do.)
+
+2.30. Executing MEMORY pass.
+
+2.30.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 1792 transformations.
+
+2.30.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 112 transformations.
+
+2.30.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+2.30.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+2.30.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+2.30.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.30.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+Consolidating write ports of memory bs_scratch.bank[0].ram by address:
+  Merging ports 0, 1 (address \bank[0].wi).
+  Merging ports 0, 2 (address \bank[0].wi).
+  Merging ports 0, 3 (address \bank[0].wi).
+  Merging ports 0, 4 (address \bank[0].wi).
+  Merging ports 0, 5 (address \bank[0].wi).
+  Merging ports 0, 6 (address \bank[0].wi).
+  Merging ports 0, 7 (address \bank[0].wi).
+Consolidating write ports of memory bs_scratch.bank[1].ram by address:
+  Merging ports 0, 1 (address \bank[0].wi).
+  Merging ports 0, 2 (address \bank[0].wi).
+  Merging ports 0, 3 (address \bank[0].wi).
+  Merging ports 0, 4 (address \bank[0].wi).
+  Merging ports 0, 5 (address \bank[0].wi).
+  Merging ports 0, 6 (address \bank[0].wi).
+  Merging ports 0, 7 (address \bank[0].wi).
+Consolidating write ports of memory bs_scratch.bank[2].ram by address:
+  Merging ports 0, 1 (address \bank[0].wi).
+  Merging ports 0, 2 (address \bank[0].wi).
+  Merging ports 0, 3 (address \bank[0].wi).
+  Merging ports 0, 4 (address \bank[0].wi).
+  Merging ports 0, 5 (address \bank[0].wi).
+  Merging ports 0, 6 (address \bank[0].wi).
+  Merging ports 0, 7 (address \bank[0].wi).
+Consolidating write ports of memory bs_scratch.bank[3].ram by address:
+  Merging ports 0, 1 (address \bank[0].wi).
+  Merging ports 0, 2 (address \bank[0].wi).
+  Merging ports 0, 3 (address \bank[0].wi).
+  Merging ports 0, 4 (address \bank[0].wi).
+  Merging ports 0, 5 (address \bank[0].wi).
+  Merging ports 0, 6 (address \bank[0].wi).
+  Merging ports 0, 7 (address \bank[0].wi).
+
+2.30.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+2.30.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 32 unused cells and 32 unused wires.
+<suppressed ~33 debug messages>
+
+2.30.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.31. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.32. Executing MEMORY_LIBMAP pass (mapping memories to cells).
+found attribute 'ram_style = block' on memory bs_scratch.bank[1].ram, forced mapping to block RAM
+mapping memory bs_scratch.bank[1].ram via $__XILINX_BLOCKRAM_TDP_
+found attribute 'ram_style = block' on memory bs_scratch.bank[2].ram, forced mapping to block RAM
+mapping memory bs_scratch.bank[2].ram via $__XILINX_BLOCKRAM_TDP_
+found attribute 'ram_style = block' on memory bs_scratch.bank[3].ram, forced mapping to block RAM
+mapping memory bs_scratch.bank[3].ram via $__XILINX_BLOCKRAM_TDP_
+found attribute 'ram_style = block' on memory bs_scratch.bank[0].ram, forced mapping to block RAM
+mapping memory bs_scratch.bank[0].ram via $__XILINX_BLOCKRAM_TDP_
+<suppressed ~2420 debug messages>
+
+2.33. Executing TECHMAP pass (map to technology primitives).
+
+2.33.1. Executing Verilog-2005 frontend: /share/xilinx/lutrams_xc5v_map.v
+Parsing Verilog input from `/share/xilinx/lutrams_xc5v_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_DP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_QP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_OP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_SDP_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_64X8SW_'.
+Generating RTLIL representation for module `$__XILINX_LUTRAM_32X16DR8_'.
+Successfully finished Verilog frontend.
+
+2.33.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~9 debug messages>
+
+2.34. Executing TECHMAP pass (map to technology primitives).
+
+2.34.1. Executing Verilog-2005 frontend: /share/xilinx/brams_xcu_map.v
+Parsing Verilog input from `/share/xilinx/brams_xcu_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_TDP_'.
+Generating RTLIL representation for module `$__XILINX_BLOCKRAM_SDP_'.
+Successfully finished Verilog frontend.
+
+2.34.2. Continuing TECHMAP pass.
+Using template $paramod$8d68cb11570e065d60698fa6f6998c3e0d716a7b$__XILINX_BLOCKRAM_TDP_ for cells of type $__XILINX_BLOCKRAM_TDP_.
+No more expansions possible.
+<suppressed ~63 debug messages>
+
+2.35. Executing TECHMAP pass (map to technology primitives).
+
+2.35.1. Executing Verilog-2005 frontend: /share/xilinx/urams_map.v
+Parsing Verilog input from `/share/xilinx/urams_map.v' to AST representation.
+Generating RTLIL representation for module `$__XILINX_URAM_'.
+Generating RTLIL representation for module `$__XILINX_URAM_SP_'.
+Successfully finished Verilog frontend.
+
+2.35.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+2.36. Executing OPT pass (performing simple optimizations).
+
+2.36.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+<suppressed ~64 debug messages>
+
+2.36.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 37 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.36.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.36.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 0 unused cells and 384 unused wires.
+<suppressed ~1 debug messages>
+
+2.36.5. Finished fast OPT passes.
+
+2.37. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+2.38. Executing OPT pass (performing simple optimizations).
+
+2.38.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.38.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 37 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.38.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \bs_scratch..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~30 debug messages>
+
+2.38.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \bs_scratch.
+Performed a total of 0 changes.
+
+2.38.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 37 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Removed a total of 0 cells.
+
+2.38.6. Executing OPT_SHARE pass.
+
+2.38.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.38.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+
+2.38.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+
+2.38.10. Finished fast OPT passes. (There is nothing left to do.)
+
+2.39. Executing XILINX_SRL pass (Xilinx shift register extraction).
+
+2.40. Executing TECHMAP pass (map to technology primitives).
+
+2.40.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.40.2. Executing Verilog-2005 frontend: /share/xilinx/arith_map.v
+Parsing Verilog input from `/share/xilinx/arith_map.v' to AST representation.
+Generating RTLIL representation for module `\_80_xilinx_lcu'.
+Generating RTLIL representation for module `\_80_xilinx_alu'.
+Successfully finished Verilog frontend.
+
+2.40.3. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dffe.
+Using template $paramod$constmap:b979db1a818029fd3fc0f1998fabaddbd9590b8f$paramod$ac1003bef2e5d2a675e5cf757480b4d9c13d77ec\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+No more expansions possible.
+<suppressed ~316 debug messages>
+
+2.41. Executing OPT pass (performing simple optimizations).
+
+2.41.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module bs_scratch.
+<suppressed ~6 debug messages>
+
+2.41.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\bs_scratch'.
+Computing hashes of 910 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+Computing hashes of 908 cells of `\bs_scratch'.
+Finding duplicate cells in `\bs_scratch'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+2.41.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+2.41.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \bs_scratch..
+Removed 320 unused cells and 15 unused wires.
+<suppressed ~321 debug messages>
+
+2.41.5. Finished fast OPT passes.
+
+2.42. Executing TECHMAP pass (map to technology primitives).
+
+2.42.1. Executing Verilog-2005 frontend: /share/techmap.v
+Parsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+2.42.2. Executing Verilog-2005 frontend: /share/xilinx/cells_map.v
+Parsing Verilog input from `/share/xilinx/cells_map.v' to AST representation.
+Generating RTLIL representation for module `$__SHREG_'.
+Generating RTLIL representation for module `$__XILINX_SHREG_'.
+Generating RTLIL representation for module `$__XILINX_MUXF78'.
+Successfully finished Verilog frontend.
+
+2.42.3. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~80 debug messages>
+
+2.43. Executing DFFLEGALIZE pass (convert FFs and LATCHes to types supported by the target).
+
+2.44. Executing TECHMAP pass (map to technology primitives).
+
+2.44.1. Executing Verilog-2005 frontend: /share/xilinx/ff_map.v
+Parsing Verilog input from `/share/xilinx/ff_map.v' to AST representation.
+Generating RTLIL representation for module `$_DFFE_NP0P_'.
+Generating RTLIL representation for module `$_DFFE_PP0P_'.
+Generating RTLIL representation for module `$_DFFE_NP1P_'.
+Generating RTLIL representation for module `$_DFFE_PP1P_'.
+Generating RTLIL representation for module `$_DFFSRE_NPPP_'.
+Generating RTLIL representation for module `$_DFFSRE_PPPP_'.
+Generating RTLIL representation for module `$_SDFFE_NP0P_'.
+Generating RTLIL representation for module `$_SDFFE_PP0P_'.
+Generating RTLIL representation for module `$_SDFFE_NP1P_'.
+Generating RTLIL representation for module `$_SDFFE_PP1P_'.
+Generating RTLIL representation for module `$_DLATCH_NP0_'.
+Generating RTLIL representation for module `$_DLATCH_PP0_'.
+Generating RTLIL representation for module `$_DLATCH_NP1_'.
+Generating RTLIL representation for module `$_DLATCH_PP1_'.
+Generating RTLIL representation for module `$_DLATCH_NPP_'.
+Generating RTLIL representation for module `$_DLATCH_PPP_'.
+Successfully finished Verilog frontend.
+
+2.44.2. Continuing TECHMAP pass.
+Using template $paramod$_SDFFE_PP0P_\_TECHMAP_WIREINIT_Q_=1'x for cells of type $_SDFFE_PP0P_.
+No more expansions possible.
+<suppressed ~30 debug messages>
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module bs_scratch...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== bs_scratch ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      154 wires
+     4402 wire bits
+       27 public wires
+      850 public wire bits
+       10 ports
+      259 port bits
+      585 cells
+      563   $_MUX_
+        2   $_NOT_
+        4   $_OR_
+       16   RAMB36E2
+        3 submodules
+        3   FDRE
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      585 bs_scratch
+
+        +----------Count including submodules.
+        | 
+      154 wires
+     4402 wire bits
+       27 public wires
+      850 public wire bits
+       10 ports
+      259 port bits
+        - memories
+        - memory bits
+        - processes
+      585 cells
+      563   $_MUX_
+        2   $_NOT_
+        4   $_OR_
+       16   RAMB36E2
+        3 submodules
+        3   FDRE
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 053939295c, time: 9.26s, user: 9.26s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 63% 18x read_verilog (5 sec), 20% 8x techmap (1 sec), ...

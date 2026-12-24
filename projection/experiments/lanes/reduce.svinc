@@ -1,0 +1,12 @@
+logic [143:0] prev_sum;
+integer ts, tv, blocked;
+always @(posedge clk) begin
+ prev_sum<=sum;
+ if(rst_n && bs_projection.executing) begin
+  ts<=ts+$countones(prev_sum^sum);
+  if(a1) tv<=tv+1;
+  if(y_valid && !y_ready) blocked<=blocked+1;
+  assert(used+{2'b0,a1}<=4);
+ end
+end
+final $display("RED %0d %0d %0d",ts,tv,blocked);

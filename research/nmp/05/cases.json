@@ -1,0 +1,218 @@
+{
+  "19_N30_off": {
+    "hash_trace": "07c0056372d5f23f4439104d60819e701a4143f083ce305496287696e6c71e72",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 453,
+    "per_tile_slice": [
+      [
+        764,
+        762,
+        870,
+        740
+      ]
+    ],
+    "hit_bursts": 0,
+    "policy": "N30",
+    "position": 19,
+    "mask": "off"
+  },
+  "19_N30_hot": {
+    "hash_trace": "7fb9f1eff28ad2fbefbc87aa744bfcd525e0f496884d10311828d9cac8c1d630",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 453,
+    "per_tile_slice": [
+      [
+        764,
+        762,
+        870,
+        740
+      ]
+    ],
+    "hit_bursts": 792,
+    "policy": "N30",
+    "position": 19,
+    "mask": "hot"
+  },
+  "19_N30_random": {
+    "hash_trace": "00ce786a98a06930049c6552bfc20cd83f95eb992433fe5a373e9b0d26e20894",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 453,
+    "per_tile_slice": [
+      [
+        764,
+        762,
+        870,
+        740
+      ]
+    ],
+    "hit_bursts": 742,
+    "policy": "N30",
+    "position": 19,
+    "mask": "random"
+  },
+  "19_D4_off": {
+    "hash_trace": "258fd7e60bcc435bda5a4ae91016373f1aea51eec9111a8529dc49e42990b80d",
+    "bursts": 4160,
+    "groups": 16,
+    "entries": 32,
+    "per_tile_slice": [
+      [
+        1040,
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "hit_bursts": 0,
+    "policy": "D4",
+    "position": 19,
+    "mask": "off"
+  },
+  "19_D4_hot": {
+    "hash_trace": "c4acccded4f9ae1aa892087e0beaaad505d626f3127560caebc00e146dffa5c7",
+    "bursts": 4160,
+    "groups": 16,
+    "entries": 32,
+    "per_tile_slice": [
+      [
+        1040,
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "hit_bursts": 1008,
+    "policy": "D4",
+    "position": 19,
+    "mask": "hot"
+  },
+  "19_D4_random": {
+    "hash_trace": "e2d4097cf18b29ee8eab2ddd2c1c940e588e81a5175ad73e0a7b4418aee6b6d4",
+    "bursts": 4160,
+    "groups": 16,
+    "entries": 32,
+    "per_tile_slice": [
+      [
+        1040,
+        1040,
+        1040,
+        1040
+      ]
+    ],
+    "hit_bursts": 1008,
+    "policy": "D4",
+    "position": 19,
+    "mask": "random"
+  },
+  "31_N30_off": {
+    "hash_trace": "e33eb13dc1adee6c8b7057e651961f3b3cf192cb16fe311e86bea1467ab421b7",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 452,
+    "per_tile_slice": [
+      [
+        748,
+        714,
+        864,
+        810
+      ]
+    ],
+    "hit_bursts": 0,
+    "policy": "N30",
+    "position": 31,
+    "mask": "off"
+  },
+  "31_N30_hot": {
+    "hash_trace": "b412f5ba367393a0d17e20fe820dd1bd9f4ff124bcdee38cf6c8cb88eda57f91",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 452,
+    "per_tile_slice": [
+      [
+        748,
+        714,
+        864,
+        810
+      ]
+    ],
+    "hit_bursts": 772,
+    "policy": "N30",
+    "position": 31,
+    "mask": "hot"
+  },
+  "31_N30_random": {
+    "hash_trace": "ba8c225d10b0a87ef0d8c0776065d3ccd27b007ae50beb6ce53f0f5d8c9fc5da",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 452,
+    "per_tile_slice": [
+      [
+        748,
+        714,
+        864,
+        810
+      ]
+    ],
+    "hit_bursts": 726,
+    "policy": "N30",
+    "position": 31,
+    "mask": "random"
+  },
+  "43_N30_off": {
+    "hash_trace": "cac2b923ef91df64bbbb61f11ac9f4abf5dcfcbf5c91f3273965750f4bb52d7f",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 419,
+    "per_tile_slice": [
+      [
+        838,
+        880,
+        676,
+        742
+      ]
+    ],
+    "hit_bursts": 0,
+    "policy": "N30",
+    "position": 43,
+    "mask": "off"
+  },
+  "43_N30_hot": {
+    "hash_trace": "380e1af730020cb5a27f3ac310ba6fe7df7260eaf76b9e545ff3e4f7dee43b25",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 419,
+    "per_tile_slice": [
+      [
+        838,
+        880,
+        676,
+        742
+      ]
+    ],
+    "hit_bursts": 852,
+    "policy": "N30",
+    "position": 43,
+    "mask": "hot"
+  },
+  "43_N30_random": {
+    "hash_trace": "f45ae3d2cc830df49bbe30c98009bd9d4cba67f924226cfb2c0df15ccf6c1cf3",
+    "bursts": 3136,
+    "groups": 16,
+    "entries": 419,
+    "per_tile_slice": [
+      [
+        838,
+        880,
+        676,
+        742
+      ]
+    ],
+    "hit_bursts": 734,
+    "policy": "N30",
+    "position": 43,
+    "mask": "random"
+  }
+}

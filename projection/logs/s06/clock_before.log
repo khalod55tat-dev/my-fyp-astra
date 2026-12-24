@@ -1,0 +1,13 @@
+FAIL OOC accepted or mutated output for Inf
+FAIL OOC accepted or mutated output for NaN
+FAIL OOC accepted or mutated output for 1e999
+FAIL OOC accepted or mutated output for 0.00001
+FAIL DC period guard Inf (invalid command name "define_design_lib")
+FAIL DC period guard NaN (invalid command name "define_design_lib")
+FAIL DC period guard 1e999 (invalid command name "define_design_lib")
+clock guard failures 7
+    while executing
+"error "clock guard failures $errors""
+    invoked from within
+"if {$errors || $edits!=1} {error "clock guard failures $errors"}"
+    (file "targets/clocks_20261223.tcl" line 42)

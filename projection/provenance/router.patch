@@ -1,0 +1,54 @@
+--- a/rtl/bs_router.sv
++++ b/rtl/bs_router.sv
+@@ -63,13 +63,16 @@
+   wire   rfire  = rvalid && rready;
+   assign r_done = rfire && rlast;
+ 
++  // Queue contents are valid only via cnt. Keep the RAM write synchronous.
++  always_ff @(posedge clk) if (rst_n && tq_push) q[wp] <= tq_tag;
++
+   always_ff @(posedge clk or negedge rst_n) begin
+     if (!rst_n) begin
+       wp <= '0; rp <= '0; cnt <= '0; bi <= '0; o_valid <= 1'b0; err <= 1'b0;
+       o_kind <= '0; o_data <= '0; o_pt <= '0; o_col <= '0; o_beat <= '0; o_row <= '0; o_tau <= '0; o_gend <= 1'b0;
+     end else begin
+       if (start) err <= 1'b0;
+-      if (tq_push) begin q[wp] <= tq_tag; wp <= wp + 1'b1; end
++      if (tq_push) wp <= wp + 1'b1;
+       cnt <= cnt + $bits(cnt)'(tq_push) - $bits(cnt)'(rfire && rlast);
+       if (o_valid && o_ready) o_valid <= 1'b0;
+       if (rvalid && cnt == 0) err <= 1'b1;
+@@ -85,4 +88,33 @@
+       end
+     end
+   end
++`ifdef BS_ASSERT
++  // No read/write alias on an accepted return and push. Old RAM contents
++  // after reset are unreachable until corresponding tags have been written.
++  logic [QW:0] shadow_count;
++  logic held;
++  logic [170:0] held_payload;
++  wire [170:0] label_payload = {o_kind,o_data,o_pt,o_col,o_beat,o_row,o_tau,o_gend};
++  always_ff @(posedge clk or negedge rst_n) begin
++    if (!rst_n) begin
++      shadow_count <= '0;
++      held <= 1'b0;
++      held_payload <= '0;
++    end else begin
++      assert (cnt == shadow_count && int'(cnt) <= OUT);
++      assert ((wp - rp) == cnt[QW-1:0]);
++      assert (!tq_push || !tq_full);
++      assert (!rfire || cnt != 0);
++      assert (!(tq_push && rfire && (wp == rp)));
++      if (held) assert (o_valid && label_payload == held_payload);
++      held <= o_valid && !o_ready;
++      held_payload <= label_payload;
++      case ({tq_push,r_done})
++        2'b10: shadow_count <= shadow_count + 1'b1;
++        2'b01: shadow_count <= shadow_count - 1'b1;
++        default: shadow_count <= shadow_count;
++      endcase
++    end
++  end
++`endif
+ endmodule

@@ -1,0 +1,15 @@
+phase,operation,cycles
+pre_qkv,"rmsnorm (sum sq + rsqrt, scale·γ, max)",184
+pre_qkv,quantise x (INT8),80
+post_qkv,final scale y (4096),272
+post_qkv,q/k head RMSNorm (24 heads),440
+post_qkv,"RoPE q, k",208
+post_qkv,"quantise q, k, v (INT8, per head)",272
+attn,quantise attn out (INT8),144
+post_o,final scale + residual add,80
+post_o,rmsnorm,184
+post_o,quantise x (INT8),80
+post_gu,final scale y (6144),400
+post_gu,SiLU(g)·u (+ max),208
+post_gu,quantise (INT8),208
+post_down,final scale + residual add,80

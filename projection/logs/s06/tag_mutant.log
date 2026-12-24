@@ -1,0 +1,3 @@
+  always_ff @(posedge clk) if (rst_n && tq_push && !r_done) q[wp] <= tq_tag;
+  what():  metadata
+PASS scoreboard rejected dropped simultaneous tag write

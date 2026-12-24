@@ -1,0 +1,8 @@
+main 52 exact
+bank 16 exact
+extra 16 exact
+head 2 exact
+layers 27 exact
+guard 26 exact
+fallback 14 exact
+guardcheck 19 exact

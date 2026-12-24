@@ -1,0 +1,17 @@
+# What the evidence permits on 20 December 2026
+
+**Research question.** With the same activation-selected addresses, arithmetic, memory image and storage, when does moving selection, accumulation and ranking across a finite link pay for the cost of returning results? What changes when the admission counter is attached to an observable burst completion?
+
+## Direct challenges to priority
+
+| Primary work | What it already establishes | Boundary for BitSieve |
+|---|---|---|
+| [GRINQH, arXiv 2606.23419](https://arxiv.org/abs/2606.23419), abstract | Activation magnitudes can grade the precision of weight channels dynamically during decoding. | Do not claim the magnitude rule or multilevel weight selection as novel. Here selection determines which resident pairs cross a modeled port and how the identical plan fares on either side of a link. |
+| [Simó Muñoz and Guidi, SC26 poster summary](https://sc26.supercomputing.org/proceedings/posters/poster_files/src_post129s2-file3.pdf), pp. 1–2 | Bank-level PIM already exploits activation-aware column alignment and query-guided KV selection. The bank-group column union controls work. PIM performance is simulated, the H200 comparison measured. | BitSieve reselects base and residual columns per activation vector, has four controller-side streams, no lockstep bank execution and no KV pruning. Its matched host control addresses a different comparison. Do not generalize their reported ratios to this setup. |
+| [Kang et al., LATTIX](https://spice.cs.umd.edu/2026_papers/LATTIX.pdf), abstract and §I | A PIM engine already supports runtime activation pruning and weight pruning with structured 2-of-4 selection in a speculative draft model. | Runtime pruning close to memory is prior art. BitSieve evaluates ordinary one-token decoding and variable counts within 128-column groups at a fixed vector budget. |
+| [NeuPIMs](https://arxiv.org/abs/2403.00579) | Heterogeneous PIM and NPU scheduling for bandwidth-intensive attention and other LLM stages has precedent. | Single-cluster placement and a shared DDR endpoint are a modeling choice. Do not claim moving attention itself. |
+| [AMD UG1085, interface table](https://docs.amd.com/r/en-US/ug1085-zynq-ultrascale-trm/Functional-Description) and [PL–PS specifics](https://docs.amd.com/r/en-US/ug1085-zynq-ultrascale-trm/PL-PS-Interface-Specifics) | HP port widths include 128 bits. HP1 and HP2 share XPI 4. | Four logical 128-bit channels do not establish four independent controller paths. Ordinary KV260 PL traffic still traverses external PS DDR. No physical near-DRAM or in-DRAM placement is demonstrated. |
+
+These sources were checked for overlap, without reimplementing their systems. GRINQH was available via its indexed abstract. The SC26 item is a short poster summary. This search does not establish priority.
+
+**Defensible contribution for the report.** A reproducible placement study of an activation-steered Qwen decoder that holds selected weight bytes fixed, tracks host and DDR traffic independently, and exposes the dependence of speed and competing-client latency on the credit-return boundary. Pair reassembly, the result packer and the 64-byte versus ordered 256-byte completion comparison provide an auditable implementation hypothesis. No individual component is claimed as a first. The 6.4 GB/s case is a controlled operating point and must not be presented as measured KV260 performance.

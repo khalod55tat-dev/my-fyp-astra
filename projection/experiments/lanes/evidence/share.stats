@@ -1,0 +1,2 @@
+share PASS 76 exact comparisons to S05-direct.csv {'slice_cycles': 8906324, 'operands': 5822976, 'drain': 454656, 'first': 176128, 'reduce': 184320, 'x_reads': 35625296, 'y_reads': 71250592, 'x_flips': 712308, 'y_flips': 34153649, 'rr_flips': 18675632, 'sum_flips': 6686532, 'valid_sum': 46080, 'y_stall': 27974}
+share PASS boundary chain faults race

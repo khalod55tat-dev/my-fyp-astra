@@ -1,0 +1,7 @@
+one.trace RoBaRaCoCh {'cycles': 37, 'num_read_reqs': 1, 'row_hits': 0, 'row_misses': 1, 'row_conflicts': 0, 'avg_read_latency': 37.0}
+D4.trace RoBaRaCoCh {'cycles': 88354, 'num_read_reqs': 16640, 'row_hits': 16484, 'row_misses': 141, 'row_conflicts': 15, 'avg_read_latency': 189.815689}
+N30.trace RoBaRaCoCh {'cycles': 62193, 'num_read_reqs': 12544, 'row_hits': 12348, 'row_misses': 115, 'row_conflicts': 81, 'avg_read_latency': 178.626587}
+D4.trace ChRaBaRoCo {'cycles': 108704, 'num_read_reqs': 16640, 'row_hits': 16485, 'row_misses': 12, 'row_conflicts': 143, 'avg_read_latency': 228.945312}
+N30.trace ChRaBaRoCo {'cycles': 84937, 'num_read_reqs': 12544, 'row_hits': 12348, 'row_misses': 9, 'row_conflicts': 187, 'avg_read_latency': 236.54863}
+D4.trace MOP4CLXOR {'cycles': 70040, 'num_read_reqs': 16640, 'row_hits': 14759, 'row_misses': 841, 'row_conflicts': 1040, 'avg_read_latency': 156.708359}
+N30.trace MOP4CLXOR {'cycles': 52481, 'num_read_reqs': 12544, 'row_hits': 10272, 'row_misses': 988, 'row_conflicts': 1284, 'avg_read_latency': 156.94101}

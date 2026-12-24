@@ -1,0 +1,4 @@
+read_verilog -sv rtl/bs_scratch.sv
+synth_xilinx -family xcup -top bs_scratch -noiopad -noclkbuf -run begin:map_luts
+check -assert
+stat

@@ -1,0 +1,3 @@
+*.npz
+*.safetensors
+__pycache__/

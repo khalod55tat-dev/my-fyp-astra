@@ -1,0 +1,57 @@
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections
+PASS qkv_N30 seed=1 scenario=0 exec=16151 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=3 exec=16156 bursts=3136 R=50176 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=1987 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=4 exec=401 bursts=10 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=7 exec=416 bursts=18 R=16 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=8 exec=401 bursts=10 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=5 exec=4500 bursts=64 R=0 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=9 exec=4500 bursts=4 R=0 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=10 exec=4500 bursts=64 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS coordinated mid-job reset
+PASS few_cap seed=3 scenario=0 exec=2049 bursts=128 R=2048 checked_rows=2048
+PASS down_S25 seed=3 scenario=0 exec=21241 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25_cap seed=4 scenario=0 exec=6829 bursts=1080 R=17280 checked_rows=1024
+PASS empty seed=5 scenario=0 exec=17005 bursts=3120 R=49920 checked_rows=2048
+PASS empty_cap seed=6 scenario=0 exec=1080 bursts=0 R=0 checked_rows=2048
+PASS few seed=7 scenario=0 exec=29148 bursts=3136 R=50176 checked_rows=2048
+PASS few_cap seed=8 scenario=0 exec=2038 bursts=128 R=2048 checked_rows=2048
+PASS gu_syn_D4 seed=9 scenario=0 exec=59872 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_N30 seed=10 scenario=0 exec=45849 bursts=9408 R=150528 checked_rows=6144
+PASS max_plan seed=11 scenario=0 exec=80640 bursts=16640 R=266240 checked_rows=2048
+PASS o_D4 seed=12 scenario=0 exec=21095 bursts=4160 R=66560 checked_rows=1024
+PASS o_N30 seed=13 scenario=0 exec=16831 bursts=3136 R=50176 checked_rows=1024
+PASS o_N40 seed=14 scenario=0 exec=21554 bursts=4160 R=66560 checked_rows=1024
+PASS qkv_D4 seed=15 scenario=0 exec=20705 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N30 seed=16 scenario=0 exec=16195 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N40 seed=17 scenario=0 exec=20749 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_full_syn_D4 seed=18 scenario=0 exec=40430 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_N30 seed=19 scenario=0 exec=31156 bursts=6272 R=100352 checked_rows=4096
+PASS random seed=20 scenario=0 exec=16164 bursts=3136 R=50176 checked_rows=2048
+PASS random_cap seed=21 scenario=0 exec=11705 bursts=2192 R=35072 checked_rows=2048
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections
+PASS quarantine race 1
+PASS few_cap seed=1 scenario=0 exec=2136 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 2
+PASS few_cap seed=1 scenario=0 exec=2136 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 3
+PASS few_cap seed=1 scenario=0 exec=2136 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 4
+PASS few_cap seed=1 scenario=0 exec=2136 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 5
+PASS few_cap seed=1 scenario=0 exec=2136 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 6
+PASS few_cap seed=1 scenario=0 exec=2136 bursts=128 R=2048 checked_rows=2048
+PASS driver qkv_N30 rc=1 rows=0
+PASS driver qkv_N30 rc=3 rows=0
+PASS driver qkv_N30 rc=-4 rows=0
+PASS driver qkv_N30 rc=0 rows=2048
+PASS driver down_S25 rc=0 rows=1024
+PASS driver gu_syn_D4 rc=0 rows=6144
+PASS driver max_plan rc=0 rows=2048

@@ -1,0 +1,64 @@
+--- a/src/ramulator/frontend/impl/memory_trace/loadstore_trace.cpp
++++ b/src/ramulator/frontend/impl/memory_trace/loadstore_trace.cpp
+@@ -36,18 +36,50 @@
+     m_logger.info(fmt::format("Loaded {} lines.", m_trace.size()));
+   };
+ 
+-  size_t reads_pending = 0;
++  // Study 01. Zero depth preserves the original drain-only replay.
++  size_t reads_pending = 0, retired = 0, step = 0, free_at = 0;
++  size_t blocked = 0, rejected = 0, last_callback = 0, peak = 0;
++  const size_t depth = getenv("BS_DEPTH") ? std::stoul(getenv("BS_DEPTH")) : 0;
++  const size_t interval = getenv("BS_INTERVAL") ? std::stoul(getenv("BS_INTERVAL")) : 5;
++  std::vector<unsigned char> ready;
++  ~LoadStoreTrace() override {
++    if (depth) std::cout << "FLOW " << step << " " << last_callback << " " << retired
++      << " " << reads_pending << " " << blocked << " " << rejected << " " << peak << std::endl;
++  }
+   void tick() override {
++    ++step;
++    if (depth) {
++      if (ready.empty()) ready.resize(m_trace_length);
++      // Return one reserved line to the ordered consumer when it can start.
++      if (retired < m_trace_count && ready[retired] && step >= free_at) {
++        ++retired;
++        free_at = step + interval;
++      }
++      if (m_trace_count < m_trace_length && m_trace_count - retired >= depth) {
++        ++blocked;
++        return;
++      }
++    }
+     if (m_trace_count >= m_trace_length) return;
+     const Trace& t = m_trace[m_curr_trace_idx];
+     Request req(t.addr, t.is_write ? Request::Type::Write : Request::Type::Read);
+     req.size_bytes = m_memory_system->get_tx_bytes();
+-    if (!t.is_write) req.callback = [this](Request&){ --reads_pending; };
++    if (t.is_write || req.size_bytes != 64 || t.addr % 64)
++      throw std::runtime_error("requires aligned 64B reads");
++    req.callback = [this, i=m_trace_count](Request&){
++      if (!reads_pending || (depth && ready.at(i))) throw std::runtime_error("bad completion");
++      --reads_pending;
++      if (depth) ready[i] = 1;
++      last_callback = step;
++    };
+     bool request_sent = m_memory_system->send(req);
+     if (request_sent) {
+       if (!t.is_write) ++reads_pending;
+       m_curr_trace_idx = (m_curr_trace_idx + 1) % m_trace_length;
+       m_trace_count++;
++      peak = std::max(peak, m_trace_count-retired);
++    } else {
++      ++rejected;
+     }
+   };
+ 
+@@ -111,7 +143,7 @@
+   };
+ 
+   bool is_finished() override {
+-    return m_trace_count >= m_trace_length && reads_pending == 0;
++    return m_trace_count >= m_trace_length && reads_pending == 0 && (!depth || retired == m_trace_length);
+   };
+ };
+ 

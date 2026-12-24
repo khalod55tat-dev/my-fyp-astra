@@ -1,0 +1,1 @@
+mask PASS 76 exact comparisons to S05-pins.csv {'slice_cycles': 8854800, 'operands': 5822976, 'drain': 454656, 'first': 176128, 'reduce': 184320, 'x_reads': 5822976, 'y_reads': 1851392, 'x_flips': 545068, 'y_flips': 24748195, 'rr_flips': 10545292, 'sum_flips': 2695848, 'valid_sum': 46080, 'y_stall': 0}

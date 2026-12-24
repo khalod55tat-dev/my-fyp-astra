@@ -1,0 +1,25 @@
+patching file INTEGRATION.md
+patching file README.md
+patching file asic/dc.tcl
+patching file asic/vcs.sh
+patching file fpga/attach.tcl
+patching file fpga/ooc.tcl
+patching file host/image_20261223.h
+patching file restore.py
+patching file sim/audit_20261223.py
+patching file sim/image_20261223.cpp
+patching file sim/image_20261223.sh
+patching file sim/lane_20261223.sh
+patching file sim/lane_20261223.sv
+patching file sim/matched.sh
+patching file sim/reset_20261223.sv
+patching file targets/guard_20261223.tcl
+patching file rtl/bs_lanes.sv
+patching file /tmp/tmpu2gfp94n/bs_lanes.sv (read from core/rtl/bs_lanes.sv)
+patching file /tmp/tmpu2gfp94n/share.sv (read from /tmp/tmpu2gfp94n/bs_lanes.sv)
+patching file /tmp/tmpu2gfp94n/ce.sv (read from /tmp/tmpu2gfp94n/bs_lanes.sv)
+patching file /tmp/tmpu2gfp94n/both.sv (read from /tmp/tmpu2gfp94n/bs_lanes.sv)
+patching file /tmp/tmpu2gfp94n/mask.sv (read from /tmp/tmpu2gfp94n/bs_lanes.sv)
+PASS direct 76 jobs 184320 rows
+PASS pins 76 jobs 184320 rows
+PASS restored profile, reverse patch, isolated alternatives and archived comparisons

@@ -1,0 +1,1 @@
+PASS scratch model cycles=82768 coincident word reads/writes=8197 four-lane stores=10000 final words=16384

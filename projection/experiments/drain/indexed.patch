@@ -1,0 +1,41 @@
+--- base/rtl/bs_lanes.sv	2026-12-21 08:14:53.454557874 +0000
++++ indexed/rtl/bs_lanes.sv	2026-12-21 08:17:28.515049870 +0000
+@@ -61,7 +61,7 @@
+   output logic [31:0]   stall_cnt,
+   output logic [31:0]   beat_cnt
+ );
+-  localparam int L = 64, AW = 24, YW = 36;   // v4: one 24-b accumulator a = 16*acc0 + acc1 per row
++  localparam int L = 64, AW = 22, YW = 36;   // Projection: one 22-b accumulator a = 16*acc0 + acc1 per row
+ 
+   // ---------------- x / tier RAM (registered read). Run 22: 4 banks of 1024 x 10 b (bank = column mod 4), so the
+   // front-end can write a whole 4-column tier word per cycle (x_we4); the 1-column port x_we is kept for testbenches.
+@@ -188,13 +188,17 @@
+   assign s8r[0] = s8m0[dra]; assign s8r[1] = s8m1[dra]; assign s8r[2] = s8m2[dra]; assign s8r[3] = s8m3[dra];
+   logic        e1_v, e2_v, e3_v; logic [7:0] e1_a, e2_a, e3_a; logic e1_p, e2_p, e3_p, e1_f, e2_f, e3_f;
+   logic [11:0] e1_t, e2_t, e3_t;
+-  logic signed [24:0] e1_av [0:3];
++  logic signed [AW:0] e1_av [0:3];
+   logic        [7:0]  e1_s8 [0:3];
+-  logic signed [32:0] e2_pr [0:3];
++  logic signed [AW+8:0] e2_pr [0:3];
+   genvar gk;
+   generate for (gk = 0; gk < 4; gk++) begin : g_mul
+     wire [3:0] m = dc[3:0];
+-    wire signed [AW-1:0] a0 = fr0[dbank][dc[7:4]] ? $signed(d0w[AW*(16*gk) + AW*m +: AW]) : '0;
++    wire signed [AW-1:0] drain_word [0:15];
++    for (genvar j = 0; j < 16; j++) begin : g_word
++      assign drain_word[j] = d0w[AW*(16*gk+j) +: AW];
++    end
++    wire signed [AW-1:0] a0 = fr0[dbank][dc[7:4]] ? drain_word[m] : '0;
+     wire [3:0] mb = (FAULT == 8) ? m + 4'd1 : m;
+     always_ff @(posedge clk) begin
+       e1_av[gk] <= {a0[AW-1], a0};
+@@ -224,7 +228,7 @@
+       wire [YW-1:0] yo = e2_f ? '0 : yrd[gp][gq];
+       always_ff @(posedge clk) begin
+         yrd[gp][gq] <= ym[ra];
+-        if (e2_v && e2_p == gp) ym[e2_a] <= yo + {{(YW-33){e2_pr[gq][32]}}, e2_pr[gq]};
++        if (e2_v && e2_p == gp) ym[e2_a] <= yo + {{(YW-AW-9){e2_pr[gq][AW+8]}}, e2_pr[gq]};
+       end
+     end
+   end endgenerate

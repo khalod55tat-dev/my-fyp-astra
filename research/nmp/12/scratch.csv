@@ -1,0 +1,16 @@
+name,base,size,end_excl,port
+response,0,8192,8192,4 ordered queues; 8 burst slots each
+fifo,8192,1024,9216,4 x 4 lines; 16 B per slice per cycle
+control,9216,4096,13312,"tags, counters, unit boundaries and owner state"
+vector,13312,16384,29696,reserved for vector tables and scratch
+x,29696,4096,33792,4 bytes/cycle on each of two passes
+plan,33792,16512,50304,one 32-bit entry per cycle
+operand,50432,32768,83200,per-slice replica with activation and tier
+group,83200,24576,107776,32 x 24-bit 1R1W banks per copy; 22 live bits
+partial,107776,40960,148736,4 x 40-bit 1R1W banks per copy; 36 live bits
+output,148736,27648,176384,4 x 36-bit words/cycle; reused for greedy retirement
+scale,176384,8192,184576,16 B writes and 4 B drain reads on different copies
+head_scale,184576,4096,188672,FP16 scales; two tile parities
+planner,188672,8192,196864,activation bins and allocation scratch
+pair,196864,4096,200960,per slot 2 x 256 B planes; 128-bit write or 2 x 64-bit read
+packing,200960,128,201088,1024-bit elastic packer

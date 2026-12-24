@@ -1,0 +1,135 @@
+PASS down_S25 seed=1 scenario=0 exec=21221 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25 seed=2 scenario=0 exec=21058 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25 seed=3 scenario=0 exec=21285 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25 seed=7 scenario=0 exec=36808 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25_cap seed=1 scenario=0 exec=6898 bursts=1080 R=17280 checked_rows=1024
+PASS down_S25_cap seed=2 scenario=0 exec=6857 bursts=1080 R=17280 checked_rows=1024
+PASS down_S25_cap seed=3 scenario=0 exec=6903 bursts=1080 R=17280 checked_rows=1024
+PASS down_S25_cap seed=7 scenario=0 exec=11142 bursts=1080 R=17280 checked_rows=1024
+PASS empty seed=1 scenario=0 exec=17200 bursts=3120 R=49920 checked_rows=2048
+PASS empty seed=2 scenario=0 exec=17119 bursts=3120 R=49920 checked_rows=2048
+PASS empty seed=3 scenario=0 exec=17040 bursts=3120 R=49920 checked_rows=2048
+PASS empty seed=7 scenario=0 exec=29985 bursts=3120 R=49920 checked_rows=2048
+PASS empty_cap seed=1 scenario=0 exec=1172 bursts=0 R=0 checked_rows=2048
+PASS empty_cap seed=2 scenario=0 exec=1150 bursts=0 R=0 checked_rows=2048
+PASS empty_cap seed=3 scenario=0 exec=1190 bursts=0 R=0 checked_rows=2048
+PASS empty_cap seed=7 scenario=0 exec=2074 bursts=0 R=0 checked_rows=2048
+PASS few seed=1 scenario=0 exec=16905 bursts=3136 R=50176 checked_rows=2048
+PASS few seed=2 scenario=0 exec=16942 bursts=3136 R=50176 checked_rows=2048
+PASS few seed=3 scenario=0 exec=16836 bursts=3136 R=50176 checked_rows=2048
+PASS few seed=7 scenario=0 exec=29790 bursts=3136 R=50176 checked_rows=2048
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS few_cap seed=2 scenario=0 exec=2024 bursts=128 R=2048 checked_rows=2048
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS few_cap seed=7 scenario=0 exec=2855 bursts=128 R=2048 checked_rows=2048
+PASS gu_syn_D4 seed=1 scenario=0 exec=59955 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_D4 seed=2 scenario=0 exec=59954 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_D4 seed=3 scenario=0 exec=59961 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_D4 seed=7 scenario=0 exec=105783 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_N30 seed=1 scenario=0 exec=45936 bursts=9408 R=150528 checked_rows=6144
+PASS gu_syn_N30 seed=2 scenario=0 exec=45936 bursts=9408 R=150528 checked_rows=6144
+PASS gu_syn_N30 seed=3 scenario=0 exec=45956 bursts=9408 R=150528 checked_rows=6144
+PASS gu_syn_N30 seed=7 scenario=0 exec=80930 bursts=9408 R=150528 checked_rows=6144
+PASS max_plan seed=1 scenario=0 exec=80659 bursts=16640 R=266240 checked_rows=2048
+PASS max_plan seed=2 scenario=0 exec=80761 bursts=16640 R=266240 checked_rows=2048
+PASS max_plan seed=3 scenario=0 exec=80443 bursts=16640 R=266240 checked_rows=2048
+PASS max_plan seed=7 scenario=0 exec=141598 bursts=16640 R=266240 checked_rows=2048
+PASS o_D4 seed=1 scenario=0 exec=21011 bursts=4160 R=66560 checked_rows=1024
+PASS o_D4 seed=2 scenario=0 exec=21013 bursts=4160 R=66560 checked_rows=1024
+PASS o_D4 seed=3 scenario=0 exec=20918 bursts=4160 R=66560 checked_rows=1024
+PASS o_D4 seed=7 scenario=0 exec=36740 bursts=4160 R=66560 checked_rows=1024
+PASS o_N30 seed=1 scenario=0 exec=16887 bursts=3136 R=50176 checked_rows=1024
+PASS o_N30 seed=2 scenario=0 exec=16870 bursts=3136 R=50176 checked_rows=1024
+PASS o_N30 seed=3 scenario=0 exec=16802 bursts=3136 R=50176 checked_rows=1024
+PASS o_N30 seed=7 scenario=0 exec=29290 bursts=3136 R=50176 checked_rows=1024
+PASS o_N40 seed=1 scenario=0 exec=21602 bursts=4160 R=66560 checked_rows=1024
+PASS o_N40 seed=2 scenario=0 exec=21580 bursts=4160 R=66560 checked_rows=1024
+PASS o_N40 seed=3 scenario=0 exec=21573 bursts=4160 R=66560 checked_rows=1024
+PASS o_N40 seed=7 scenario=0 exec=37519 bursts=4160 R=66560 checked_rows=1024
+PASS qkv_D4 seed=1 scenario=0 exec=20780 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_D4 seed=2 scenario=0 exec=20689 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_D4 seed=3 scenario=0 exec=20819 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_D4 seed=7 scenario=0 exec=36373 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N30 seed=1 scenario=0 exec=16211 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=0 exec=16185 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N30 seed=3 scenario=0 exec=16206 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N30 seed=7 scenario=0 exec=28122 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N40 seed=1 scenario=0 exec=20829 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N40 seed=2 scenario=0 exec=20768 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N40 seed=3 scenario=0 exec=20749 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N40 seed=7 scenario=0 exec=36704 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_full_syn_D4 seed=1 scenario=0 exec=40359 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_D4 seed=2 scenario=0 exec=40296 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_D4 seed=3 scenario=0 exec=40344 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_D4 seed=7 scenario=0 exec=71309 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_N30 seed=1 scenario=0 exec=31294 bursts=6272 R=100352 checked_rows=4096
+PASS qkv_full_syn_N30 seed=2 scenario=0 exec=31180 bursts=6272 R=100352 checked_rows=4096
+PASS qkv_full_syn_N30 seed=3 scenario=0 exec=31193 bursts=6272 R=100352 checked_rows=4096
+PASS qkv_full_syn_N30 seed=7 scenario=0 exec=55005 bursts=6272 R=100352 checked_rows=4096
+PASS random seed=1 scenario=0 exec=16268 bursts=3136 R=50176 checked_rows=2048
+PASS random seed=2 scenario=0 exec=16252 bursts=3136 R=50176 checked_rows=2048
+PASS random seed=3 scenario=0 exec=16237 bursts=3136 R=50176 checked_rows=2048
+PASS random seed=7 scenario=0 exec=28298 bursts=3136 R=50176 checked_rows=2048
+PASS random_cap seed=1 scenario=0 exec=11794 bursts=2192 R=35072 checked_rows=2048
+PASS random_cap seed=2 scenario=0 exec=11768 bursts=2192 R=35072 checked_rows=2048
+PASS random_cap seed=3 scenario=0 exec=11707 bursts=2192 R=35072 checked_rows=2048
+PASS random_cap seed=7 scenario=0 exec=20446 bursts=2192 R=35072 checked_rows=2048
+Independent policy runs: 76 rows: 184320
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections
+PASS qkv_N30 seed=1 scenario=0 exec=16211 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=3 exec=16156 bursts=3136 R=50176 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2031 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=4 exec=401 bursts=10 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=7 exec=416 bursts=18 R=16 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=8 exec=401 bursts=10 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=5 exec=4500 bursts=64 R=0 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=9 exec=4500 bursts=4 R=0 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS qkv_N30 seed=2 scenario=10 exec=4500 bursts=64 R=1 checked_rows=0
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+PASS coordinated mid-job reset
+PASS few_cap seed=3 scenario=0 exec=2096 bursts=128 R=2048 checked_rows=2048
+Continuous session without reset
+PASS down_S25 seed=3 scenario=0 exec=21285 bursts=3936 R=62976 checked_rows=1024
+PASS down_S25_cap seed=4 scenario=0 exec=6870 bursts=1080 R=17280 checked_rows=1024
+PASS empty seed=5 scenario=0 exec=17051 bursts=3120 R=49920 checked_rows=2048
+PASS empty_cap seed=6 scenario=0 exec=1160 bursts=0 R=0 checked_rows=2048
+PASS few seed=7 scenario=0 exec=29606 bursts=3136 R=50176 checked_rows=2048
+PASS few_cap seed=8 scenario=0 exec=2079 bursts=128 R=2048 checked_rows=2048
+PASS gu_syn_D4 seed=9 scenario=0 exec=59911 bursts=12480 R=199680 checked_rows=6144
+PASS gu_syn_N30 seed=10 scenario=0 exec=45893 bursts=9408 R=150528 checked_rows=6144
+PASS max_plan seed=11 scenario=0 exec=80697 bursts=16640 R=266240 checked_rows=2048
+PASS o_D4 seed=12 scenario=0 exec=21158 bursts=4160 R=66560 checked_rows=1024
+PASS o_N30 seed=13 scenario=0 exec=16893 bursts=3136 R=50176 checked_rows=1024
+PASS o_N40 seed=14 scenario=0 exec=21599 bursts=4160 R=66560 checked_rows=1024
+PASS qkv_D4 seed=15 scenario=0 exec=20750 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_N30 seed=16 scenario=0 exec=16243 bursts=3136 R=50176 checked_rows=2048
+PASS qkv_N40 seed=17 scenario=0 exec=20794 bursts=4160 R=66560 checked_rows=2048
+PASS qkv_full_syn_D4 seed=18 scenario=0 exec=40476 bursts=8320 R=133120 checked_rows=4096
+PASS qkv_full_syn_N30 seed=19 scenario=0 exec=31215 bursts=6272 R=100352 checked_rows=4096
+PASS random seed=20 scenario=0 exec=16209 bursts=3136 R=50176 checked_rows=2048
+PASS random_cap seed=21 scenario=0 exec=11756 bursts=2192 R=35072 checked_rows=2048
+PASS host, strobes, AW/W ordering, overlap, 35 command rejections
+PASS quarantine race 1
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 2
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 3
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 4
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 5
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS quarantine race 6
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS driver qkv_N30 rc=1 rows=0
+PASS driver qkv_N30 rc=3 rows=0
+PASS driver qkv_N30 rc=-4 rows=0
+PASS driver qkv_N30 rc=0 rows=2048
+PASS driver down_S25 rc=0 rows=1024
+PASS driver gu_syn_D4 rc=0 rows=6144
+PASS driver max_plan rc=0 rows=2048

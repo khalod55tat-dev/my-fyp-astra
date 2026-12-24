@@ -1,0 +1,32 @@
+{
+  "I8": {
+    "hash": "c97bd952a493a0a03025da46a9811134d89eaf65bb4b8f14a51fb99c4f80c179",
+    "bursts": 616264,
+    "entries": 24,
+    "groups": 1192,
+    "hi": 1024,
+    "selected": 1024,
+    "per_slice_tile": [
+      1034,
+      1034,
+      1034,
+      1034
+    ]
+  },
+  "N30": {
+    "hash": "1d42bf3ecdb4adfb0cf5f8d0799fbb13091e463b46c3e8cc8175c588dfa0cdc9",
+    "bursts": 233632,
+    "entries": 240,
+    "groups": 1192,
+    "hi": 37,
+    "selected": 731,
+    "per_slice_tile": [
+      442,
+      360,
+      396,
+      370
+    ]
+  },
+  "bg31": "96ae4f6b791b42f699b607bee04719f6eb45a7f5e646ea67d597d52c065de0a1",
+  "bg97": "2763a8b4c8c97a51f737b844b3b8795de19471ec6b9021018a5f4270bcf7acd4"
+}

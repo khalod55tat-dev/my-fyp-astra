@@ -1,0 +1,72 @@
+--- a/rtl/bs_projection.sv
++++ b/rtl/bs_projection.sv
+@@ -20,7 +20,11 @@
+     assign isolate=phase==QUARANTINE;
+     assign irq=phase==HELD || isolate;
+     logic [2:0] fault;
+-    wire good=phase==HELD && fault==0;
++    // No HP response is legal while the host owns the scratchpad. Prevent
++    // success on the fault edge, including the RAM response pipeline stage.
++    // Once AXI-Lite RVALID/BVALID is visible its payload remains irrevocable.
++    wire stray_r=phase!=EXEC && (|m_rvalid);
++    wire good=phase==HELD && fault==0 && !stray_r;
+     logic [31:0] seq, completed, base, span, timeout_cycles, ticks;
+     logic [255:0] descriptor;
+     wire [2:0] validation;
+@@ -45,12 +49,12 @@
+     wire read=s_arvalid && s_arready;
+     wire [31:0] mask={{8{strb[3]}},{8{strb[2]}},{8{strb[1]}},{8{strb[0]}}};
+     wire [31:0] payload=wd & mask;
+-    wire start=commit && aw==0 && payload==1 && phase==IDLE;
+-    wire ack=commit && aw==0 && payload==2 && phase==HELD;
++    wire start=commit && !stray_r && aw==0 && payload==1 && phase==IDLE;
++    wire ack=commit && !stray_r && aw==0 && payload==2 && phase==HELD;
+     wire wr_desc=aw>=17'h10000 && aw<17'h10020;
+     wire wr_x=aw>=17'h11000 && aw<17'h12000;
+     wire wr_cfg=aw==8 || aw==16 || aw==20 || aw==24;
+-    wire editable=phase==IDLE && aw[1:0]==0 && (wr_cfg || wr_desc || wr_x);
++    wire editable=!stray_r && phase==IDLE && aw[1:0]==0 && (wr_cfg || wr_desc || wr_x);
+     wire write_ok=editable || start || ack;
+     wire [7:0] offset=s_araddr[7:0];
+     wire [31:0] y_limit=32'h14000+{16'd0,tiles,13'd0};
+@@ -83,7 +87,11 @@
+             end
+             if(s_rvalid && s_rready) s_rvalid<=0;
+             read_ram<=rd_mem;
+-            if(read_ram) begin s_rdata<=ram_data; s_rvalid<=1; end
++            if(read_ram) begin
++                s_rdata<=(stray_r || isolate) ? 32'd0 : ram_data;
++                s_rresp<=(stray_r || isolate) ? 2'd2 : 2'd0;
++                s_rvalid<=1;
++            end
+             if(read) begin
+                 s_rvalid<=!rd_mem; s_rresp<=0; s_rdata<=0;
+                 if(s_araddr[1:0]!=0) s_rresp<=2;
+@@ -92,13 +100,13 @@
+                 else if(!rd_mem) begin
+                     if(s_araddr>=17'h88) s_rresp<=2;
+                     else case(offset)
+-                        4: s_rdata<={27'd0,isolate,good,(fault!=0),irq,active};
++                        4: s_rdata<=stray_r ? 32'd22 : {27'd0,isolate,good,(fault!=0),irq,active};
+                         8: s_rdata<=seq;
+                         12: s_rdata<=completed;
+                         16: s_rdata<=base;
+                         20: s_rdata<=span;
+                         24: s_rdata<=timeout_cycles;
+-                        28: s_rdata<={29'd0,fault};
++                        28: s_rdata<=(stray_r && fault==0) ? 32'd4 : {29'd0,fault};
+                         128: s_rdata<=irq ? peaks : 0;
+                         132: s_rdata<=irq ? stores : 0;
+                         default: if(offset>=32 && offset<128)
+@@ -259,6 +267,11 @@
+     assert property (executing |-> !sk_we && !v_valid);
+     assert property (good |-> quiet && !mismatch);
+     assert property (isolate |=> isolate);
++    assert property (stray_r |=> isolate);
++    assert property (stray_r && commit |=> s_bvalid && s_bresp==2);
++    assert property (stray_r && read_ram |=> s_rvalid && s_rresp==2 && s_rdata==0);
++    assert property (stray_r && read && s_araddr>=17'h14000 |=>
++                     s_rvalid && s_rresp==2 && s_rdata==0);
+     assert property (phase==CFG |=> phase==LAUNCH || isolate);
+     assert property (phase==LAUNCH |=> executing || isolate);
+     assert property (phase==CHECK && validation!=0 |=> phase==HELD || isolate);

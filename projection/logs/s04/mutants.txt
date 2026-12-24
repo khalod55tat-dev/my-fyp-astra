@@ -1,0 +1,10 @@
+PASS mutant 1
+PASS few_cap seed=1 scenario=0 exec=2169 bursts=128 R=2048 checked_rows=2048
+PASS mutant 2
+PASS few_cap seed=1 scenario=0 exec=2059 bursts=128 R=2048 checked_rows=2048
+PASS mutant 3
+PASS few_cap seed=1 scenario=0 exec=2059 bursts=128 R=2048 checked_rows=2048
+PASS mutant 4
+PASS few_cap seed=1 scenario=0 exec=2059 bursts=128 R=2048 checked_rows=2048
+PASS mutant 5
+PASS few_cap seed=1 scenario=0 exec=2059 bursts=128 R=2048 checked_rows=2048

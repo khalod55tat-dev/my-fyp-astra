@@ -1,0 +1,12 @@
+D4 bytes 135168 bursts 260 beats 4160 rows 1024 min -72075040 max 92908640 first4 13808 -830976 -1138032 -5534720
+N30 bytes 135168 bursts 196 beats 3136 rows 1024 min -64935862 max 90016982 first4 17375 -850784 -1320795 -5140578
+N40 bytes 135168 bursts 260 beats 4160 rows 1024 min -69921882 max 93951418 first4 8937 -779680 -1358973 -5607758
+PASS D4 seed=1 scenario=0 exec=5690 bursts=260 R=4160 checked_rows=1024
+PASS D4 seed=3 scenario=0 exec=5677 bursts=260 R=4160 checked_rows=1024
+PASS D4 seed=7 scenario=0 exec=10020 bursts=260 R=4160 checked_rows=1024
+PASS N30 seed=1 scenario=0 exec=4521 bursts=196 R=3136 checked_rows=1024
+PASS N30 seed=3 scenario=0 exec=4476 bursts=196 R=3136 checked_rows=1024
+PASS N30 seed=7 scenario=0 exec=7635 bursts=196 R=3136 checked_rows=1024
+PASS N40 seed=1 scenario=0 exec=5703 bursts=260 R=4160 checked_rows=1024
+PASS N40 seed=3 scenario=0 exec=5724 bursts=260 R=4160 checked_rows=1024
+PASS N40 seed=7 scenario=0 exec=9823 bursts=260 R=4160 checked_rows=1024

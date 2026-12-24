@@ -1,0 +1,13 @@
+patching file base.sv (read from new.sv)
+PASS 262144 rows, all INT8 x, 16 P codes, 16 R codes, s8=0/1/127/255
+- sim/lane_20261223.sv:76: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 2ms; walltime 0.305 s; speed 5.705 ms/s
+- Verilator: cpu 0.305 s on 1 threads; allocated 2 MB
+PASS 262144 rows, all INT8 x, 16 P codes, 16 R codes, s8=0/1/127/255
+- sim/lane_20261223.sv:76: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 2ms; walltime 0.390 s; speed 4.458 ms/s
+- Verilator: cpu 0.377 s on 1 threads; allocated 2 MB
+[735000] %Fatal: broken.sv:144: Assertion failed in lane_20261223.dut.g_lane[0]: lane arithmetic 0 plane 0
+PASS dropped carry detected by lane assertion

@@ -1,0 +1,8 @@
+kernel 51 exact
+offset 20 exact
+layers 44 exact
+stream 15 exact
+fast 7 exact
+head 3 exact
+adversary 2 exact
+cross 10 exact

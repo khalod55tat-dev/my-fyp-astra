@@ -1,0 +1,3 @@
+projection_or_head 196864 spare 65280
+one_head_256 188480 spare 73664
+all_heads_32 190528 spare 71616

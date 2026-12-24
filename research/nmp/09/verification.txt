@@ -1,0 +1,3 @@
+dense 27 exact
+raw 78 exact
+kernels 24 exact

@@ -1,0 +1,12 @@
+D4 bytes 135168 bursts 260 beats 4160 rows 1024 min -72075040 max 92908640 first4 13808 -830976 -1138032 -5534720
+N30 bytes 135168 bursts 196 beats 3136 rows 1024 min -64935862 max 90016982 first4 17375 -850784 -1320795 -5140578
+N40 bytes 135168 bursts 260 beats 4160 rows 1024 min -69921882 max 93951418 first4 8937 -779680 -1358973 -5607758
+PASS D4 seed=1 watchdog, isolation, reset, re-submit, rows=1024 bursts=260
+PASS D4 seed=3 watchdog, isolation, reset, re-submit, rows=1024 bursts=260
+PASS D4 seed=7 watchdog, isolation, reset, re-submit, rows=1024 bursts=260
+PASS N30 seed=1 watchdog, isolation, reset, re-submit, rows=1024 bursts=196
+PASS N30 seed=3 watchdog, isolation, reset, re-submit, rows=1024 bursts=196
+PASS N30 seed=7 watchdog, isolation, reset, re-submit, rows=1024 bursts=196
+PASS N40 seed=1 watchdog, isolation, reset, re-submit, rows=1024 bursts=260
+PASS N40 seed=3 watchdog, isolation, reset, re-submit, rows=1024 bursts=260
+PASS N40 seed=7 watchdog, isolation, reset, re-submit, rows=1024 bursts=260

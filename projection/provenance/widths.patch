@@ -1,0 +1,153 @@
+--- a/rtl/bs_agu.sv
++++ b/rtl/bs_agu.sv
+@@ -115,7 +115,7 @@
+   assign pr_req  = (st == FETCH) || pf_want;
+   assign pr_addr = (st == FETCH) ? cur : cur + 13'd1;
+   logic can_issue;
+-  assign can_issue = (outst < OUT) && !tq_full;
++  assign can_issue = (outst < $bits(outst)'(OUT)) && !tq_full;
+   assign arvalid = ((st == ISSUE) || (st == SISSUE)) && can_issue;
+   assign araddr  = {{(AW-32){1'b0}}, a};
+   assign arlen   = {3'd0, len_r} - 8'd1;
+@@ -139,7 +139,7 @@
+         pl_reg <= pf_d[31:30]; pl_gend <= pf_d[7]; pl_have <= 1'b1;
+       end
+       // outstanding reads
+-      outst <= outst + (tq_push ? 1'b1 : 1'b0) - (r_done ? 1'b1 : 1'b0);
++      outst <= outst + $bits(outst)'(tq_push) - $bits(outst)'(r_done);
+       if (start) begin
+         if (mode == 2'd2) begin
+           sk <= SID + S; a <= st_start + (SID << 8); ro <= '0; rem <= 13'd16; len_r <= 5'd16;
+--- a/rtl/bs_ctrl.sv
++++ b/rtl/bs_ctrl.sv
+@@ -188,7 +188,7 @@
+           if (cmd_run) begin di <= '0; st <= C_DESC; end
+         end
+         C_DESC: begin
+-          if (di != 4'd0) w[di - 4'd1] <= d_rdata;
++          if (di != 4'd0) w[di[2:0] - 3'd1] <= d_rdata;
+           if (di == 4'd8) st <= C_START; else di <= di + 4'd1;
+         end
+         C_START: if (desc_bad) begin err <= 1'b1; st <= C_DONE; end   // Run 23: rejected, nothing started
+--- a/rtl/bs_dispatch.sv
++++ b/rtl/bs_dispatch.sv
+@@ -109,26 +109,26 @@
+         if (plan_empty) begin pdone <= 1'b1; active <= 1'b0; done <= 1'b1; end   // Run 23: no units at all
+         if (pw_fire) begin
+           wcnt <= wcnt + 13'd1;
+-          if (!uopen) begin ut[nu] <= wcnt; uopen <= 1'b1; end
+-          if (pw_word[7]) begin nu <= nu + 1'b1; uopen <= 1'b0; ub[nu] <= cb + eb; cb <= '0; end
++          if (!uopen) begin ut[nu[UW-2:0]] <= wcnt; uopen <= 1'b1; end
++          if (pw_word[7]) begin nu <= nu + 1'b1; uopen <= 1'b0; ub[nu[UW-2:0]] <= cb + eb; cb <= '0; end
+           else cb <= cb + eb;
+           if (pw_word[6]) pdone <= 1'b1;
+         end
+         // ---- Run 26 (ORD 1): scanner for the largest untaken unit of the current tile (restarts after every grant)
+         if (ORD == 1 && pdone) begin
+           if (sidx < nu) begin
+-            if ((!taken[sidx] || FAULT == 11) && (!bok || ub[sidx] > bv)) begin bv <= ub[sidx]; bi <= sidx; bok <= 1'b1; end
++            if ((!taken[sidx[UW-2:0]] || FAULT == 11) && (!bok || ub[sidx[UW-2:0]] > bv)) begin bv <= ub[sidx[UW-2:0]]; bi <= sidx; bok <= 1'b1; end
+             sidx <= sidx + 1'b1;
+           end else if (!pk_ok) begin pk_ok <= bok; pk_i <= bi; end
+         end
+         // ---- grant
+         if (can && any) begin
+-          gnt <= pick; g_first <= ut[gsel]; g_tau <= ctau; g_noff <= noff; g_scoff <= scoff;
+-          taken[gsel] <= 1'b1; sidx <= '0; bok <= 1'b0; pk_ok <= 1'b0;
+-          for (int s = 0; s < S; s++) if (pick[s]) rr <= s + 1;
++          gnt <= pick; g_first <= ut[gsel[UW-2:0]]; g_tau <= ctau; g_noff <= noff; g_scoff <= scoff;
++          taken[gsel[UW-2:0]] <= 1'b1; sidx <= '0; bok <= 1'b0; pk_ok <= 1'b0;
++          for (int s = 0; s < S; s++) if (pick[s]) rr <= $clog2(S)'(s + 1);
+           if (pdone && (cu + 1'b1 == nu)) begin                // last unit of this tile
+             cu <= '0; ctau <= ctau + 16'd1; taken <= '0;
+-            noff  <= noff + ((FAULT == 5) ? {7'd0, dn, 8'd0} : {7'd0, dn, 9'd0});
++            noff  <= noff + ((FAULT == 5) ? {8'd0, dn, 8'd0} : {7'd0, dn, 9'd0});
+             scoff <= scoff + {13'd0, dn, 3'd0};
+             if (ctau + 16'd1 == nt) begin active <= 1'b0; done <= 1'b1; end
+           end else cu <= cu + 1'b1;
+@@ -136,4 +136,12 @@
+       end
+     end
+   end
++`ifdef BS_ASSERT
++  // Counters may reach MAXU, but an actual table access must stay in range.
++  always @(posedge clk) if (rst_n && active && !start) begin
++    if (pw_fire && (!uopen || pw_word[7])) assert (int'(nu)<MAXU);
++    if (ORD==1 && pdone && sidx<nu) assert (int'(sidx)<MAXU);
++    if (can && any) assert (int'(gsel)<MAXU);
++  end
++`endif
+ endmodule
+--- a/rtl/bs_frontend.sv
++++ b/rtl/bs_frontend.sv
+@@ -170,7 +170,7 @@
+ 
+       case (st)
+         S_IDLE: if (start) begin
+-          md <= mode; nh <= n_hi; na <= n_any; nw <= AW'((d_in >> $clog2(CPC)) - 1);
++          md <= mode; nh <= n_hi; na <= n_any; nw <= AW'((32'(d_in) >> $clog2(CPC)) - 1);
+           ra_ptr <= 0; rd_all <= 1'b0; scan_valid <= 1'b0;
+           for (int k = 0; k < 4; k++) for (int b = 0; b < NB; b++) part[k][b] <= 0;
+           st <= S_P1;
+--- a/rtl/bs_lanes.sv
++++ b/rtl/bs_lanes.sv
+@@ -101,7 +101,7 @@
+ 
+   wire  signed [7:0]  x8   = xr[7:0];
+   wire         [1:0]  tier = xr[9:8];
+-  wire  signed [9:0]  x1   = x8;
++  wire  signed [9:0]  x1   = {{2{x8[7]}},x8};
+   wire  signed [9:0]  x2   = {x8[7], x8, 1'b0};
+   wire  signed [9:0]  x3   = x1 + x2;     // the only adder of the operand bus
+   wire  keep = (s1_pt[1] == 1'b0) ? ((tier != 2'd0) || promo_en) : (tier == 2'd2);
+--- a/rtl/bs_planner.sv
++++ b/rtl/bs_planner.sv
+@@ -81,7 +81,7 @@
+   function automatic logic [PW-2:0] enc(input logic [G-1:0] oh);     // one-hot -> index (OR trees)
+     logic [G-1:0] mk;
+     for (int b = 0; b < PW - 1; b++) begin
+-      for (int i = 0; i < G; i++) mk[i] = (i >> b) & 1;
++      for (int i = 0; i < G; i++) mk[i] = i[b];
+       enc[b] = |(oh & mk);
+     end
+   endfunction
+@@ -141,7 +141,7 @@
+         for (int k = 0; k < CPC; k++) begin n0[k] = (t_data[2*k +: 2] != 2'd0); n1[k] = (t_data[2*k +: 2] == 2'd2); end
+         c0 <= {n0, c0[G-1:CPC]}; c1 <= {n1, c1[G-1:CPC]};
+         cbeat <= cbeat + 1'b1;
+-        if (cbeat == BPG - 1) begin cfull <= 1'b1; clast <= t_last; end
++        if (cbeat == $bits(cbeat)'(BPG - 1)) begin cfull <= 1'b1; clast <= t_last; end
+       end
+ 
+       // ---- pending stage: consume the event register ----
+--- a/rtl/bs_replay.sv
++++ b/rtl/bs_replay.sv
+@@ -103,7 +103,7 @@
+       pr_rv <= pr_gnt;
+       if (start) pr_wait <= '0;
+       else if ((pr_req & ~pr_gnt) != '0) pr_wait <= pr_wait + 32'd1;
+-      for (int s = 0; s < S; s++) if (pr_gnt[s]) prr <= s + 1;
++      for (int s = 0; s < S; s++) if (pr_gnt[s]) prr <= $clog2(S)'(s + 1);
+     end
+   end
+   // Run 23: one enabled synchronous read port (address muxed before the RAM)
+--- a/rtl/bs_router.sv
++++ b/rtl/bs_router.sv
+@@ -48,7 +48,7 @@
+   logic [QW-1:0] wp, rp;
+   logic [QW:0]   cnt;
+   logic [4:0]    bi;
+-  assign tq_full = (cnt == OUT);
++  assign tq_full = (cnt == $bits(cnt)'(OUT));
+ 
+   wire [TW-1:0] h     = q[rp];
+   wire [17:0]   h_ro  = h[17:0];
+@@ -70,7 +70,7 @@
+     end else begin
+       if (start) err <= 1'b0;
+       if (tq_push) begin q[wp] <= tq_tag; wp <= wp + 1'b1; end
+-      cnt <= cnt + (tq_push ? 1'b1 : 1'b0) - ((rfire && rlast) ? 1'b1 : 1'b0);
++      cnt <= cnt + $bits(cnt)'(tq_push) - $bits(cnt)'(rfire && rlast);
+       if (o_valid && o_ready) o_valid <= 1'b0;
+       if (rvalid && cnt == 0) err <= 1'b1;
+       if (rfire) begin
